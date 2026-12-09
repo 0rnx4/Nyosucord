@@ -1,1 +1,141 @@
-aW1wb3J0IHsgUGx1Z2luU3RhdGVTdG9yZSB9IGZyb20gIi4vY29yZS9wbHVnaW5zdGF0ZSI7CmltcG9ydCB7IGxvYWRSZW1vdGVQbHVnaW5zIH0gZnJvbSAiLi9jb3JlL3JlbW90ZXMiOwppbXBvcnQgeyBjcmVhdGVTZXR0aW5nc0NvbnRyb2xsZXIsIGluc3RhbGxTZXR0aW5ncywgVEhFTUVfS0VZIH0gZnJvbSAiLi9jb3JlL3NldHRpbmdzIjsKaW1wb3J0IHsgRGlzY29yZFRoZW1lQXBwbGllciB9IGZyb20gIi4vY29yZS90aGVtZWFwcGx5IjsKaW1wb3J0IHsgYnVpbHRpblRoZW1lcyB9IGZyb20gIi4vY29yZS90aGVtZXMtZGF0YSI7CmltcG9ydCB7IGluaXQgfSBmcm9tICIuL2luaXQiOwppbXBvcnQgeyBjcmVhdGVMb2dnZXIgfSBmcm9tICIuL2xpYi9sb2dnZXIiOwppbXBvcnQgeyBNb2R1bGVSZWdpc3RyeSB9IGZyb20gIi4vbGliL21vZHVsZXMiOwppbXBvcnQgeyBnZXRQYXRjaFN0YXRzLCBQYXRjaFNldCB9IGZyb20gIi4vbGliL3BhdGNoZXIiOwppbXBvcnQgeyByZXNvbHZlU3RvcmFnZSB9IGZyb20gIi4vbGliL3N0b3JhZ2UiOwppbXBvcnQgeyBWRVJTSU9OIH0gZnJvbSAiLi9saWIvdmVyc2lvbiI7CmltcG9ydCB7IGluc3RhbGxCcmlkZ2UsIHR5cGUgTWV0cm9CcmlkZ2UgfSBmcm9tICIuL21ldHJvL2JyaWRnZSI7CmltcG9ydCB7IHByZWluaXQgfSBmcm9tICIuL3ByZWluaXQiOwppbXBvcnQgeyBpbnN0YWxsVHJhY2tOZXV0cmFsaXplciB9IGZyb20gIi4vcHJlaW5pdC9ub3RyYWNrIjsKaW1wb3J0IHsgUmVjb3ZlcnkgfSBmcm9tICIuL3ByZWluaXQvcmVjb3ZlcnkiOwppbXBvcnQgeyBtYWtlUGx1Z2luQ29udGV4dEZhY3RvcnksIHN0YXJ0IH0gZnJvbSAiLi9zdGFydCI7CgppbnRlcmZhY2UgTG9hZGVySW5mbyB7CiAgZGlzY29yZFZlcnNpb24/OiBzdHJpbmc7Cn0KCmNvbnN0IGxvZ2dlciA9IGNyZWF0ZUxvZ2dlcigiZW50cnkiKTsKCmNvbnN0IHJlZ2lzdHJ5ID0gbmV3IE1vZHVsZVJlZ2lzdHJ5KCk7CgpsZXQgYnJpZGdlOiBNZXRyb0JyaWRnZSB8IG51bGwgPSBudWxsOwp0cnkgewogIGJyaWRnZSA9IGluc3RhbGxCcmlkZ2UocmVnaXN0cnkpOwp9IGNhdGNoIHsKICBicmlkZ2UgPSBudWxsOwp9CgpmdW5jdGlvbiBsb2FkZXJJbmZvKCk6IExvYWRlckluZm8gewogIGNvbnN0IGcgPSBnbG9iYWxUaGlzIGFzIHVua25vd24gYXMgeyBueW9zdT86IExvYWRlckluZm8gfTsKICByZXR1cm4gZy5ueW9zdSA/PyB7fTsKfQoKYXN5bmMgZnVuY3Rpb24gYm9vdCgpOiBQcm9taXNlPHZvaWQ+IHsKICBjb25zdCBzdG9yYWdlID0gYXdhaXQgcmVzb2x2ZVN0b3JhZ2UocmVnaXN0cnkpOwogIGNvbnN0IHJlY292ZXJ5ID0gbmV3IFJlY292ZXJ5KHN0b3JhZ2UpOwogIHRyeSB7CiAgICBjb25zdCBwcmUgPSBwcmVpbml0KHJlY292ZXJ5KTsKICAgIGlmICghcmVjb3ZlcnkucGVyc2lzdGVudCkgewogICAgICBsb2dnZXIud2Fybigic3RvcmFnZSBpcyBub3QgcGVyc2lzdGVudDogY3Jhc2gtbG9vcCBwcm90ZWN0aW9uIG9ubHkgbGFzdHMgd2l0aGluIHRoaXMgc2Vzc2lvbiIpOwogICAgfQogICAgaWYgKHJlY292ZXJ5LnNhZmVNb2RlKSBwcmUucGF0Y2hlcy5yZXZlcnRBbGwoKTsKICAgIGVsc2UgaW5zdGFsbFRyYWNrTmV1dHJhbGl6ZXIocmVnaXN0cnksIHByZS5wYXRjaGVzKTsKCiAgICBjb25zdCBhcHBsaWVyID0gbmV3IERpc2NvcmRUaGVtZUFwcGxpZXIocmVnaXN0cnkpOwogICAgY29uc3QgcmVhZHkgPSBpbml0KHJlZ2lzdHJ5LCAodGhlbWUpID0+IGFwcGxpZXIuYXBwbHkodGhlbWUpKTsKICAgIGZvciAoY29uc3QgdGhlbWUgb2YgYnVpbHRpblRoZW1lcykgcmVhZHkudGhlbWVzLmFkZCh0aGVtZSk7CgogICAgY29uc3QgcGx1Z2luU3RhdGUgPSBuZXcgUGx1Z2luU3RhdGVTdG9yZShzdG9yYWdlKTsKICAgIGlmICghcmVjb3Zlcnkuc2FmZU1vZGUpIHsKICAgICAgdHJ5IHsKICAgICAgICBjb25zdCBzYXZlZFRoZW1lID0gc3RvcmFnZS5nZXQoVEhFTUVfS0VZKTsKICAgICAgICBpZiAoc2F2ZWRUaGVtZSkgcmVhZHkudGhlbWVzLmFwcGx5KHNhdmVkVGhlbWUpOwogICAgICB9IGNhdGNoIHsKICAgICAgfQogICAgfQoKICAgIGNvbnN0IGRpc2NvcmRWZXJzaW9uID0gbG9hZGVySW5mbygpLmRpc2NvcmRWZXJzaW9uID8/IG51bGw7CiAgICBjb25zdCBjb250ZXh0RmFjdG9yeSA9IG1ha2VQbHVnaW5Db250ZXh0RmFjdG9yeShzdG9yYWdlLCByZWdpc3RyeSk7CiAgICBjb25zdCByZXN1bHQgPSBhd2FpdCBzdGFydChyZWFkeSwgewogICAgICBzdG9yYWdlLAogICAgICBkaXNjb3JkVmVyc2lvbiwKICAgICAgc2FmZU1vZGU6IHJlY292ZXJ5LnNhZmVNb2RlLAogICAgICBpc0VuYWJsZWQ6IChpZCkgPT4gcGx1Z2luU3RhdGUuaXNFbmFibGVkKGlkLCB0cnVlKQogICAgfSk7CiAgICBjb25zdCBmYWlsZWQgPSBbLi4ucmVzdWx0LmZhaWxlZF07CiAgICBmb3IgKGNvbnN0IGlkIG9mIHJlc3VsdC5zdGFydGVkKSBwbHVnaW5TdGF0ZS5jbGVhclN0YXJ0RmFpbHVyZXMoaWQpOwogICAgY29uc3Qgc3lzdGVtaWNGYWlsdXJlID0gcmVzdWx0LmZhaWxlZC5sZW5ndGggPiAwICYmIHJlc3VsdC5zdGFydGVkLmxlbmd0aCA9PT0gMDsKICAgIGZvciAoY29uc3QgaWQgb2YgcmVzdWx0LmZhaWxlZCkgewogICAgICBjb25zdCBjb3VudCA9IHBsdWdpblN0YXRlLnJlY29yZFN0YXJ0RmFpbHVyZShpZCk7CiAgICAgIGlmIChjb3VudCA+PSAzKSB7CiAgICAgICAgcGx1Z2luU3RhdGUuc2V0RW5hYmxlZChpZCwgZmFsc2UpOwogICAgICAgIHBsdWdpblN0YXRlLmNsZWFyU3RhcnRGYWlsdXJlcyhpZCk7CiAgICAgICAgbG9nZ2VyLndhcm4oYHBsdWdpbiBkaXNhYmxlZCBhZnRlciByZXBlYXRlZCBmYWlsdXJlczogJHtpZH1gKTsKICAgICAgfQogICAgfQoKICAgIHRyeSB7CiAgICAgIGJyaWRnZT8uaGFydmVzdCgpOwogICAgfSBjYXRjaCB7CiAgICB9CgogICAgY29uc3QgY29udHJvbGxlciA9IGNyZWF0ZVNldHRpbmdzQ29udHJvbGxlcih7CiAgICAgIHBsdWdpbnM6IHJlYWR5LnBsdWdpbnMsCiAgICAgIHRoZW1lczogcmVhZHkudGhlbWVzLAogICAgICBwbHVnaW5TdGF0ZSwKICAgICAgc3RvcmFnZSwKICAgICAgY29udGV4dEZhY3RvcnksCiAgICAgIHNhZmVNb2RlOiByZWNvdmVyeS5zYWZlTW9kZSwKICAgICAgdmVyc2lvbjogVkVSU0lPTgogICAgfSk7CiAgICB2b2lkIGluc3RhbGxTZXR0aW5ncyhyZWdpc3RyeSwgbmV3IFBhdGNoU2V0KCksIGNvbnRyb2xsZXIpLmNhdGNoKCgpID0+IGZhbHNlKTsKCiAgICBjb25zdCBnID0gZ2xvYmFsVGhpcyBhcyB1bmtub3duIGFzIHsgbnlvc3U6IFJlY29yZDxzdHJpbmcsIHVua25vd24+IH07CiAgICBnLm55b3N1ID0gewogICAgICAuLi4oZy5ueW9zdSA/PyB7fSksCiAgICAgIHZlcnNpb246IFZFUlNJT04sCiAgICAgIGNvbnRyb2xsZXIsCiAgICAgIHNhZmVNb2RlOiByZWNvdmVyeS5zYWZlTW9kZSwKICAgICAgc3RhcnRlZDogcmVzdWx0LnN0YXJ0ZWQsCiAgICAgIGZhaWxlZCwKICAgICAgcmVnaXN0cnlTaXplOiAoKSA9PiByZWdpc3RyeS5zaXplCiAgICB9OwoKICAgIGlmICghcmVjb3Zlcnkuc2FmZU1vZGUpIHsKICAgICAgY29uc3QgcmVtb3RlID0gYXdhaXQgbG9hZFJlbW90ZVBsdWdpbnMoewogICAgICAgIHBsdWdpbnM6IHJlYWR5LnBsdWdpbnMsCiAgICAgICAgZGlzY29yZFZlcnNpb24KICAgICAgfSk7CiAgICAgIGZvciAoY29uc3QgbWFuaWZlc3Qgb2YgcmVtb3RlLnJlZ2lzdGVyZWQpIHsKICAgICAgICBpZiAoIXBsdWdpblN0YXRlLmlzRW5hYmxlZChtYW5pZmVzdC5pZCwgdHJ1ZSkpIGNvbnRpbnVlOwogICAgICAgIHRyeSB7CiAgICAgICAgICBjb25zdCBvayA9IGF3YWl0IHJlYWR5LnBsdWdpbnMuc3RhcnRPbmUobWFuaWZlc3QuaWQsIGNvbnRleHRGYWN0b3J5KTsKICAgICAgICAgIGlmIChvaykgcmVzdWx0LnN0YXJ0ZWQucHVzaChtYW5pZmVzdC5pZCk7CiAgICAgICAgfSBjYXRjaCAoY2F1c2UpIHsKICAgICAgICAgIGZhaWxlZC5wdXNoKG1hbmlmZXN0LmlkKTsKICAgICAgICAgIHBsdWdpblN0YXRlLnNldEVuYWJsZWQobWFuaWZlc3QuaWQsIGZhbHNlKTsKICAgICAgICAgIGxvZ2dlci5lcnJvcihgcmVtb3RlIHBsdWdpbiBmYWlsZWQgdG8gc3RhcnQsIGRpc2FibGVkOiAke21hbmlmZXN0LmlkfWAsIGNhdXNlKTsKICAgICAgICB9CiAgICAgIH0KICAgIH0KCiAgICBpZiAoc3lzdGVtaWNGYWlsdXJlKSByZWNvdmVyeS5yZWNvcmRGYWlsdXJlKCk7CiAgICBlbHNlIHJlY292ZXJ5LnJlY29yZFN1Y2Nlc3MoKTsKCiAgICBjb25zdCBwYXRjaFN0YXRzID0gZ2V0UGF0Y2hTdGF0cygpOwogICAgbG9nZ2VyLmluZm8oCiAgICAgIGBwYXRjaGVzOiBhcHBsaWVkPSR7cGF0Y2hTdGF0cy5hcHBsaWVkfSB3cml0ZUZhaWx1cmVzPSR7cGF0Y2hTdGF0cy53cml0ZUZhaWx1cmVzfSBndWFyZGVkQ2FsbHM9JHtwYXRjaFN0YXRzLmd1YXJkZWRDYWxsc31gCiAgICApOwogICAgbG9nZ2VyLmluZm8oYHN0YXJ0ZWQ6ICR7cmVzdWx0LnN0YXJ0ZWQubGVuZ3RoID4gMCA/IHJlc3VsdC5zdGFydGVkLmpvaW4oIiwgIikgOiAibm9uZSJ9YCk7CiAgfSBjYXRjaCAoY2F1c2UpIHsKICAgIHJlY292ZXJ5LnJlY29yZEZhaWx1cmUoKTsKICAgIGxvZ2dlci5lcnJvcigiYm9vdCBmYWlsZWQsIGxlYXZpbmcgaG9zdCB1bnRvdWNoZWQiLCBjYXVzZSk7CiAgfQp9Cgp2b2lkIGJvb3QoKS5jYXRjaCgoKSA9PiB7fSk7Cg==
+import { PluginStateStore } from "./core/pluginstate";
+import { loadRemotePlugins } from "./core/remotes";
+import { createSettingsController, installSettings, THEME_KEY } from "./core/settings";
+import { DiscordThemeApplier } from "./core/themeapply";
+import { builtinThemes } from "./core/themes-data";
+import { init } from "./init";
+import { createLogger } from "./lib/logger";
+import { ModuleRegistry } from "./lib/modules";
+import { getPatchStats, PatchSet } from "./lib/patcher";
+import { resolveStorage } from "./lib/storage";
+import { VERSION } from "./lib/version";
+import { installBridge, type MetroBridge } from "./metro/bridge";
+import { preinit } from "./preinit";
+import { installTrackNeutralizer } from "./preinit/notrack";
+import { Recovery } from "./preinit/recovery";
+import { makePluginContextFactory, start } from "./start";
+
+interface LoaderInfo {
+  discordVersion?: string;
+}
+
+const logger = createLogger("entry");
+
+const registry = new ModuleRegistry();
+
+let bridge: MetroBridge | null = null;
+try {
+  bridge = installBridge(registry);
+} catch {
+  bridge = null;
+}
+
+function loaderInfo(): LoaderInfo {
+  const g = globalThis as unknown as { nyosu?: LoaderInfo };
+  return g.nyosu ?? {};
+}
+
+async function boot(): Promise<void> {
+  const storage = await resolveStorage(registry);
+  const recovery = new Recovery(storage);
+  try {
+    const pre = preinit(recovery);
+    if (!recovery.persistent) {
+      logger.warn("storage is not persistent: crash-loop protection only lasts within this session");
+    }
+    if (recovery.safeMode) pre.patches.revertAll();
+    else installTrackNeutralizer(registry, pre.patches);
+
+    const applier = new DiscordThemeApplier(registry);
+    const ready = init(registry, (theme) => applier.apply(theme));
+    for (const theme of builtinThemes) ready.themes.add(theme);
+
+    const pluginState = new PluginStateStore(storage);
+    if (!recovery.safeMode) {
+      try {
+        const savedTheme = storage.get(THEME_KEY);
+        if (savedTheme) ready.themes.apply(savedTheme);
+      } catch {
+      }
+    }
+
+    const discordVersion = loaderInfo().discordVersion ?? null;
+    const contextFactory = makePluginContextFactory(storage, registry);
+    const result = await start(ready, {
+      storage,
+      discordVersion,
+      safeMode: recovery.safeMode,
+      isEnabled: (id) => pluginState.isEnabled(id, true)
+    });
+    const failed = [...result.failed];
+    for (const id of result.started) pluginState.clearStartFailures(id);
+    const systemicFailure = result.failed.length > 0 && result.started.length === 0;
+    for (const id of result.failed) {
+      const count = pluginState.recordStartFailure(id);
+      if (count >= 3) {
+        pluginState.setEnabled(id, false);
+        pluginState.clearStartFailures(id);
+        logger.warn(`plugin disabled after repeated failures: ${id}`);
+      }
+    }
+
+    try {
+      bridge?.harvest();
+    } catch {
+    }
+
+    const controller = createSettingsController({
+      plugins: ready.plugins,
+      themes: ready.themes,
+      pluginState,
+      storage,
+      contextFactory,
+      safeMode: recovery.safeMode,
+      version: VERSION
+    });
+    void installSettings(registry, new PatchSet(), controller).catch(() => false);
+
+    const g = globalThis as unknown as { nyosu: Record<string, unknown> };
+    g.nyosu = {
+      ...(g.nyosu ?? {}),
+      version: VERSION,
+      controller,
+      safeMode: recovery.safeMode,
+      started: result.started,
+      failed,
+      registrySize: () => registry.size
+    };
+
+    if (!recovery.safeMode) {
+      const remote = await loadRemotePlugins({
+        plugins: ready.plugins,
+        discordVersion
+      });
+      for (const manifest of remote.registered) {
+        if (!pluginState.isEnabled(manifest.id, true)) continue;
+        try {
+          const ok = await ready.plugins.startOne(manifest.id, contextFactory);
+          if (ok) result.started.push(manifest.id);
+        } catch (cause) {
+          failed.push(manifest.id);
+          pluginState.setEnabled(manifest.id, false);
+          logger.error(`remote plugin failed to start, disabled: ${manifest.id}`, cause);
+        }
+      }
+    }
+
+    if (systemicFailure) recovery.recordFailure();
+    else recovery.recordSuccess();
+
+    const patchStats = getPatchStats();
+    logger.info(
+      `patches: applied=${patchStats.applied} writeFailures=${patchStats.writeFailures} guardedCalls=${patchStats.guardedCalls}`
+    );
+    logger.info(`started: ${result.started.length > 0 ? result.started.join(", ") : "none"}`);
+  } catch (cause) {
+    recovery.recordFailure();
+    logger.error("boot failed, leaving host untouched", cause);
+  }
+}
+
+void boot().catch(() => {});
