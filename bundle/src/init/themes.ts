@@ -1,1 +1,86 @@
-ZXhwb3J0IGludGVyZmFjZSBUaGVtZURlZmluaXRpb24gewogIGlkOiBzdHJpbmc7CiAgbmFtZTogc3RyaW5nOwogIGNvbG9yczogUmVjb3JkPHN0cmluZywgc3RyaW5nPjsKICBzZW1hbnRpYz86IFJlY29yZDxzdHJpbmcsIHN0cmluZz47Cn0KCmV4cG9ydCBpbnRlcmZhY2UgVmFsaWRhdGVkVGhlbWUgewogIGlkOiBzdHJpbmc7CiAgbmFtZTogc3RyaW5nOwogIGNvbG9yczogUmVjb3JkPHN0cmluZywgc3RyaW5nPjsKICBzZW1hbnRpYzogUmVjb3JkPHN0cmluZywgc3RyaW5nPjsKfQoKY29uc3QgQ09MT1JfUEFUVEVSTiA9IC9eIyg/OlswLTlhLWZBLUZdezN9fFswLTlhLWZBLUZdezZ9fFswLTlhLWZBLUZdezh9KSQvOwoKZXhwb3J0IGZ1bmN0aW9uIGlzQ29sb3IodmFsdWU6IHN0cmluZyk6IGJvb2xlYW4gewogIHJldHVybiBDT0xPUl9QQVRURVJOLnRlc3QodmFsdWUpOwp9CgpleHBvcnQgZnVuY3Rpb24gdmFsaWRhdGVUaGVtZShyYXc6IFRoZW1lRGVmaW5pdGlvbik6IFZhbGlkYXRlZFRoZW1lIHwgbnVsbCB7CiAgdHJ5IHsKICAgIGlmICghcmF3IHx8IHR5cGVvZiByYXcgIT09ICJvYmplY3QiKSByZXR1cm4gbnVsbDsKICAgIGlmICh0eXBlb2YgcmF3LmlkICE9PSAic3RyaW5nIiB8fCAhcmF3LmlkKSByZXR1cm4gbnVsbDsKICAgIGlmICh0eXBlb2YgcmF3Lm5hbWUgIT09ICJzdHJpbmciIHx8ICFyYXcubmFtZSkgcmV0dXJuIG51bGw7CiAgICBjb25zdCBjb2xvcnM6IFJlY29yZDxzdHJpbmcsIHN0cmluZz4gPSB7fTsKICAgIGZvciAoY29uc3QgW2tleSwgdmFsdWVdIG9mIE9iamVjdC5lbnRyaWVzKHJhdy5jb2xvcnMgPz8ge30pKSB7CiAgICAgIGlmICh0eXBlb2YgdmFsdWUgIT09ICJzdHJpbmciIHx8ICFpc0NvbG9yKHZhbHVlKSkgcmV0dXJuIG51bGw7CiAgICAgIGNvbG9yc1trZXldID0gdmFsdWU7CiAgICB9CiAgICBjb25zdCBzZW1hbnRpYzogUmVjb3JkPHN0cmluZywgc3RyaW5nPiA9IHt9OwogICAgZm9yIChjb25zdCBba2V5LCB2YWx1ZV0gb2YgT2JqZWN0LmVudHJpZXMocmF3LnNlbWFudGljID8/IHt9KSkgewogICAgICBpZiAodHlwZW9mIHZhbHVlICE9PSAic3RyaW5nIikgcmV0dXJuIG51bGw7CiAgICAgIGlmICh2YWx1ZS5zdGFydHNXaXRoKCIjIikpIHsKICAgICAgICBpZiAoIWlzQ29sb3IodmFsdWUpKSByZXR1cm4gbnVsbDsKICAgICAgICBzZW1hbnRpY1trZXldID0gdmFsdWU7CiAgICAgIH0gZWxzZSBpZiAoY29sb3JzW3ZhbHVlXSAhPT0gdW5kZWZpbmVkKSB7CiAgICAgICAgc2VtYW50aWNba2V5XSA9IGNvbG9yc1t2YWx1ZV0gYXMgc3RyaW5nOwogICAgICB9IGVsc2UgewogICAgICAgIHJldHVybiBudWxsOwogICAgICB9CiAgICB9CiAgICByZXR1cm4geyBpZDogcmF3LmlkLCBuYW1lOiByYXcubmFtZSwgY29sb3JzLCBzZW1hbnRpYyB9OwogIH0gY2F0Y2ggewogICAgcmV0dXJuIG51bGw7CiAgfQp9CgpleHBvcnQgdHlwZSBUaGVtZVNpbmsgPSAodGhlbWU6IFZhbGlkYXRlZFRoZW1lIHwgbnVsbCkgPT4gdm9pZDsKCmV4cG9ydCBjbGFzcyBUaGVtZU1hbmFnZXIgewogIHByaXZhdGUgdGhlbWVzID0gbmV3IE1hcDxzdHJpbmcsIFZhbGlkYXRlZFRoZW1lPigpOwogIHByaXZhdGUgYWN0aXZlSWQ6IHN0cmluZyB8IG51bGwgPSBudWxsOwoKICBjb25zdHJ1Y3Rvcihwcml2YXRlIHNpbms6IFRoZW1lU2luaykge30KCiAgYWRkKHJhdzogVGhlbWVEZWZpbml0aW9uKTogYm9vbGVhbiB7CiAgICBjb25zdCB0aGVtZSA9IHZhbGlkYXRlVGhlbWUocmF3KTsKICAgIGlmICghdGhlbWUpIHJldHVybiBmYWxzZTsKICAgIHRoaXMudGhlbWVzLnNldCh0aGVtZS5pZCwgdGhlbWUpOwogICAgaWYgKHRoaXMuYWN0aXZlSWQgPT09IHRoZW1lLmlkKSB0aGlzLnNpbmsodGhlbWUpOwogICAgcmV0dXJuIHRydWU7CiAgfQoKICBhcHBseShpZDogc3RyaW5nKTogYm9vbGVhbiB7CiAgICBjb25zdCB0aGVtZSA9IHRoaXMudGhlbWVzLmdldChpZCk7CiAgICBpZiAoIXRoZW1lKSByZXR1cm4gZmFsc2U7CiAgICB0aGlzLmFjdGl2ZUlkID0gaWQ7CiAgICB0aGlzLnNpbmsodGhlbWUpOwogICAgcmV0dXJuIHRydWU7CiAgfQoKICBjbGVhcigpOiB2b2lkIHsKICAgIHRoaXMuYWN0aXZlSWQgPSBudWxsOwogICAgdGhpcy5zaW5rKG51bGwpOwogIH0KCiAgZ2V0IGFjdGl2ZSgpOiBWYWxpZGF0ZWRUaGVtZSB8IG51bGwgewogICAgaWYgKCF0aGlzLmFjdGl2ZUlkKSByZXR1cm4gbnVsbDsKICAgIHJldHVybiB0aGlzLnRoZW1lcy5nZXQodGhpcy5hY3RpdmVJZCkgPz8gbnVsbDsKICB9CgogIGxpc3QoKTogVmFsaWRhdGVkVGhlbWVbXSB7CiAgICByZXR1cm4gWy4uLnRoaXMudGhlbWVzLnZhbHVlcygpXTsKICB9Cn0K
+export interface ThemeDefinition {
+  id: string;
+  name: string;
+  colors: Record<string, string>;
+  semantic?: Record<string, string>;
+}
+
+export interface ValidatedTheme {
+  id: string;
+  name: string;
+  colors: Record<string, string>;
+  semantic: Record<string, string>;
+}
+
+const COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+
+export function isColor(value: string): boolean {
+  return COLOR_PATTERN.test(value);
+}
+
+export function validateTheme(raw: ThemeDefinition): ValidatedTheme | null {
+  try {
+    if (!raw || typeof raw !== "object") return null;
+    if (typeof raw.id !== "string" || !raw.id) return null;
+    if (typeof raw.name !== "string" || !raw.name) return null;
+    const colors: Record<string, string> = {};
+    for (const [key, value] of Object.entries(raw.colors ?? {})) {
+      if (typeof value !== "string" || !isColor(value)) return null;
+      colors[key] = value;
+    }
+    const semantic: Record<string, string> = {};
+    for (const [key, value] of Object.entries(raw.semantic ?? {})) {
+      if (typeof value !== "string") return null;
+      if (value.startsWith("#")) {
+        if (!isColor(value)) return null;
+        semantic[key] = value;
+      } else if (colors[value] !== undefined) {
+        semantic[key] = colors[value] as string;
+      } else {
+        return null;
+      }
+    }
+    return { id: raw.id, name: raw.name, colors, semantic };
+  } catch {
+    return null;
+  }
+}
+
+export type ThemeSink = (theme: ValidatedTheme | null) => void;
+
+export class ThemeManager {
+  private themes = new Map<string, ValidatedTheme>();
+  private activeId: string | null = null;
+
+  constructor(private sink: ThemeSink) {}
+
+  add(raw: ThemeDefinition): boolean {
+    const theme = validateTheme(raw);
+    if (!theme) return false;
+    this.themes.set(theme.id, theme);
+    if (this.activeId === theme.id) this.sink(theme);
+    return true;
+  }
+
+  apply(id: string): boolean {
+    const theme = this.themes.get(id);
+    if (!theme) return false;
+    this.activeId = id;
+    this.sink(theme);
+    return true;
+  }
+
+  clear(): void {
+    this.activeId = null;
+    this.sink(null);
+  }
+
+  get active(): ValidatedTheme | null {
+    if (!this.activeId) return null;
+    return this.themes.get(this.activeId) ?? null;
+  }
+
+  list(): ValidatedTheme[] {
+    return [...this.themes.values()];
+  }
+}
