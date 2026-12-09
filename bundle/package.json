@@ -1,0 +1,15 @@
+{
+  "devDependencies": {
+    "hermes-compiler": "^250829098.0.19",
+    "rolldown": "^1.0.0",
+    "typescript": "^5.9.0"
+  },
+  "name": "nyosucord",
+  "private": true,
+  "scripts": {
+    "build": "rolldown -c rolldown.config.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
