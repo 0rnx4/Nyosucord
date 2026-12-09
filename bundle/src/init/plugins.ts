@@ -1,1 +1,440 @@
-aW1wb3J0IHR5cGUgeyBMb2dnZXIgfSBmcm9tICIuLi9saWIvbG9nZ2VyIjsKaW1wb3J0IHR5cGUgeyBNb2R1bGVSZWdpc3RyeSB9IGZyb20gIi4uL2xpYi9tb2R1bGVzIjsKaW1wb3J0IHR5cGUgeyBQYXRjaFNldCB9IGZyb20gIi4uL2xpYi9wYXRjaGVyIjsKaW1wb3J0IHR5cGUgeyBLZXlWYWx1ZVN0b3JhZ2UgfSBmcm9tICIuLi9saWIvc3RvcmFnZSI7CgpleHBvcnQgY29uc3QgQVBJX1ZFUlNJT04gPSAiMS4wLjAiOwoKZXhwb3J0IHR5cGUgUGx1Z2luU2V0dGluZ1R5cGUgPSAiYm9vbGVhbiIgfCAic3RyaW5nIiB8ICJudW1iZXIiIHwgInNlbGVjdCI7CgpleHBvcnQgaW50ZXJmYWNlIFBsdWdpblNldHRpbmdPcHRpb24gewogIHZhbHVlOiBzdHJpbmc7CiAgbGFiZWw6IHN0cmluZzsKfQoKZXhwb3J0IGludGVyZmFjZSBQbHVnaW5TZXR0aW5nRGVjbGFyYXRpb24gewogIGtleTogc3RyaW5nOwogIHR5cGU6IFBsdWdpblNldHRpbmdUeXBlOwogIGxhYmVsOiBzdHJpbmc7CiAgZGVzY3JpcHRpb24/OiBzdHJpbmc7CiAgZGVmYXVsdD86IGJvb2xlYW4gfCBzdHJpbmcgfCBudW1iZXI7CiAgb3B0aW9ucz86IFBsdWdpblNldHRpbmdPcHRpb25bXTsKfQoKZXhwb3J0IHR5cGUgUGx1Z2luU2V0dGluZ1ZhbHVlID0gYm9vbGVhbiB8IHN0cmluZyB8IG51bWJlcjsKCmV4cG9ydCBpbnRlcmZhY2UgUGx1Z2luTWFuaWZlc3QgewogIGlkOiBzdHJpbmc7CiAgbmFtZTogc3RyaW5nOwogIHZlcnNpb246IHN0cmluZzsKICBzcGVjOiBudW1iZXI7CiAgbWFpbjogc3RyaW5nOwogIGRlcGVuZGVuY2llcz86IFJlY29yZDxzdHJpbmcsIHN0cmluZz47CiAgcmVxdWlyZXM/OiB7CiAgICBhcGk/OiBzdHJpbmc7CiAgICBkaXNjb3JkPzogc3RyaW5nOwogIH07CiAgc2V0dGluZ3M/OiBQbHVnaW5TZXR0aW5nRGVjbGFyYXRpb25bXTsKfQoKZXhwb3J0IGludGVyZmFjZSBQbHVnaW5TZXR0aW5nc0FjY2Vzc29yIHsKICBnZXQoa2V5OiBzdHJpbmcpOiBQbHVnaW5TZXR0aW5nVmFsdWUgfCB1bmRlZmluZWQ7CiAgc2V0KGtleTogc3RyaW5nLCB2YWx1ZTogUGx1Z2luU2V0dGluZ1ZhbHVlKTogdm9pZDsKfQoKZXhwb3J0IGludGVyZmFjZSBQbHVnaW5Db250ZXh0IHsKICBsb2dnZXI6IExvZ2dlcjsKICBzdG9yYWdlOiBLZXlWYWx1ZVN0b3JhZ2U7CiAgcGF0Y2hlczogUGF0Y2hTZXQ7CiAgbW9kdWxlczogTW9kdWxlUmVnaXN0cnk7CiAgYXBpOiBzdHJpbmc7CiAgc2V0dGluZ3M6IFBsdWdpblNldHRpbmdzQWNjZXNzb3I7Cn0KCmV4cG9ydCBpbnRlcmZhY2UgUGx1Z2luSW5zdGFuY2UgewogIHN0YXJ0KGN0eDogUGx1Z2luQ29udGV4dCk6IHZvaWQgfCBQcm9taXNlPHZvaWQ+OwogIHN0b3AoKTogdm9pZCB8IFByb21pc2U8dm9pZD47Cn0KCmV4cG9ydCB0eXBlIFBsdWdpbkZhY3RvcnkgPSAoKSA9PiBQbHVnaW5JbnN0YW5jZTsKCmV4cG9ydCBpbnRlcmZhY2UgUmVqZWN0ZWRQbHVnaW4gewogIGlkOiBzdHJpbmc7CiAgcmVhc29uOiBzdHJpbmc7Cn0KCmV4cG9ydCBpbnRlcmZhY2UgTG9hZFJlc3VsdCB7CiAgbG9hZGVkOiBQbHVnaW5NYW5pZmVzdFtdOwogIHJlamVjdGVkOiBSZWplY3RlZFBsdWdpbltdOwp9CgppbnRlcmZhY2UgU2VtdmVyIHsKICBtYWpvcjogbnVtYmVyOwogIG1pbm9yOiBudW1iZXI7CiAgcGF0Y2g6IG51bWJlcjsKfQoKZXhwb3J0IGZ1bmN0aW9uIHBhcnNlU2VtdmVyKHJhdzogc3RyaW5nKTogU2VtdmVyIHwgbnVsbCB7CiAgaWYgKHR5cGVvZiByYXcgIT09ICJzdHJpbmciKSByZXR1cm4gbnVsbDsKICBjb25zdCBtYXRjaCA9IC9eKFxkKylcLihcZCspXC4oXGQrKSQvLmV4ZWMocmF3LnRyaW0oKSk7CiAgaWYgKCFtYXRjaCkgcmV0dXJuIG51bGw7CiAgcmV0dXJuIHsKICAgIG1ham9yOiBOdW1iZXIobWF0Y2hbMV0pLAogICAgbWlub3I6IE51bWJlcihtYXRjaFsyXSksCiAgICBwYXRjaDogTnVtYmVyKG1hdGNoWzNdKQogIH07Cn0KCmZ1bmN0aW9uIGNvbXBhcmUoYTogU2VtdmVyLCBiOiBTZW12ZXIpOiBudW1iZXIgewogIGlmIChhLm1ham9yICE9PSBiLm1ham9yKSByZXR1cm4gYS5tYWpvciAtIGIubWFqb3I7CiAgaWYgKGEubWlub3IgIT09IGIubWlub3IpIHJldHVybiBhLm1pbm9yIC0gYi5taW5vcjsKICByZXR1cm4gYS5wYXRjaCAtIGIucGF0Y2g7Cn0KCmV4cG9ydCBmdW5jdGlvbiBwYXJzZVZlcnNpb24ocmF3OiBzdHJpbmcpOiBTZW12ZXIgfCBudWxsIHsKICBpZiAodHlwZW9mIHJhdyAhPT0gInN0cmluZyIpIHJldHVybiBudWxsOwogIGNvbnN0IHN0cmljdCA9IHBhcnNlU2VtdmVyKHJhdyk7CiAgaWYgKHN0cmljdCkgcmV0dXJuIHN0cmljdDsKICBjb25zdCB0cmltbWVkID0gcmF3LnRyaW0oKTsKICBjb25zdCBwYWlyID0gL14oXGQrKVwuKFxkKykkLy5leGVjKHRyaW1tZWQpOwogIGlmIChwYWlyKSByZXR1cm4geyBtYWpvcjogTnVtYmVyKHBhaXJbMV0pLCBtaW5vcjogTnVtYmVyKHBhaXJbMl0pLCBwYXRjaDogMCB9OwogIHJldHVybiBudWxsOwp9CgpmdW5jdGlvbiB3aXRoVGltZW91dDxUPihydW46ICgpID0+IFByb21pc2U8VD4gfCBULCB0aW1lb3V0TXM6IG51bWJlciwgbWVzc2FnZTogc3RyaW5nKTogUHJvbWlzZTxUPiB7CiAgcmV0dXJuIG5ldyBQcm9taXNlPFQ+KChyZXNvbHZlLCByZWplY3QpID0+IHsKICAgIGNvbnN0IHRpbWVyID0gc2V0VGltZW91dCgoKSA9PiByZWplY3QobmV3IEVycm9yKG1lc3NhZ2UpKSwgdGltZW91dE1zKTsKICAgIFByb21pc2UucmVzb2x2ZSgpCiAgICAgIC50aGVuKHJ1bikKICAgICAgLnRoZW4oCiAgICAgICAgKHZhbHVlKSA9PiB7CiAgICAgICAgICBjbGVhclRpbWVvdXQodGltZXIpOwogICAgICAgICAgcmVzb2x2ZSh2YWx1ZSk7CiAgICAgICAgfSwKICAgICAgICAoY2F1c2U6IHVua25vd24pID0+IHsKICAgICAgICAgIGNsZWFyVGltZW91dCh0aW1lcik7CiAgICAgICAgICByZWplY3QoY2F1c2UgaW5zdGFuY2VvZiBFcnJvciA/IGNhdXNlIDogbmV3IEVycm9yKFN0cmluZyhjYXVzZSkpKTsKICAgICAgICB9CiAgICAgICk7CiAgfSk7Cn0KCmNvbnN0IFNUQVJUX1RJTUVPVVRfTVMgPSAxNTAwMDsKY29uc3QgU1RPUF9USU1FT1VUX01TID0gMTAwMDA7CgpleHBvcnQgZnVuY3Rpb24gc2F0aXNmaWVzKHZlcnNpb246IHN0cmluZywgcmFuZ2U6IHN0cmluZyk6IGJvb2xlYW4gewogIGNvbnN0IHYgPSBwYXJzZVZlcnNpb24odmVyc2lvbik7CiAgaWYgKCF2KSByZXR1cm4gZmFsc2U7CiAgY29uc3QgdHJpbW1lZCA9IHJhbmdlLnRyaW0oKTsKICBpZiAodHJpbW1lZC5zdGFydHNXaXRoKCJeIikpIHsKICAgIGNvbnN0IGJhc2UgPSBwYXJzZVZlcnNpb24odHJpbW1lZC5zbGljZSgxKSk7CiAgICBpZiAoIWJhc2UpIHJldHVybiBmYWxzZTsKICAgIGlmIChjb21wYXJlKHYsIGJhc2UpIDwgMCkgcmV0dXJuIGZhbHNlOwogICAgaWYgKGJhc2UubWFqb3IgPiAwKSByZXR1cm4gdi5tYWpvciA9PT0gYmFzZS5tYWpvcjsKICAgIGlmIChiYXNlLm1pbm9yID4gMCkgcmV0dXJuIHYubWFqb3IgPT09IDAgJiYgdi5taW5vciA9PT0gYmFzZS5taW5vcjsKICAgIHJldHVybiBjb21wYXJlKHYsIGJhc2UpID09PSAwOwogIH0KICBpZiAodHJpbW1lZC5zdGFydHNXaXRoKCI+PSIpKSB7CiAgICBjb25zdCBiYXNlID0gcGFyc2VWZXJzaW9uKHRyaW1tZWQuc2xpY2UoMikpOwogICAgaWYgKCFiYXNlKSByZXR1cm4gZmFsc2U7CiAgICByZXR1cm4gY29tcGFyZSh2LCBiYXNlKSA+PSAwOwogIH0KICBjb25zdCBleGFjdCA9IHBhcnNlVmVyc2lvbih0cmltbWVkKTsKICBpZiAoIWV4YWN0KSByZXR1cm4gZmFsc2U7CiAgcmV0dXJuIGNvbXBhcmUodiwgZXhhY3QpID09PSAwOwp9CgpmdW5jdGlvbiBkZXBlbmRlbmN5RmFpbHVyZSgKICBtYW5pZmVzdDogUGx1Z2luTWFuaWZlc3QsCiAgYXZhaWxhYmxlOiBSZWFkb25seU1hcDxzdHJpbmcsIHN0cmluZz4KKTogc3RyaW5nIHwgbnVsbCB7CiAgZm9yIChjb25zdCBbZGVwSWQsIHJhbmdlXSBvZiBPYmplY3QuZW50cmllcyhtYW5pZmVzdC5kZXBlbmRlbmNpZXMgPz8ge30pKSB7CiAgICBjb25zdCBkZXBWZXJzaW9uID0gZGVwSWQgPT09IG1hbmlmZXN0LmlkID8gbWFuaWZlc3QudmVyc2lvbiA6IGF2YWlsYWJsZS5nZXQoZGVwSWQpOwogICAgaWYgKCFkZXBWZXJzaW9uKSByZXR1cm4gYG1pc3NpbmcgZGVwZW5kZW5jeTogJHtkZXBJZH1gOwogICAgaWYgKCFzYXRpc2ZpZXMoZGVwVmVyc2lvbiwgcmFuZ2UpKSByZXR1cm4gYGRlcGVuZGVuY3kgbm90IHNhdGlzZmllZDogJHtkZXBJZH1AJHtyYW5nZX1gOwogIH0KICByZXR1cm4gbnVsbDsKfQoKY29uc3QgU0VUVElOR19UWVBFUzogUmVhZG9ubHlTZXQ8c3RyaW5nPiA9IG5ldyBTZXQoWyJib29sZWFuIiwgInN0cmluZyIsICJudW1iZXIiLCAic2VsZWN0Il0pOwoKZXhwb3J0IGZ1bmN0aW9uIHZhbGlkYXRlU2V0dGluZ0RlY2xhcmF0aW9ucyhtYW5pZmVzdDogUGx1Z2luTWFuaWZlc3QpOiBzdHJpbmcgfCBudWxsIHsKICBpZiAobWFuaWZlc3Quc2V0dGluZ3MgPT09IHVuZGVmaW5lZCkgcmV0dXJuIG51bGw7CiAgaWYgKCFBcnJheS5pc0FycmF5KG1hbmlmZXN0LnNldHRpbmdzKSkgcmV0dXJuICJzZXR0aW5ncyBtdXN0IGJlIGFuIGFycmF5IjsKICBjb25zdCBrZXlzID0gbmV3IFNldDxzdHJpbmc+KCk7CiAgZm9yIChjb25zdCBkZWNsYXJhdGlvbiBvZiBtYW5pZmVzdC5zZXR0aW5ncykgewogICAgaWYgKCFkZWNsYXJhdGlvbiB8fCB0eXBlb2YgZGVjbGFyYXRpb24gIT09ICJvYmplY3QiKSByZXR1cm4gImludmFsaWQgc2V0dGluZyBkZWNsYXJhdGlvbiI7CiAgICBpZiAodHlwZW9mIGRlY2xhcmF0aW9uLmtleSAhPT0gInN0cmluZyIgfHwgIWRlY2xhcmF0aW9uLmtleSkgcmV0dXJuICJzZXR0aW5nIG1pc3Npbmcga2V5IjsKICAgIGlmIChrZXlzLmhhcyhkZWNsYXJhdGlvbi5rZXkpKSByZXR1cm4gYGR1cGxpY2F0ZSBzZXR0aW5nIGtleTogJHtkZWNsYXJhdGlvbi5rZXl9YDsKICAgIGtleXMuYWRkKGRlY2xhcmF0aW9uLmtleSk7CiAgICBpZiAoIVNFVFRJTkdfVFlQRVMuaGFzKGRlY2xhcmF0aW9uLnR5cGUpKSByZXR1cm4gYGludmFsaWQgc2V0dGluZyB0eXBlOiAke2RlY2xhcmF0aW9uLmtleX1gOwogICAgaWYgKHR5cGVvZiBkZWNsYXJhdGlvbi5sYWJlbCAhPT0gInN0cmluZyIgfHwgIWRlY2xhcmF0aW9uLmxhYmVsKSB7CiAgICAgIHJldHVybiBgc2V0dGluZyBtaXNzaW5nIGxhYmVsOiAke2RlY2xhcmF0aW9uLmtleX1gOwogICAgfQogICAgaWYgKGRlY2xhcmF0aW9uLnR5cGUgPT09ICJzZWxlY3QiKSB7CiAgICAgIGlmICghQXJyYXkuaXNBcnJheShkZWNsYXJhdGlvbi5vcHRpb25zKSB8fCBkZWNsYXJhdGlvbi5vcHRpb25zLmxlbmd0aCA9PT0gMCkgewogICAgICAgIHJldHVybiBgc2VsZWN0IHNldHRpbmcgbmVlZHMgb3B0aW9uczogJHtkZWNsYXJhdGlvbi5rZXl9YDsKICAgICAgfQogICAgICBmb3IgKGNvbnN0IG9wdGlvbiBvZiBkZWNsYXJhdGlvbi5vcHRpb25zKSB7CiAgICAgICAgaWYgKCFvcHRpb24gfHwgdHlwZW9mIG9wdGlvbi52YWx1ZSAhPT0gInN0cmluZyIgfHwgdHlwZW9mIG9wdGlvbi5sYWJlbCAhPT0gInN0cmluZyIpIHsKICAgICAgICAgIHJldHVybiBgaW52YWxpZCBzZWxlY3Qgb3B0aW9uOiAke2RlY2xhcmF0aW9uLmtleX1gOwogICAgICAgIH0KICAgICAgfQogICAgICBpZiAoCiAgICAgICAgZGVjbGFyYXRpb24uZGVmYXVsdCAhPT0gdW5kZWZpbmVkICYmCiAgICAgICAgIWRlY2xhcmF0aW9uLm9wdGlvbnMuc29tZSgob3B0aW9uKSA9PiBvcHRpb24udmFsdWUgPT09IGRlY2xhcmF0aW9uLmRlZmF1bHQpCiAgICAgICkgewogICAgICAgIHJldHVybiBgc2VsZWN0IGRlZmF1bHQgbm90IGluIG9wdGlvbnM6ICR7ZGVjbGFyYXRpb24ua2V5fWA7CiAgICAgIH0KICAgIH0KICAgIGlmIChkZWNsYXJhdGlvbi5kZWZhdWx0ICE9PSB1bmRlZmluZWQpIHsKICAgICAgY29uc3Qga2luZCA9IHR5cGVvZiBkZWNsYXJhdGlvbi5kZWZhdWx0OwogICAgICBpZiAoZGVjbGFyYXRpb24udHlwZSA9PT0gImJvb2xlYW4iICYmIGtpbmQgIT09ICJib29sZWFuIikgewogICAgICAgIHJldHVybiBgc2V0dGluZyBkZWZhdWx0IHR5cGUgbWlzbWF0Y2g6ICR7ZGVjbGFyYXRpb24ua2V5fWA7CiAgICAgIH0KICAgICAgaWYgKGRlY2xhcmF0aW9uLnR5cGUgPT09ICJudW1iZXIiICYmIChraW5kICE9PSAibnVtYmVyIiB8fCAhTnVtYmVyLmlzRmluaXRlKGRlY2xhcmF0aW9uLmRlZmF1bHQpKSkgewogICAgICAgIHJldHVybiBgc2V0dGluZyBkZWZhdWx0IHR5cGUgbWlzbWF0Y2g6ICR7ZGVjbGFyYXRpb24ua2V5fWA7CiAgICAgIH0KICAgICAgaWYgKChkZWNsYXJhdGlvbi50eXBlID09PSAic3RyaW5nIiB8fCBkZWNsYXJhdGlvbi50eXBlID09PSAic2VsZWN0IikgJiYga2luZCAhPT0gInN0cmluZyIpIHsKICAgICAgICByZXR1cm4gYHNldHRpbmcgZGVmYXVsdCB0eXBlIG1pc21hdGNoOiAke2RlY2xhcmF0aW9uLmtleX1gOwogICAgICB9CiAgICB9CiAgfQogIHJldHVybiBudWxsOwp9CgpleHBvcnQgZnVuY3Rpb24gdmFsaWRhdGVNYW5pZmVzdCgKICBtYW5pZmVzdDogUGx1Z2luTWFuaWZlc3QsCiAgYXZhaWxhYmxlOiBSZWFkb25seU1hcDxzdHJpbmcsIHN0cmluZz4sCiAgZGlzY29yZFZlcnNpb246IHN0cmluZyB8IG51bGwKKTogc3RyaW5nIHwgbnVsbCB7CiAgaWYgKCFtYW5pZmVzdC5pZCB8fCB0eXBlb2YgbWFuaWZlc3QuaWQgIT09ICJzdHJpbmciKSByZXR1cm4gIm1pc3NpbmcgaWQiOwogIGlmICghcGFyc2VTZW12ZXIobWFuaWZlc3QudmVyc2lvbikpIHJldHVybiAiaW52YWxpZCB2ZXJzaW9uIjsKICBpZiAobWFuaWZlc3Quc3BlYyAhPT0gMyAmJiBtYW5pZmVzdC5zcGVjICE9PSA0KSByZXR1cm4gInVuc3VwcG9ydGVkIHNwZWMiOwogIGNvbnN0IHNldHRpbmdQcm9ibGVtID0gdmFsaWRhdGVTZXR0aW5nRGVjbGFyYXRpb25zKG1hbmlmZXN0KTsKICBpZiAoc2V0dGluZ1Byb2JsZW0pIHJldHVybiBzZXR0aW5nUHJvYmxlbTsKICBpZiAobWFuaWZlc3Quc3BlYyA9PT0gNCkgewogICAgaWYgKCFtYW5pZmVzdC5yZXF1aXJlcz8uYXBpKSByZXR1cm4gInNwZWMgNCByZXF1aXJlcyBhbiBhcGkgZGVwZW5kZW5jeSBkZWNsYXJhdGlvbiI7CiAgICBpZiAoIXNhdGlzZmllcyhBUElfVkVSU0lPTiwgbWFuaWZlc3QucmVxdWlyZXMuYXBpKSkgcmV0dXJuICJhcGkgdmVyc2lvbiBub3Qgc2F0aXNmaWVkIjsKICAgIGlmIChtYW5pZmVzdC5yZXF1aXJlcy5kaXNjb3JkICYmIGRpc2NvcmRWZXJzaW9uKSB7CiAgICAgIGlmICghc2F0aXNmaWVzKGRpc2NvcmRWZXJzaW9uLCBtYW5pZmVzdC5yZXF1aXJlcy5kaXNjb3JkKSkgewogICAgICAgIHJldHVybiAiZGlzY29yZCB2ZXJzaW9uIG5vdCBzYXRpc2ZpZWQiOwogICAgICB9CiAgICB9CiAgfQogIHJldHVybiBkZXBlbmRlbmN5RmFpbHVyZShtYW5pZmVzdCwgYXZhaWxhYmxlKTsKfQoKZXhwb3J0IGZ1bmN0aW9uIGZpbmRDeWNsZU1lbWJlcnMobWFuaWZlc3RzOiBNYXA8c3RyaW5nLCBQbHVnaW5NYW5pZmVzdD4pOiBTZXQ8c3RyaW5nPiB7CiAgY29uc3Qgc3RhdGUgPSBuZXcgTWFwPHN0cmluZywgbnVtYmVyPigpOwogIGNvbnN0IG1lbWJlcnMgPSBuZXcgU2V0PHN0cmluZz4oKTsKICBjb25zdCBzdGFjazogc3RyaW5nW10gPSBbXTsKICBjb25zdCB2aXNpdCA9IChpZDogc3RyaW5nKTogdm9pZCA9PiB7CiAgICBzdGF0ZS5zZXQoaWQsIDEpOwogICAgc3RhY2sucHVzaChpZCk7CiAgICBjb25zdCBtYW5pZmVzdCA9IG1hbmlmZXN0cy5nZXQoaWQpOwogICAgZm9yIChjb25zdCBkZXBJZCBvZiBPYmplY3Qua2V5cyhtYW5pZmVzdD8uZGVwZW5kZW5jaWVzID8/IHt9KSkgewogICAgICBpZiAoZGVwSWQgPT09IGlkIHx8ICFtYW5pZmVzdHMuaGFzKGRlcElkKSkgY29udGludWU7CiAgICAgIGNvbnN0IGRlcFN0YXRlID0gc3RhdGUuZ2V0KGRlcElkKSA/PyAwOwogICAgICBpZiAoZGVwU3RhdGUgPT09IDApIHsKICAgICAgICB2aXNpdChkZXBJZCk7CiAgICAgIH0gZWxzZSBpZiAoZGVwU3RhdGUgPT09IDEpIHsKICAgICAgICBjb25zdCBzdGFydCA9IHN0YWNrLmluZGV4T2YoZGVwSWQpOwogICAgICAgIGZvciAobGV0IGkgPSBzdGFydDsgaSA8IHN0YWNrLmxlbmd0aDsgaSsrKSBtZW1iZXJzLmFkZChzdGFja1tpXSBhcyBzdHJpbmcpOwogICAgICB9CiAgICB9CiAgICBzdGFjay5wb3AoKTsKICAgIHN0YXRlLnNldChpZCwgMik7CiAgfTsKICBmb3IgKGNvbnN0IGlkIG9mIG1hbmlmZXN0cy5rZXlzKCkpIHsKICAgIGlmICgoc3RhdGUuZ2V0KGlkKSA/PyAwKSA9PT0gMCkgdmlzaXQoaWQpOwogIH0KICByZXR1cm4gbWVtYmVyczsKfQoKZnVuY3Rpb24gc29ydEJ5RGVwZW5kZW5jaWVzKG1hbmlmZXN0czogUGx1Z2luTWFuaWZlc3RbXSk6IFBsdWdpbk1hbmlmZXN0W10gewogIGNvbnN0IGJ5SWQgPSBuZXcgTWFwKG1hbmlmZXN0cy5tYXAoKG0pID0+IFttLmlkLCBtXSkpOwogIGNvbnN0IGRvbmUgPSBuZXcgU2V0PHN0cmluZz4oKTsKICBjb25zdCBvcmRlcmVkOiBQbHVnaW5NYW5pZmVzdFtdID0gW107CiAgY29uc3QgdmlzaXQgPSAobWFuaWZlc3Q6IFBsdWdpbk1hbmlmZXN0LCB0cmFpbDogU2V0PHN0cmluZz4pOiB2b2lkID0+IHsKICAgIGlmIChkb25lLmhhcyhtYW5pZmVzdC5pZCkgfHwgdHJhaWwuaGFzKG1hbmlmZXN0LmlkKSkgcmV0dXJuOwogICAgdHJhaWwuYWRkKG1hbmlmZXN0LmlkKTsKICAgIGZvciAoY29uc3QgZGVwSWQgb2YgT2JqZWN0LmtleXMobWFuaWZlc3QuZGVwZW5kZW5jaWVzID8/IHt9KSkgewogICAgICBjb25zdCBkZXAgPSBkZXBJZCA9PT0gbWFuaWZlc3QuaWQgPyB1bmRlZmluZWQgOiBieUlkLmdldChkZXBJZCk7CiAgICAgIGlmIChkZXApIHZpc2l0KGRlcCwgdHJhaWwpOwogICAgfQogICAgdHJhaWwuZGVsZXRlKG1hbmlmZXN0LmlkKTsKICAgIGRvbmUuYWRkKG1hbmlmZXN0LmlkKTsKICAgIG9yZGVyZWQucHVzaChtYW5pZmVzdCk7CiAgfTsKICBmb3IgKGNvbnN0IG1hbmlmZXN0IG9mIG1hbmlmZXN0cykgdmlzaXQobWFuaWZlc3QsIG5ldyBTZXQ8c3RyaW5nPigpKTsKICByZXR1cm4gb3JkZXJlZDsKfQoKZXhwb3J0IHR5cGUgUGx1Z2luRmFjdG9yeUxvYWRlciA9ICgpID0+IFByb21pc2U8UGx1Z2luRmFjdG9yeSB8IG51bGw+OwoKZXhwb3J0IGNsYXNzIFBsdWdpblJlZ2lzdHJ5IHsKICBwcml2YXRlIG1hbmlmZXN0cyA9IG5ldyBNYXA8c3RyaW5nLCBQbHVnaW5NYW5pZmVzdD4oKTsKICBwcml2YXRlIGZhY3RvcmllcyA9IG5ldyBNYXA8c3RyaW5nLCBQbHVnaW5GYWN0b3J5PigpOwogIHByaXZhdGUgbGF6eUxvYWRlcnMgPSBuZXcgTWFwPHN0cmluZywgUGx1Z2luRmFjdG9yeUxvYWRlcj4oKTsKICBwcml2YXRlIGxhenlQZW5kaW5nID0gbmV3IE1hcDxzdHJpbmcsIFByb21pc2U8UGx1Z2luRmFjdG9yeSB8IG51bGw+PigpOwogIHByaXZhdGUgcnVubmluZyA9IG5ldyBNYXA8c3RyaW5nLCB7IGluc3RhbmNlOiBQbHVnaW5JbnN0YW5jZTsgY3R4OiBQbHVnaW5Db250ZXh0IH0+KCk7CiAgcHJpdmF0ZSBzdGFydGluZyA9IG5ldyBNYXA8c3RyaW5nLCBQcm9taXNlPGJvb2xlYW4+PigpOwoKICByZWdpc3RlcihtYW5pZmVzdDogUGx1Z2luTWFuaWZlc3QsIGZhY3Rvcnk6IFBsdWdpbkZhY3RvcnkpOiB2b2lkIHsKICAgIHRoaXMubWFuaWZlc3RzLnNldChtYW5pZmVzdC5pZCwgbWFuaWZlc3QpOwogICAgdGhpcy5mYWN0b3JpZXMuc2V0KG1hbmlmZXN0LmlkLCBmYWN0b3J5KTsKICAgIHRoaXMubGF6eUxvYWRlcnMuZGVsZXRlKG1hbmlmZXN0LmlkKTsKICAgIHRoaXMubGF6eVBlbmRpbmcuZGVsZXRlKG1hbmlmZXN0LmlkKTsKICB9CgogIHJlZ2lzdGVyTGF6eShtYW5pZmVzdDogUGx1Z2luTWFuaWZlc3QsIGxvYWRlcjogUGx1Z2luRmFjdG9yeUxvYWRlcik6IHZvaWQgewogICAgdGhpcy5tYW5pZmVzdHMuc2V0KG1hbmlmZXN0LmlkLCBtYW5pZmVzdCk7CiAgICBpZiAoIXRoaXMuZmFjdG9yaWVzLmhhcyhtYW5pZmVzdC5pZCkpIHRoaXMubGF6eUxvYWRlcnMuc2V0KG1hbmlmZXN0LmlkLCBsb2FkZXIpOwogIH0KCiAgcHJpdmF0ZSBhc3luYyByZXNvbHZlRmFjdG9yeShpZDogc3RyaW5nKTogUHJvbWlzZTxQbHVnaW5GYWN0b3J5IHwgbnVsbD4gewogICAgY29uc3QgZGlyZWN0ID0gdGhpcy5mYWN0b3JpZXMuZ2V0KGlkKTsKICAgIGlmIChkaXJlY3QpIHJldHVybiBkaXJlY3Q7CiAgICBjb25zdCBsb2FkZXIgPSB0aGlzLmxhenlMb2FkZXJzLmdldChpZCk7CiAgICBpZiAoIWxvYWRlcikgcmV0dXJuIG51bGw7CiAgICBsZXQgcGVuZGluZyA9IHRoaXMubGF6eVBlbmRpbmcuZ2V0KGlkKTsKICAgIGlmICghcGVuZGluZykgewogICAgICBwZW5kaW5nID0gbG9hZGVyKCkuY2F0Y2goKCkgPT4gbnVsbCk7CiAgICAgIHRoaXMubGF6eVBlbmRpbmcuc2V0KGlkLCBwZW5kaW5nKTsKICAgIH0KICAgIGNvbnN0IGZhY3RvcnkgPSBhd2FpdCBwZW5kaW5nOwogICAgaWYgKGZhY3RvcnkpIHsKICAgICAgdGhpcy5mYWN0b3JpZXMuc2V0KGlkLCBmYWN0b3J5KTsKICAgICAgdGhpcy5sYXp5TG9hZGVycy5kZWxldGUoaWQpOwogICAgICB0aGlzLmxhenlQZW5kaW5nLmRlbGV0ZShpZCk7CiAgICB9IGVsc2UgaWYgKHRoaXMubGF6eVBlbmRpbmcuZ2V0KGlkKSA9PT0gcGVuZGluZykgewogICAgICB0aGlzLmxhenlQZW5kaW5nLmRlbGV0ZShpZCk7CiAgICB9CiAgICByZXR1cm4gZmFjdG9yeTsKICB9CgogIGhhcyhpZDogc3RyaW5nKTogYm9vbGVhbiB7CiAgICByZXR1cm4gdGhpcy5tYW5pZmVzdHMuaGFzKGlkKTsKICB9CgogIGxpc3QoKTogUGx1Z2luTWFuaWZlc3RbXSB7CiAgICByZXR1cm4gWy4uLnRoaXMubWFuaWZlc3RzLnZhbHVlcygpXTsKICB9CgogIHZlcnNpb25zKCk6IFJlYWRvbmx5TWFwPHN0cmluZywgc3RyaW5nPiB7CiAgICBjb25zdCBtYXAgPSBuZXcgTWFwPHN0cmluZywgc3RyaW5nPigpOwogICAgZm9yIChjb25zdCBbaWQsIG1hbmlmZXN0XSBvZiB0aGlzLm1hbmlmZXN0cykgbWFwLnNldChpZCwgbWFuaWZlc3QudmVyc2lvbik7CiAgICByZXR1cm4gbWFwOwogIH0KCiAgcGxhbihkaXNjb3JkVmVyc2lvbjogc3RyaW5nIHwgbnVsbCk6IExvYWRSZXN1bHQgewogICAgY29uc3QgcmVqZWN0ZWQgPSBuZXcgTWFwPHN0cmluZywgc3RyaW5nPigpOwogICAgY29uc3QgYXZhaWxhYmxlID0gdGhpcy52ZXJzaW9ucygpOwogICAgY29uc3Qgc3Vydml2aW5nID0gbmV3IE1hcDxzdHJpbmcsIFBsdWdpbk1hbmlmZXN0PigpOwogICAgZm9yIChjb25zdCBtYW5pZmVzdCBvZiB0aGlzLm1hbmlmZXN0cy52YWx1ZXMoKSkgewogICAgICBjb25zdCByZWFzb24gPSB2YWxpZGF0ZU1hbmlmZXN0KG1hbmlmZXN0LCBhdmFpbGFibGUsIGRpc2NvcmRWZXJzaW9uKTsKICAgICAgaWYgKHJlYXNvbikgcmVqZWN0ZWQuc2V0KG1hbmlmZXN0LmlkLCByZWFzb24pOwogICAgICBlbHNlIHN1cnZpdmluZy5zZXQobWFuaWZlc3QuaWQsIG1hbmlmZXN0KTsKICAgIH0KICAgIGZvciAoY29uc3QgaWQgb2YgZmluZEN5Y2xlTWVtYmVycyhzdXJ2aXZpbmcpKSB7CiAgICAgIHJlamVjdGVkLnNldChpZCwgImNpcmN1bGFyIGRlcGVuZGVuY3kiKTsKICAgICAgc3Vydml2aW5nLmRlbGV0ZShpZCk7CiAgICB9CiAgICBsZXQgY2hhbmdlZCA9IHRydWU7CiAgICB3aGlsZSAoY2hhbmdlZCkgewogICAgICBjaGFuZ2VkID0gZmFsc2U7CiAgICAgIGNvbnN0IHN1cnZpdmluZ1ZlcnNpb25zID0gbmV3IE1hcDxzdHJpbmcsIHN0cmluZz4oKTsKICAgICAgZm9yIChjb25zdCBbaWQsIG1hbmlmZXN0XSBvZiBzdXJ2aXZpbmcpIHN1cnZpdmluZ1ZlcnNpb25zLnNldChpZCwgbWFuaWZlc3QudmVyc2lvbik7CiAgICAgIGZvciAoY29uc3QgbWFuaWZlc3Qgb2YgWy4uLnN1cnZpdmluZy52YWx1ZXMoKV0pIHsKICAgICAgICBjb25zdCByZWFzb24gPSBkZXBlbmRlbmN5RmFpbHVyZShtYW5pZmVzdCwgc3Vydml2aW5nVmVyc2lvbnMpOwogICAgICAgIGlmIChyZWFzb24pIHsKICAgICAgICAgIHJlamVjdGVkLnNldChtYW5pZmVzdC5pZCwgcmVhc29uKTsKICAgICAgICAgIHN1cnZpdmluZy5kZWxldGUobWFuaWZlc3QuaWQpOwogICAgICAgICAgY2hhbmdlZCA9IHRydWU7CiAgICAgICAgfQogICAgICB9CiAgICB9CiAgICByZXR1cm4gewogICAgICBsb2FkZWQ6IHNvcnRCeURlcGVuZGVuY2llcyhbLi4uc3Vydml2aW5nLnZhbHVlcygpXSksCiAgICAgIHJlamVjdGVkOiBbLi4ucmVqZWN0ZWQuZW50cmllcygpXS5tYXAoKFtpZCwgcmVhc29uXSkgPT4gKHsgaWQsIHJlYXNvbiB9KSkKICAgIH07CiAgfQoKICBzdGFydE9uZSgKICAgIGlkOiBzdHJpbmcsCiAgICBtYWtlQ29udGV4dDogKG1hbmlmZXN0OiBQbHVnaW5NYW5pZmVzdCkgPT4gUGx1Z2luQ29udGV4dAogICk6IFByb21pc2U8Ym9vbGVhbj4gewogICAgaWYgKHRoaXMucnVubmluZy5oYXMoaWQpKSByZXR1cm4gUHJvbWlzZS5yZXNvbHZlKGZhbHNlKTsKICAgIGNvbnN0IHBlbmRpbmcgPSB0aGlzLnN0YXJ0aW5nLmdldChpZCk7CiAgICBpZiAocGVuZGluZykgcmV0dXJuIHBlbmRpbmc7CiAgICBjb25zdCBtYW5pZmVzdCA9IHRoaXMubWFuaWZlc3RzLmdldChpZCk7CiAgICBpZiAoIW1hbmlmZXN0KSByZXR1cm4gUHJvbWlzZS5yZXNvbHZlKGZhbHNlKTsKICAgIGlmICghdGhpcy5mYWN0b3JpZXMuaGFzKGlkKSAmJiAhdGhpcy5sYXp5TG9hZGVycy5oYXMoaWQpKSByZXR1cm4gUHJvbWlzZS5yZXNvbHZlKGZhbHNlKTsKICAgIGNvbnN0IHRhc2sgPSAoYXN5bmMgKCk6IFByb21pc2U8Ym9vbGVhbj4gPT4gewogICAgICBsZXQgY3R4OiBQbHVnaW5Db250ZXh0IHwgbnVsbCA9IG51bGw7CiAgICAgIGxldCBpbnN0YW5jZTogUGx1Z2luSW5zdGFuY2UgfCBudWxsID0gbnVsbDsKICAgICAgdHJ5IHsKICAgICAgICBjb25zdCBmYWN0b3J5ID0gYXdhaXQgdGhpcy5yZXNvbHZlRmFjdG9yeShpZCk7CiAgICAgICAgaWYgKCFmYWN0b3J5KSB0aHJvdyBuZXcgRXJyb3IoYHBsdWdpbiBjb2RlIGNvdWxkIG5vdCBiZSBsb2FkZWQ6ICR7aWR9YCk7CiAgICAgICAgY29uc3QgY3JlYXRlZEN0eCA9IG1ha2VDb250ZXh0KG1hbmlmZXN0KTsKICAgICAgICBjb25zdCBjcmVhdGVkID0gZmFjdG9yeSgpOwogICAgICAgIGN0eCA9IGNyZWF0ZWRDdHg7CiAgICAgICAgaW5zdGFuY2UgPSBjcmVhdGVkOwogICAgICAgIGF3YWl0IHdpdGhUaW1lb3V0KAogICAgICAgICAgKCkgPT4gY3JlYXRlZC5zdGFydChjcmVhdGVkQ3R4KSwKICAgICAgICAgIFNUQVJUX1RJTUVPVVRfTVMsCiAgICAgICAgICBgcGx1Z2luIHN0YXJ0IHRpbWVkIG91dDogJHtpZH1gCiAgICAgICAgKTsKICAgICAgICB0aGlzLnJ1bm5pbmcuc2V0KGlkLCB7IGluc3RhbmNlOiBjcmVhdGVkLCBjdHg6IGNyZWF0ZWRDdHggfSk7CiAgICAgICAgcmV0dXJuIHRydWU7CiAgICAgIH0gY2F0Y2ggKGNhdXNlKSB7CiAgICAgICAgaWYgKGluc3RhbmNlKSB7CiAgICAgICAgICB0cnkgewogICAgICAgICAgICBhd2FpdCB3aXRoVGltZW91dCgKICAgICAgICAgICAgICAoKSA9PiAoaW5zdGFuY2UgYXMgUGx1Z2luSW5zdGFuY2UpLnN0b3AoKSwKICAgICAgICAgICAgICBTVE9QX1RJTUVPVVRfTVMsCiAgICAgICAgICAgICAgYHBsdWdpbiBzdG9wIHRpbWVkIG91dDogJHtpZH1gCiAgICAgICAgICAgICk7CiAgICAgICAgICB9IGNhdGNoIHsKICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgaWYgKGN0eCkgY3R4LnBhdGNoZXMucmV2ZXJ0QWxsKCk7CiAgICAgICAgdGhyb3cgY2F1c2U7CiAgICAgIH0KICAgIH0pKCk7CiAgICB0aGlzLnN0YXJ0aW5nLnNldChpZCwgdGFzayk7CiAgICBjb25zdCBjbGVhciA9ICgpOiB2b2lkID0+IHsKICAgICAgaWYgKHRoaXMuc3RhcnRpbmcuZ2V0KGlkKSA9PT0gdGFzaykgdGhpcy5zdGFydGluZy5kZWxldGUoaWQpOwogICAgfTsKICAgIHZvaWQgdGFzay50aGVuKGNsZWFyLCBjbGVhcik7CiAgICByZXR1cm4gdGFzazsKICB9CgogIGFzeW5jIHN0b3BPbmUoaWQ6IHN0cmluZyk6IFByb21pc2U8dm9pZD4gewogICAgY29uc3QgcGVuZGluZyA9IHRoaXMuc3RhcnRpbmcuZ2V0KGlkKTsKICAgIGlmIChwZW5kaW5nKSB7CiAgICAgIHRyeSB7CiAgICAgICAgYXdhaXQgcGVuZGluZzsKICAgICAgfSBjYXRjaCB7CiAgICAgIH0KICAgIH0KICAgIGNvbnN0IGVudHJ5ID0gdGhpcy5ydW5uaW5nLmdldChpZCk7CiAgICBpZiAoIWVudHJ5KSByZXR1cm47CiAgICB0aGlzLnJ1bm5pbmcuZGVsZXRlKGlkKTsKICAgIHRyeSB7CiAgICAgIGF3YWl0IHdpdGhUaW1lb3V0KAogICAgICAgICgpID0+IGVudHJ5Lmluc3RhbmNlLnN0b3AoKSwKICAgICAgICBTVE9QX1RJTUVPVVRfTVMsCiAgICAgICAgYHBsdWdpbiBzdG9wIHRpbWVkIG91dDogJHtpZH1gCiAgICAgICk7CiAgICB9IGNhdGNoIHsKICAgIH0gZmluYWxseSB7CiAgICAgIGVudHJ5LmN0eC5wYXRjaGVzLnJldmVydEFsbCgpOwogICAgfQogIH0KCiAgaXNSdW5uaW5nKGlkOiBzdHJpbmcpOiBib29sZWFuIHsKICAgIHJldHVybiB0aGlzLnJ1bm5pbmcuaGFzKGlkKTsKICB9Cn0K
+import type { Logger } from "../lib/logger";
+import type { ModuleRegistry } from "../lib/modules";
+import type { PatchSet } from "../lib/patcher";
+import type { KeyValueStorage } from "../lib/storage";
+
+export const API_VERSION = "1.0.0";
+
+export type PluginSettingType = "boolean" | "string" | "number" | "select";
+
+export interface PluginSettingOption {
+  value: string;
+  label: string;
+}
+
+export interface PluginSettingDeclaration {
+  key: string;
+  type: PluginSettingType;
+  label: string;
+  description?: string;
+  default?: boolean | string | number;
+  options?: PluginSettingOption[];
+}
+
+export type PluginSettingValue = boolean | string | number;
+
+export interface PluginManifest {
+  id: string;
+  name: string;
+  version: string;
+  spec: number;
+  main: string;
+  dependencies?: Record<string, string>;
+  requires?: {
+    api?: string;
+    discord?: string;
+  };
+  settings?: PluginSettingDeclaration[];
+}
+
+export interface PluginSettingsAccessor {
+  get(key: string): PluginSettingValue | undefined;
+  set(key: string, value: PluginSettingValue): void;
+}
+
+export interface PluginContext {
+  logger: Logger;
+  storage: KeyValueStorage;
+  patches: PatchSet;
+  modules: ModuleRegistry;
+  api: string;
+  settings: PluginSettingsAccessor;
+}
+
+export interface PluginInstance {
+  start(ctx: PluginContext): void | Promise<void>;
+  stop(): void | Promise<void>;
+}
+
+export type PluginFactory = () => PluginInstance;
+
+export interface RejectedPlugin {
+  id: string;
+  reason: string;
+}
+
+export interface LoadResult {
+  loaded: PluginManifest[];
+  rejected: RejectedPlugin[];
+}
+
+interface Semver {
+  major: number;
+  minor: number;
+  patch: number;
+}
+
+export function parseSemver(raw: string): Semver | null {
+  if (typeof raw !== "string") return null;
+  const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(raw.trim());
+  if (!match) return null;
+  return {
+    major: Number(match[1]),
+    minor: Number(match[2]),
+    patch: Number(match[3])
+  };
+}
+
+function compare(a: Semver, b: Semver): number {
+  if (a.major !== b.major) return a.major - b.major;
+  if (a.minor !== b.minor) return a.minor - b.minor;
+  return a.patch - b.patch;
+}
+
+export function parseVersion(raw: string): Semver | null {
+  if (typeof raw !== "string") return null;
+  const strict = parseSemver(raw);
+  if (strict) return strict;
+  const trimmed = raw.trim();
+  const pair = /^(\d+)\.(\d+)$/.exec(trimmed);
+  if (pair) return { major: Number(pair[1]), minor: Number(pair[2]), patch: 0 };
+  return null;
+}
+
+function withTimeout<T>(run: () => Promise<T> | T, timeoutMs: number, message: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(message)), timeoutMs);
+    Promise.resolve()
+      .then(run)
+      .then(
+        (value) => {
+          clearTimeout(timer);
+          resolve(value);
+        },
+        (cause: unknown) => {
+          clearTimeout(timer);
+          reject(cause instanceof Error ? cause : new Error(String(cause)));
+        }
+      );
+  });
+}
+
+const START_TIMEOUT_MS = 15000;
+const STOP_TIMEOUT_MS = 10000;
+
+export function satisfies(version: string, range: string): boolean {
+  const v = parseVersion(version);
+  if (!v) return false;
+  const trimmed = range.trim();
+  if (trimmed.startsWith("^")) {
+    const base = parseVersion(trimmed.slice(1));
+    if (!base) return false;
+    if (compare(v, base) < 0) return false;
+    if (base.major > 0) return v.major === base.major;
+    if (base.minor > 0) return v.major === 0 && v.minor === base.minor;
+    return compare(v, base) === 0;
+  }
+  if (trimmed.startsWith(">=")) {
+    const base = parseVersion(trimmed.slice(2));
+    if (!base) return false;
+    return compare(v, base) >= 0;
+  }
+  const exact = parseVersion(trimmed);
+  if (!exact) return false;
+  return compare(v, exact) === 0;
+}
+
+function dependencyFailure(
+  manifest: PluginManifest,
+  available: ReadonlyMap<string, string>
+): string | null {
+  for (const [depId, range] of Object.entries(manifest.dependencies ?? {})) {
+    const depVersion = depId === manifest.id ? manifest.version : available.get(depId);
+    if (!depVersion) return `missing dependency: ${depId}`;
+    if (!satisfies(depVersion, range)) return `dependency not satisfied: ${depId}@${range}`;
+  }
+  return null;
+}
+
+const SETTING_TYPES: ReadonlySet<string> = new Set(["boolean", "string", "number", "select"]);
+
+export function validateSettingDeclarations(manifest: PluginManifest): string | null {
+  if (manifest.settings === undefined) return null;
+  if (!Array.isArray(manifest.settings)) return "settings must be an array";
+  const keys = new Set<string>();
+  for (const declaration of manifest.settings) {
+    if (!declaration || typeof declaration !== "object") return "invalid setting declaration";
+    if (typeof declaration.key !== "string" || !declaration.key) return "setting missing key";
+    if (keys.has(declaration.key)) return `duplicate setting key: ${declaration.key}`;
+    keys.add(declaration.key);
+    if (!SETTING_TYPES.has(declaration.type)) return `invalid setting type: ${declaration.key}`;
+    if (typeof declaration.label !== "string" || !declaration.label) {
+      return `setting missing label: ${declaration.key}`;
+    }
+    if (declaration.type === "select") {
+      if (!Array.isArray(declaration.options) || declaration.options.length === 0) {
+        return `select setting needs options: ${declaration.key}`;
+      }
+      for (const option of declaration.options) {
+        if (!option || typeof option.value !== "string" || typeof option.label !== "string") {
+          return `invalid select option: ${declaration.key}`;
+        }
+      }
+      if (
+        declaration.default !== undefined &&
+        !declaration.options.some((option) => option.value === declaration.default)
+      ) {
+        return `select default not in options: ${declaration.key}`;
+      }
+    }
+    if (declaration.default !== undefined) {
+      const kind = typeof declaration.default;
+      if (declaration.type === "boolean" && kind !== "boolean") {
+        return `setting default type mismatch: ${declaration.key}`;
+      }
+      if (declaration.type === "number" && (kind !== "number" || !Number.isFinite(declaration.default))) {
+        return `setting default type mismatch: ${declaration.key}`;
+      }
+      if ((declaration.type === "string" || declaration.type === "select") && kind !== "string") {
+        return `setting default type mismatch: ${declaration.key}`;
+      }
+    }
+  }
+  return null;
+}
+
+export function validateManifest(
+  manifest: PluginManifest,
+  available: ReadonlyMap<string, string>,
+  discordVersion: string | null
+): string | null {
+  if (!manifest.id || typeof manifest.id !== "string") return "missing id";
+  if (!parseSemver(manifest.version)) return "invalid version";
+  if (manifest.spec !== 3 && manifest.spec !== 4) return "unsupported spec";
+  const settingProblem = validateSettingDeclarations(manifest);
+  if (settingProblem) return settingProblem;
+  if (manifest.spec === 4) {
+    if (!manifest.requires?.api) return "spec 4 requires an api dependency declaration";
+    if (!satisfies(API_VERSION, manifest.requires.api)) return "api version not satisfied";
+    if (manifest.requires.discord && discordVersion) {
+      if (!satisfies(discordVersion, manifest.requires.discord)) {
+        return "discord version not satisfied";
+      }
+    }
+  }
+  return dependencyFailure(manifest, available);
+}
+
+export function findCycleMembers(manifests: Map<string, PluginManifest>): Set<string> {
+  const state = new Map<string, number>();
+  const members = new Set<string>();
+  const stack: string[] = [];
+  const visit = (id: string): void => {
+    state.set(id, 1);
+    stack.push(id);
+    const manifest = manifests.get(id);
+    for (const depId of Object.keys(manifest?.dependencies ?? {})) {
+      if (depId === id || !manifests.has(depId)) continue;
+      const depState = state.get(depId) ?? 0;
+      if (depState === 0) {
+        visit(depId);
+      } else if (depState === 1) {
+        const start = stack.indexOf(depId);
+        for (let i = start; i < stack.length; i++) members.add(stack[i] as string);
+      }
+    }
+    stack.pop();
+    state.set(id, 2);
+  };
+  for (const id of manifests.keys()) {
+    if ((state.get(id) ?? 0) === 0) visit(id);
+  }
+  return members;
+}
+
+function sortByDependencies(manifests: PluginManifest[]): PluginManifest[] {
+  const byId = new Map(manifests.map((m) => [m.id, m]));
+  const done = new Set<string>();
+  const ordered: PluginManifest[] = [];
+  const visit = (manifest: PluginManifest, trail: Set<string>): void => {
+    if (done.has(manifest.id) || trail.has(manifest.id)) return;
+    trail.add(manifest.id);
+    for (const depId of Object.keys(manifest.dependencies ?? {})) {
+      const dep = depId === manifest.id ? undefined : byId.get(depId);
+      if (dep) visit(dep, trail);
+    }
+    trail.delete(manifest.id);
+    done.add(manifest.id);
+    ordered.push(manifest);
+  };
+  for (const manifest of manifests) visit(manifest, new Set<string>());
+  return ordered;
+}
+
+export type PluginFactoryLoader = () => Promise<PluginFactory | null>;
+
+export class PluginRegistry {
+  private manifests = new Map<string, PluginManifest>();
+  private factories = new Map<string, PluginFactory>();
+  private lazyLoaders = new Map<string, PluginFactoryLoader>();
+  private lazyPending = new Map<string, Promise<PluginFactory | null>>();
+  private running = new Map<string, { instance: PluginInstance; ctx: PluginContext }>();
+  private starting = new Map<string, Promise<boolean>>();
+
+  register(manifest: PluginManifest, factory: PluginFactory): void {
+    this.manifests.set(manifest.id, manifest);
+    this.factories.set(manifest.id, factory);
+    this.lazyLoaders.delete(manifest.id);
+    this.lazyPending.delete(manifest.id);
+  }
+
+  registerLazy(manifest: PluginManifest, loader: PluginFactoryLoader): void {
+    this.manifests.set(manifest.id, manifest);
+    if (!this.factories.has(manifest.id)) this.lazyLoaders.set(manifest.id, loader);
+  }
+
+  private async resolveFactory(id: string): Promise<PluginFactory | null> {
+    const direct = this.factories.get(id);
+    if (direct) return direct;
+    const loader = this.lazyLoaders.get(id);
+    if (!loader) return null;
+    let pending = this.lazyPending.get(id);
+    if (!pending) {
+      pending = loader().catch(() => null);
+      this.lazyPending.set(id, pending);
+    }
+    const factory = await pending;
+    if (factory) {
+      this.factories.set(id, factory);
+      this.lazyLoaders.delete(id);
+      this.lazyPending.delete(id);
+    } else if (this.lazyPending.get(id) === pending) {
+      this.lazyPending.delete(id);
+    }
+    return factory;
+  }
+
+  has(id: string): boolean {
+    return this.manifests.has(id);
+  }
+
+  list(): PluginManifest[] {
+    return [...this.manifests.values()];
+  }
+
+  versions(): ReadonlyMap<string, string> {
+    const map = new Map<string, string>();
+    for (const [id, manifest] of this.manifests) map.set(id, manifest.version);
+    return map;
+  }
+
+  plan(discordVersion: string | null): LoadResult {
+    const rejected = new Map<string, string>();
+    const available = this.versions();
+    const surviving = new Map<string, PluginManifest>();
+    for (const manifest of this.manifests.values()) {
+      const reason = validateManifest(manifest, available, discordVersion);
+      if (reason) rejected.set(manifest.id, reason);
+      else surviving.set(manifest.id, manifest);
+    }
+    for (const id of findCycleMembers(surviving)) {
+      rejected.set(id, "circular dependency");
+      surviving.delete(id);
+    }
+    let changed = true;
+    while (changed) {
+      changed = false;
+      const survivingVersions = new Map<string, string>();
+      for (const [id, manifest] of surviving) survivingVersions.set(id, manifest.version);
+      for (const manifest of [...surviving.values()]) {
+        const reason = dependencyFailure(manifest, survivingVersions);
+        if (reason) {
+          rejected.set(manifest.id, reason);
+          surviving.delete(manifest.id);
+          changed = true;
+        }
+      }
+    }
+    return {
+      loaded: sortByDependencies([...surviving.values()]),
+      rejected: [...rejected.entries()].map(([id, reason]) => ({ id, reason }))
+    };
+  }
+
+  startOne(
+    id: string,
+    makeContext: (manifest: PluginManifest) => PluginContext
+  ): Promise<boolean> {
+    if (this.running.has(id)) return Promise.resolve(false);
+    const pending = this.starting.get(id);
+    if (pending) return pending;
+    const manifest = this.manifests.get(id);
+    if (!manifest) return Promise.resolve(false);
+    if (!this.factories.has(id) && !this.lazyLoaders.has(id)) return Promise.resolve(false);
+    const task = (async (): Promise<boolean> => {
+      let ctx: PluginContext | null = null;
+      let instance: PluginInstance | null = null;
+      try {
+        const factory = await this.resolveFactory(id);
+        if (!factory) throw new Error(`plugin code could not be loaded: ${id}`);
+        const createdCtx = makeContext(manifest);
+        const created = factory();
+        ctx = createdCtx;
+        instance = created;
+        await withTimeout(
+          () => created.start(createdCtx),
+          START_TIMEOUT_MS,
+          `plugin start timed out: ${id}`
+        );
+        this.running.set(id, { instance: created, ctx: createdCtx });
+        return true;
+      } catch (cause) {
+        if (instance) {
+          try {
+            await withTimeout(
+              () => (instance as PluginInstance).stop(),
+              STOP_TIMEOUT_MS,
+              `plugin stop timed out: ${id}`
+            );
+          } catch {
+          }
+        }
+        if (ctx) ctx.patches.revertAll();
+        throw cause;
+      }
+    })();
+    this.starting.set(id, task);
+    const clear = (): void => {
+      if (this.starting.get(id) === task) this.starting.delete(id);
+    };
+    void task.then(clear, clear);
+    return task;
+  }
+
+  async stopOne(id: string): Promise<void> {
+    const pending = this.starting.get(id);
+    if (pending) {
+      try {
+        await pending;
+      } catch {
+      }
+    }
+    const entry = this.running.get(id);
+    if (!entry) return;
+    this.running.delete(id);
+    try {
+      await withTimeout(
+        () => entry.instance.stop(),
+        STOP_TIMEOUT_MS,
+        `plugin stop timed out: ${id}`
+      );
+    } catch {
+    } finally {
+      entry.ctx.patches.revertAll();
+    }
+  }
+
+  isRunning(id: string): boolean {
+    return this.running.has(id);
+  }
+}
