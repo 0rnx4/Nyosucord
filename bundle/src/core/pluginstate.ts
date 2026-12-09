@@ -5,6 +5,8 @@ import type {
 } from "../init/plugins";
 import type { KeyValueStorage } from "../lib/storage";
 
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
 const KEY = "nyosu.plugins.state";
 const FAILURES_KEY = "nyosu.plugins.failures";
 
@@ -93,8 +95,7 @@ export class PluginStateStore {
   }
 
   setEnabled(id: string, enabled: boolean): void {
-    const map = this.read();
-    map[id] = enabled;
+    const map: Record<string, boolean> = { ...this.read(), [id]: enabled };
     try {
       const raw = JSON.stringify(map);
       this.storage.set(KEY, raw);
@@ -133,6 +134,7 @@ export class PluginStateStore {
       if (!parsed || typeof parsed !== "object") return {};
       const out: Record<string, number> = {};
       for (const [key, value] of Object.entries(parsed)) {
+        if (FORBIDDEN_KEYS.has(key)) continue;
         if (typeof value === "number" && Number.isFinite(value) && value > 0) {
           out[key] = Math.floor(value);
         }
@@ -156,6 +158,7 @@ export class PluginStateStore {
       if (!parsed || typeof parsed !== "object") return {};
       const out: Record<string, boolean> = {};
       for (const [key, value] of Object.entries(parsed)) {
+        if (FORBIDDEN_KEYS.has(key)) continue;
         if (typeof value === "boolean") out[key] = value;
       }
       this.cachedRaw = raw;

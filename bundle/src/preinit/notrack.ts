@@ -80,9 +80,13 @@ export function installNoTrack(patches: PatchSet): void {
   if (g.XMLHttpRequest) {
     const proto = g.XMLHttpRequest.prototype;
     patches.wrap(proto, "open", (original) =>
-      function (this: { __nyosuUrl?: string }, method: string, url: string, ...rest: unknown[]) {
-        this.__nyosuUrl = url;
-        return original.call(this, method, url, ...rest);
+      function (this: { __nyosuUrl?: string }, method: string, url: unknown, ...rest: unknown[]) {
+        try {
+          this.__nyosuUrl = typeof url === "string" ? url : url != null ? String(url) : "";
+        } catch {
+          this.__nyosuUrl = "";
+        }
+        return original.call(this, method, url as string, ...rest);
       }
     );
     patches.wrap(proto, "send", (original) =>

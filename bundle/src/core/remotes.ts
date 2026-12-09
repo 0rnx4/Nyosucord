@@ -50,12 +50,16 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
   });
 }
 
+const MAX_REMOTE_BYTES = 2 * 1024 * 1024;
+
 async function fetchText(url: string, timeoutMs: number): Promise<string> {
   const fetchFn = getFetch();
   if (!fetchFn) throw new Error("fetch is not available");
   const response = await withTimeout(fetchFn(url), timeoutMs);
   if (response.ok === false) throw new Error(`http ${response.status ?? "error"}`);
-  return withTimeout(response.text(), timeoutMs);
+  const text = await withTimeout(response.text(), timeoutMs);
+  if (text.length > MAX_REMOTE_BYTES) throw new Error("remote payload too large");
+  return text;
 }
 
 function parseEntry(item: unknown): RemoteEntry | null {
@@ -107,10 +111,14 @@ export function evaluatePlugin(code: string): PluginFactory | null {
   }
   try {
     const factory = new Function("module", "exports", "nyosu", code) as unknown as PluginModuleFn;
-    const moduleObject: { exports: unknown } = { exports: undefined };
-    factory(moduleObject, moduleObject.exports, { version: API_VERSION });
+    const exportsObj: Record<string, unknown> = {};
+    const moduleObject: { exports: unknown } = { exports: exportsObj };
+    factory(moduleObject, exportsObj, { version: API_VERSION });
     let exported = moduleObject.exports;
-    if (exported === undefined) {
+    if (
+      exported === undefined ||
+      (exported === exportsObj && Object.keys(exportsObj).length === 0)
+    ) {
       if (holder.plugin !== undefined) {
         exported = holder.plugin;
         delete holder.plugin;

@@ -338,8 +338,9 @@ export async function installSettings(
                   const text = event?.nativeEvent?.text;
                   if (typeof text !== "string") return;
                   if (setting.type === "number") {
-                    const parsed = Number(text);
-                    if (Number.isFinite(parsed)) {
+                    const trimmed = text.trim();
+                    const parsed = Number(trimmed);
+                    if (trimmed.length > 0 && Number.isFinite(parsed)) {
                       controller.setPluginSetting(plugin.id, setting.key, parsed);
                     }
                   } else {
@@ -390,9 +391,14 @@ export async function installSettings(
 
     const PageRenderer = (): unknown => {
       let params: Record<string, unknown> | undefined;
-      if (navHookMod) {
+      const hookMod =
+        navHookMod ??
+        registry.find(
+          (m) => typeof m["useNavigation"] === "function" && typeof m["useRoute"] === "function"
+        );
+      if (hookMod) {
         try {
-          const useRoute = navHookMod["useRoute"] as () =>
+          const useRoute = hookMod["useRoute"] as () =>
             | { params?: Record<string, unknown> }
             | undefined;
           params = useRoute()?.params;

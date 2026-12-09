@@ -56,11 +56,29 @@ function refresh(target: object, key: unknown, chain: Chain): void {
     if (attached) {
       try {
         holder[key as PropertyKey] = value;
-        if (holder[key as PropertyKey] === value) stats.applied++;
-        else stats.writeFailures++;
+        if (holder[key as PropertyKey] === value) {
+          stats.applied++;
+          return;
+        }
       } catch {
-        stats.writeFailures++;
       }
+      try {
+        const desc = Object.getOwnPropertyDescriptor(holder, key as PropertyKey);
+        if (!desc || desc.configurable) {
+          Object.defineProperty(holder, key as PropertyKey, {
+            value,
+            configurable: true,
+            writable: true,
+            enumerable: desc ? desc.enumerable : true
+          });
+          if (holder[key as PropertyKey] === value) {
+            stats.applied++;
+            return;
+          }
+        }
+      } catch {
+      }
+      stats.writeFailures++;
     }
   } catch {
   }
@@ -121,8 +139,7 @@ export class PatchSet {
             }
             throw cause;
           } finally {
-            const index = frames.lastIndexOf(frame);
-            if (index >= 0) frames.splice(index, 1);
+            frames.pop();
           }
         };
       }

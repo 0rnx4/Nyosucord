@@ -61,7 +61,12 @@ export function installBridge(registry: ModuleRegistry): MetroBridge {
     if (original.__nyosuWrapped) return factory;
     const wrapped = function (this: unknown, ...args: never[]): unknown {
       const result = original.apply(this, args);
-      captureModule(args[2]);
+      const moduleArg =
+        isUsableModule(args[4]) &&
+        ("exports" in (args[4] as object) || "publicModule" in (args[4] as object))
+          ? args[4]
+          : args[2];
+      captureModule(moduleArg);
       return result;
     } as AnyFn & { __nyosuWrapped?: boolean };
     wrapped.__nyosuWrapped = true;

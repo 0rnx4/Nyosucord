@@ -18,13 +18,6 @@ export function isUsableModule(value: unknown): value is Record<string, unknown>
   return true;
 }
 
-function candidates(mod: Record<string, unknown>): Record<string, unknown>[] {
-  const out = [mod];
-  const fallback = mod["default"];
-  if (isUsableModule(fallback) && fallback !== mod) out.push(fallback);
-  return out;
-}
-
 interface Waiter {
   filter: ModuleFilter;
   resolve: (mod: Record<string, unknown>) => void;
@@ -44,14 +37,18 @@ export class ModuleRegistry {
     this.seen.add(mod);
     this.list.push(mod);
     if (this.waiters.size > 0) {
+      const fallback = mod["default"];
+      const hasFallback = isUsableModule(fallback) && fallback !== mod;
       for (const waiter of [...this.waiters]) {
-        for (const candidate of candidates(mod)) {
-          if (matches(waiter.filter, candidate)) {
-            this.waiters.delete(waiter);
-            if (waiter.timer !== undefined) clearTimeout(waiter.timer);
-            waiter.resolve(candidate);
-            break;
-          }
+        const matched = matches(waiter.filter, mod)
+          ? mod
+          : hasFallback && matches(waiter.filter, fallback)
+            ? fallback
+            : null;
+        if (matched !== null) {
+          this.waiters.delete(waiter);
+          if (waiter.timer !== undefined) clearTimeout(waiter.timer);
+          waiter.resolve(matched);
         }
       }
     }
@@ -67,9 +64,12 @@ export class ModuleRegistry {
   }
 
   find(filter: ModuleFilter): Record<string, unknown> | null {
-    for (const mod of this.list) {
-      for (const candidate of candidates(mod)) {
-        if (matches(filter, candidate)) return candidate;
+    for (let i = 0; i < this.list.length; i++) {
+      const mod = this.list[i]!;
+      if (matches(filter, mod)) return mod;
+      const fallback = mod["default"];
+      if (isUsableModule(fallback) && fallback !== mod && matches(filter, fallback)) {
+        return fallback;
       }
     }
     return null;

@@ -165,7 +165,7 @@ interface LoaderBridge {
 
 export async function resolveStorage(
   registry: ModuleRegistry,
-  timeoutMs = 2500
+  timeoutMs = 5000
 ): Promise<KeyValueStorage> {
   const g = globalThis as unknown as { nyosu?: LoaderBridge };
   if (g.nyosu?.storage) return g.nyosu.storage;
