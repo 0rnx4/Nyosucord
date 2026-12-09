@@ -1,1 +1,185 @@
-aW1wb3J0IHsgaXNVc2FibGVNb2R1bGUsIHR5cGUgTW9kdWxlUmVnaXN0cnkgfSBmcm9tICIuL21vZHVsZXMiOwoKZXhwb3J0IGludGVyZmFjZSBLZXlWYWx1ZVN0b3JhZ2UgewogIGdldChrZXk6IHN0cmluZyk6IHN0cmluZyB8IG51bGw7CiAgc2V0KGtleTogc3RyaW5nLCB2YWx1ZTogc3RyaW5nKTogdm9pZDsKICByZW1vdmUoa2V5OiBzdHJpbmcpOiB2b2lkOwogIHBlcnNpc3RlbnQ/OiBib29sZWFuOwp9Cgpjb25zdCBCTE9CX0tFWSA9ICJueW9zdWNvcmQuc3RvcmUudjEiOwoKdHlwZSBCYWNrZW5kUmVzdWx0ID0gc3RyaW5nIHwgbnVsbCB8IFByb21pc2U8c3RyaW5nIHwgbnVsbD47CgppbnRlcmZhY2UgU3RvcmFnZUJhY2tlbmQgewogIGdldChrZXk6IHN0cmluZyk6IEJhY2tlbmRSZXN1bHQ7CiAgc2V0KGtleTogc3RyaW5nLCB2YWx1ZTogc3RyaW5nKTogdW5rbm93bjsKICByZW1vdmUoa2V5OiBzdHJpbmcpOiB1bmtub3duOwp9Cgp0eXBlIEFueUZuID0gKC4uLmFyZ3M6IHVua25vd25bXSkgPT4gdW5rbm93bjsKCmZ1bmN0aW9uIGJhY2tlbmRGcm9tKGNhbmRpZGF0ZTogdW5rbm93bik6IFN0b3JhZ2VCYWNrZW5kIHwgbnVsbCB7CiAgaWYgKCFpc1VzYWJsZU1vZHVsZShjYW5kaWRhdGUpKSByZXR1cm4gbnVsbDsKICBjb25zdCBnZXRTdHJpbmcgPSBjYW5kaWRhdGVbImdldFN0cmluZyJdOwogIGNvbnN0IHNldCA9IGNhbmRpZGF0ZVsic2V0Il07CiAgaWYgKHR5cGVvZiBnZXRTdHJpbmcgPT09ICJmdW5jdGlvbiIgJiYgdHlwZW9mIHNldCA9PT0gImZ1bmN0aW9uIikgewogICAgY29uc3QgZGVsID0gY2FuZGlkYXRlWyJkZWxldGUiXTsKICAgIHJldHVybiB7CiAgICAgIGdldDogKGtleSkgPT4gewogICAgICAgIGNvbnN0IHZhbHVlID0gKGdldFN0cmluZyBhcyBBbnlGbikoa2V5KTsKICAgICAgICByZXR1cm4gdHlwZW9mIHZhbHVlID09PSAic3RyaW5nIiA/IHZhbHVlIDogbnVsbDsKICAgICAgfSwKICAgICAgc2V0OiAoa2V5LCB2YWx1ZSkgPT4gKHNldCBhcyBBbnlGbikoa2V5LCB2YWx1ZSksCiAgICAgIHJlbW92ZTogKGtleSkgPT4gewogICAgICAgIGlmICh0eXBlb2YgZGVsID09PSAiZnVuY3Rpb24iKSAoZGVsIGFzIEFueUZuKShrZXkpOwogICAgICB9CiAgICB9OwogIH0KICBjb25zdCBnZXRJdGVtID0gY2FuZGlkYXRlWyJnZXRJdGVtIl07CiAgY29uc3Qgc2V0SXRlbSA9IGNhbmRpZGF0ZVsic2V0SXRlbSJdOwogIGlmICh0eXBlb2YgZ2V0SXRlbSA9PT0gImZ1bmN0aW9uIiAmJiB0eXBlb2Ygc2V0SXRlbSA9PT0gImZ1bmN0aW9uIikgewogICAgY29uc3QgcmVtb3ZlSXRlbSA9IGNhbmRpZGF0ZVsicmVtb3ZlSXRlbSJdOwogICAgcmV0dXJuIHsKICAgICAgZ2V0OiAoa2V5KSA9PiAoZ2V0SXRlbSBhcyBBbnlGbikoa2V5KSBhcyBCYWNrZW5kUmVzdWx0LAogICAgICBzZXQ6IChrZXksIHZhbHVlKSA9PiAoc2V0SXRlbSBhcyBBbnlGbikoa2V5LCB2YWx1ZSksCiAgICAgIHJlbW92ZTogKGtleSkgPT4gewogICAgICAgIGlmICh0eXBlb2YgcmVtb3ZlSXRlbSA9PT0gImZ1bmN0aW9uIikgKHJlbW92ZUl0ZW0gYXMgQW55Rm4pKGtleSk7CiAgICAgIH0KICAgIH07CiAgfQogIHJldHVybiBudWxsOwp9CgpleHBvcnQgZnVuY3Rpb24gZmluZFN0b3JhZ2VCYWNrZW5kKHJlZ2lzdHJ5OiBNb2R1bGVSZWdpc3RyeSk6IFN0b3JhZ2VCYWNrZW5kIHwgbnVsbCB7CiAgZm9yIChjb25zdCBtb2Qgb2YgcmVnaXN0cnkuYWxsKCkpIHsKICAgIHRyeSB7CiAgICAgIGNvbnN0IGRpcmVjdCA9IGJhY2tlbmRGcm9tKG1vZCk7CiAgICAgIGlmIChkaXJlY3QpIHJldHVybiBkaXJlY3Q7CiAgICAgIGNvbnN0IHZpYURlZmF1bHQgPSBiYWNrZW5kRnJvbShtb2RbImRlZmF1bHQiXSk7CiAgICAgIGlmICh2aWFEZWZhdWx0KSByZXR1cm4gdmlhRGVmYXVsdDsKICAgIH0gY2F0Y2ggewogICAgfQogIH0KICByZXR1cm4gbnVsbDsKfQoKZnVuY3Rpb24gaXNUaGVuYWJsZSh2YWx1ZTogdW5rbm93bik6IHZhbHVlIGlzIFByb21pc2U8c3RyaW5nIHwgbnVsbD4gewogIHJldHVybiAoCiAgICB2YWx1ZSAhPT0gbnVsbCAmJgogICAgdHlwZW9mIHZhbHVlID09PSAib2JqZWN0IiAmJgogICAgdHlwZW9mICh2YWx1ZSBhcyB7IHRoZW4/OiB1bmtub3duIH0pLnRoZW4gPT09ICJmdW5jdGlvbiIKICApOwp9CgpleHBvcnQgY2xhc3MgQmxvYlN0b3JhZ2UgaW1wbGVtZW50cyBLZXlWYWx1ZVN0b3JhZ2UgewogIHBlcnNpc3RlbnQgPSBmYWxzZTsKICBwcml2YXRlIGRhdGEgPSBuZXcgTWFwPHN0cmluZywgc3RyaW5nPigpOwogIHByaXZhdGUgYmFja2VuZDogU3RvcmFnZUJhY2tlbmQgfCBudWxsID0gbnVsbDsKCiAgcHJpdmF0ZSBtZXJnZVJhdyhyYXc6IHN0cmluZyB8IG51bGwsIG9ubHlNaXNzaW5nOiBib29sZWFuKTogdm9pZCB7CiAgICBpZiAodHlwZW9mIHJhdyAhPT0gInN0cmluZyIgfHwgcmF3Lmxlbmd0aCA9PT0gMCkgcmV0dXJuOwogICAgbGV0IHBhcnNlZDogUmVjb3JkPHN0cmluZywgdW5rbm93bj47CiAgICB0cnkgewogICAgICBwYXJzZWQgPSBKU09OLnBhcnNlKHJhdykgYXMgUmVjb3JkPHN0cmluZywgdW5rbm93bj47CiAgICB9IGNhdGNoIHsKICAgICAgcmV0dXJuOwogICAgfQogICAgaWYgKCFwYXJzZWQgfHwgdHlwZW9mIHBhcnNlZCAhPT0gIm9iamVjdCIpIHJldHVybjsKICAgIGZvciAoY29uc3QgW2tleSwgdmFsdWVdIG9mIE9iamVjdC5lbnRyaWVzKHBhcnNlZCkpIHsKICAgICAgaWYgKHR5cGVvZiB2YWx1ZSAhPT0gInN0cmluZyIpIGNvbnRpbnVlOwogICAgICBpZiAob25seU1pc3NpbmcgJiYgdGhpcy5kYXRhLmhhcyhrZXkpKSBjb250aW51ZTsKICAgICAgdGhpcy5kYXRhLnNldChrZXksIHZhbHVlKTsKICAgIH0KICB9CgogIGFzeW5jIGF0dGFjaChiYWNrZW5kOiBTdG9yYWdlQmFja2VuZCwgdGltZW91dE1zOiBudW1iZXIpOiBQcm9taXNlPGJvb2xlYW4+IHsKICAgIHRyeSB7CiAgICAgIGNvbnN0IHBlbmRpbmcgPSBiYWNrZW5kLmdldChCTE9CX0tFWSk7CiAgICAgIGlmIChpc1RoZW5hYmxlKHBlbmRpbmcpKSB7CiAgICAgICAgY29uc3QgdGltZWRPdXQgPSBTeW1ib2woInRpbWVkT3V0Iik7CiAgICAgICAgY29uc3QgcmFjZWQgPSBhd2FpdCBQcm9taXNlLnJhY2UoWwogICAgICAgICAgcGVuZGluZy5jYXRjaCgoKSA9PiBudWxsKSwKICAgICAgICAgIG5ldyBQcm9taXNlPG51bGwgfCB0eXBlb2YgdGltZWRPdXQ+KChyZXNvbHZlKSA9PgogICAgICAgICAgICBzZXRUaW1lb3V0KCgpID0+IHJlc29sdmUodGltZWRPdXQpLCB0aW1lb3V0TXMpCiAgICAgICAgICApCiAgICAgICAgXSk7CiAgICAgICAgdGhpcy5iYWNrZW5kID0gYmFja2VuZDsKICAgICAgICB0aGlzLnBlcnNpc3RlbnQgPSB0cnVlOwogICAgICAgIGlmIChyYWNlZCA9PT0gdGltZWRPdXQpIHsKICAgICAgICAgIHZvaWQgcGVuZGluZy50aGVuKAogICAgICAgICAgICAobGF0ZSkgPT4gewogICAgICAgICAgICAgIHRoaXMubWVyZ2VSYXcobGF0ZSwgdHJ1ZSk7CiAgICAgICAgICAgICAgdGhpcy5mbHVzaCgpOwogICAgICAgICAgICB9LAogICAgICAgICAgICAoKSA9PiB7fQogICAgICAgICAgKTsKICAgICAgICAgIHJldHVybiB0cnVlOwogICAgICAgIH0KICAgICAgICB0aGlzLm1lcmdlUmF3KHJhY2VkLCBmYWxzZSk7CiAgICAgICAgdGhpcy5mbHVzaCgpOwogICAgICAgIHJldHVybiB0cnVlOwogICAgICB9CiAgICAgIHRoaXMuYmFja2VuZCA9IGJhY2tlbmQ7CiAgICAgIHRoaXMucGVyc2lzdGVudCA9IHRydWU7CiAgICAgIHRoaXMubWVyZ2VSYXcocGVuZGluZywgZmFsc2UpOwogICAgICB0aGlzLmZsdXNoKCk7CiAgICAgIHJldHVybiB0cnVlOwogICAgfSBjYXRjaCB7CiAgICAgIHRoaXMuYmFja2VuZCA9IG51bGw7CiAgICAgIHRoaXMucGVyc2lzdGVudCA9IGZhbHNlOwogICAgICByZXR1cm4gZmFsc2U7CiAgICB9CiAgfQoKICBnZXQoa2V5OiBzdHJpbmcpOiBzdHJpbmcgfCBudWxsIHsKICAgIHJldHVybiB0aGlzLmRhdGEuZ2V0KGtleSkgPz8gbnVsbDsKICB9CgogIHNldChrZXk6IHN0cmluZywgdmFsdWU6IHN0cmluZyk6IHZvaWQgewogICAgdGhpcy5kYXRhLnNldChrZXksIHZhbHVlKTsKICAgIHRoaXMuZmx1c2goKTsKICB9CgogIHJlbW92ZShrZXk6IHN0cmluZyk6IHZvaWQgewogICAgdGhpcy5kYXRhLmRlbGV0ZShrZXkpOwogICAgdGhpcy5mbHVzaCgpOwogIH0KCiAgcHJpdmF0ZSBmbHVzaCgpOiB2b2lkIHsKICAgIGlmICghdGhpcy5iYWNrZW5kKSByZXR1cm47CiAgICB0cnkgewogICAgICBjb25zdCByZWNvcmQ6IFJlY29yZDxzdHJpbmcsIHN0cmluZz4gPSB7fTsKICAgICAgZm9yIChjb25zdCBba2V5LCB2YWx1ZV0gb2YgdGhpcy5kYXRhKSByZWNvcmRba2V5XSA9IHZhbHVlOwogICAgICBjb25zdCBibG9iID0gSlNPTi5zdHJpbmdpZnkocmVjb3JkKTsKICAgICAgY29uc3QgcmVzdWx0ID0gdGhpcy5iYWNrZW5kLnNldChCTE9CX0tFWSwgYmxvYik7CiAgICAgIGlmIChpc1RoZW5hYmxlKHJlc3VsdCkpIHZvaWQgcmVzdWx0LmNhdGNoKCgpID0+IHt9KTsKICAgIH0gY2F0Y2ggewogICAgfQogIH0KfQoKaW50ZXJmYWNlIExvYWRlckJyaWRnZSB7CiAgc3RvcmFnZT86IEtleVZhbHVlU3RvcmFnZTsKfQoKZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIHJlc29sdmVTdG9yYWdlKAogIHJlZ2lzdHJ5OiBNb2R1bGVSZWdpc3RyeSwKICB0aW1lb3V0TXMgPSAyNTAwCik6IFByb21pc2U8S2V5VmFsdWVTdG9yYWdlPiB7CiAgY29uc3QgZyA9IGdsb2JhbFRoaXMgYXMgdW5rbm93biBhcyB7IG55b3N1PzogTG9hZGVyQnJpZGdlIH07CiAgaWYgKGcubnlvc3U/LnN0b3JhZ2UpIHJldHVybiBnLm55b3N1LnN0b3JhZ2U7CiAgY29uc3QgYmxvYiA9IG5ldyBCbG9iU3RvcmFnZSgpOwogIGxldCBiYWNrZW5kID0gZmluZFN0b3JhZ2VCYWNrZW5kKHJlZ2lzdHJ5KTsKICBpZiAoIWJhY2tlbmQpIHsKICAgIGNvbnN0IGZvdW5kID0gYXdhaXQgcmVnaXN0cnkKICAgICAgLndhaXQoCiAgICAgICAgKG1vZCkgPT4gYmFja2VuZEZyb20obW9kKSAhPT0gbnVsbCwKICAgICAgICB0aW1lb3V0TXMKICAgICAgKQogICAgICAuY2F0Y2goKCkgPT4gbnVsbCk7CiAgICBpZiAoZm91bmQpIGJhY2tlbmQgPSBiYWNrZW5kRnJvbShmb3VuZCk7CiAgfQogIGlmIChiYWNrZW5kKSBhd2FpdCBibG9iLmF0dGFjaChiYWNrZW5kLCB0aW1lb3V0TXMpOwogIHJldHVybiBibG9iOwp9Cg==
+import { isUsableModule, type ModuleRegistry } from "./modules";
+
+export interface KeyValueStorage {
+  get(key: string): string | null;
+  set(key: string, value: string): void;
+  remove(key: string): void;
+  persistent?: boolean;
+}
+
+const BLOB_KEY = "nyosucord.store.v1";
+
+type BackendResult = string | null | Promise<string | null>;
+
+interface StorageBackend {
+  get(key: string): BackendResult;
+  set(key: string, value: string): unknown;
+  remove(key: string): unknown;
+}
+
+type AnyFn = (...args: unknown[]) => unknown;
+
+function backendFrom(candidate: unknown): StorageBackend | null {
+  if (!isUsableModule(candidate)) return null;
+  const getString = candidate["getString"];
+  const set = candidate["set"];
+  if (typeof getString === "function" && typeof set === "function") {
+    const del = candidate["delete"];
+    return {
+      get: (key) => {
+        const value = (getString as AnyFn)(key);
+        return typeof value === "string" ? value : null;
+      },
+      set: (key, value) => (set as AnyFn)(key, value),
+      remove: (key) => {
+        if (typeof del === "function") (del as AnyFn)(key);
+      }
+    };
+  }
+  const getItem = candidate["getItem"];
+  const setItem = candidate["setItem"];
+  if (typeof getItem === "function" && typeof setItem === "function") {
+    const removeItem = candidate["removeItem"];
+    return {
+      get: (key) => (getItem as AnyFn)(key) as BackendResult,
+      set: (key, value) => (setItem as AnyFn)(key, value),
+      remove: (key) => {
+        if (typeof removeItem === "function") (removeItem as AnyFn)(key);
+      }
+    };
+  }
+  return null;
+}
+
+export function findStorageBackend(registry: ModuleRegistry): StorageBackend | null {
+  for (const mod of registry.all()) {
+    try {
+      const direct = backendFrom(mod);
+      if (direct) return direct;
+      const viaDefault = backendFrom(mod["default"]);
+      if (viaDefault) return viaDefault;
+    } catch {
+    }
+  }
+  return null;
+}
+
+function isThenable(value: unknown): value is Promise<string | null> {
+  return (
+    value !== null &&
+    typeof value === "object" &&
+    typeof (value as { then?: unknown }).then === "function"
+  );
+}
+
+export class BlobStorage implements KeyValueStorage {
+  persistent = false;
+  private data = new Map<string, string>();
+  private backend: StorageBackend | null = null;
+
+  private mergeRaw(raw: string | null, onlyMissing: boolean): void {
+    if (typeof raw !== "string" || raw.length === 0) return;
+    let parsed: Record<string, unknown>;
+    try {
+      parsed = JSON.parse(raw) as Record<string, unknown>;
+    } catch {
+      return;
+    }
+    if (!parsed || typeof parsed !== "object") return;
+    for (const [key, value] of Object.entries(parsed)) {
+      if (typeof value !== "string") continue;
+      if (onlyMissing && this.data.has(key)) continue;
+      this.data.set(key, value);
+    }
+  }
+
+  async attach(backend: StorageBackend, timeoutMs: number): Promise<boolean> {
+    try {
+      const pending = backend.get(BLOB_KEY);
+      if (isThenable(pending)) {
+        const timedOut = Symbol("timedOut");
+        const raced = await Promise.race([
+          pending.catch(() => null),
+          new Promise<null | typeof timedOut>((resolve) =>
+            setTimeout(() => resolve(timedOut), timeoutMs)
+          )
+        ]);
+        this.backend = backend;
+        this.persistent = true;
+        if (raced === timedOut) {
+          void pending.then(
+            (late) => {
+              this.mergeRaw(late, true);
+              this.flush();
+            },
+            () => {}
+          );
+          return true;
+        }
+        this.mergeRaw(raced, false);
+        this.flush();
+        return true;
+      }
+      this.backend = backend;
+      this.persistent = true;
+      this.mergeRaw(pending, false);
+      this.flush();
+      return true;
+    } catch {
+      this.backend = null;
+      this.persistent = false;
+      return false;
+    }
+  }
+
+  get(key: string): string | null {
+    return this.data.get(key) ?? null;
+  }
+
+  set(key: string, value: string): void {
+    this.data.set(key, value);
+    this.flush();
+  }
+
+  remove(key: string): void {
+    this.data.delete(key);
+    this.flush();
+  }
+
+  private flush(): void {
+    if (!this.backend) return;
+    try {
+      const record: Record<string, string> = {};
+      for (const [key, value] of this.data) record[key] = value;
+      const blob = JSON.stringify(record);
+      const result = this.backend.set(BLOB_KEY, blob);
+      if (isThenable(result)) void result.catch(() => {});
+    } catch {
+    }
+  }
+}
+
+interface LoaderBridge {
+  storage?: KeyValueStorage;
+}
+
+export async function resolveStorage(
+  registry: ModuleRegistry,
+  timeoutMs = 2500
+): Promise<KeyValueStorage> {
+  const g = globalThis as unknown as { nyosu?: LoaderBridge };
+  if (g.nyosu?.storage) return g.nyosu.storage;
+  const blob = new BlobStorage();
+  let backend = findStorageBackend(registry);
+  if (!backend) {
+    const found = await registry
+      .wait(
+        (mod) => backendFrom(mod) !== null,
+        timeoutMs
+      )
+      .catch(() => null);
+    if (found) backend = backendFrom(found);
+  }
+  if (backend) await blob.attach(backend, timeoutMs);
+  return blob;
+}
