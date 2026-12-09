@@ -1,1 +1,92 @@
-ZXhwb3J0IHR5cGUgTW9kdWxlRmlsdGVyID0gKG1vZDogUmVjb3JkPHN0cmluZywgdW5rbm93bj4pID0+IGJvb2xlYW47Cgpjb25zdCBNQVhfTU9EVUxFUyA9IDMyNzY4OwoKZnVuY3Rpb24gbWF0Y2hlcyhmaWx0ZXI6IE1vZHVsZUZpbHRlciwgbW9kOiBSZWNvcmQ8c3RyaW5nLCB1bmtub3duPik6IGJvb2xlYW4gewogIHRyeSB7CiAgICByZXR1cm4gZmlsdGVyKG1vZCk7CiAgfSBjYXRjaCB7CiAgICByZXR1cm4gZmFsc2U7CiAgfQp9CgpleHBvcnQgZnVuY3Rpb24gaXNVc2FibGVNb2R1bGUodmFsdWU6IHVua25vd24pOiB2YWx1ZSBpcyBSZWNvcmQ8c3RyaW5nLCB1bmtub3duPiB7CiAgaWYgKHZhbHVlID09PSBudWxsIHx8IHZhbHVlID09PSB1bmRlZmluZWQpIHJldHVybiBmYWxzZTsKICBjb25zdCBraW5kID0gdHlwZW9mIHZhbHVlOwogIGlmIChraW5kICE9PSAib2JqZWN0IiAmJiBraW5kICE9PSAiZnVuY3Rpb24iKSByZXR1cm4gZmFsc2U7CiAgaWYgKHZhbHVlID09PSAoZ2xvYmFsVGhpcyBhcyB1bmtub3duIGFzIFJlY29yZDxzdHJpbmcsIHVua25vd24+KSkgcmV0dXJuIGZhbHNlOwogIHJldHVybiB0cnVlOwp9CgpmdW5jdGlvbiBjYW5kaWRhdGVzKG1vZDogUmVjb3JkPHN0cmluZywgdW5rbm93bj4pOiBSZWNvcmQ8c3RyaW5nLCB1bmtub3duPltdIHsKICBjb25zdCBvdXQgPSBbbW9kXTsKICBjb25zdCBmYWxsYmFjayA9IG1vZFsiZGVmYXVsdCJdOwogIGlmIChpc1VzYWJsZU1vZHVsZShmYWxsYmFjaykgJiYgZmFsbGJhY2sgIT09IG1vZCkgb3V0LnB1c2goZmFsbGJhY2spOwogIHJldHVybiBvdXQ7Cn0KCmludGVyZmFjZSBXYWl0ZXIgewogIGZpbHRlcjogTW9kdWxlRmlsdGVyOwogIHJlc29sdmU6IChtb2Q6IFJlY29yZDxzdHJpbmcsIHVua25vd24+KSA9PiB2b2lkOwogIHJlamVjdDogKGNhdXNlOiB1bmtub3duKSA9PiB2b2lkOwogIHRpbWVyPzogUmV0dXJuVHlwZTx0eXBlb2Ygc2V0VGltZW91dD47Cn0KCmV4cG9ydCBjbGFzcyBNb2R1bGVSZWdpc3RyeSB7CiAgcHJpdmF0ZSBsaXN0OiBSZWNvcmQ8c3RyaW5nLCB1bmtub3duPltdID0gW107CiAgcHJpdmF0ZSBzZWVuID0gbmV3IFNldDxSZWNvcmQ8c3RyaW5nLCB1bmtub3duPj4oKTsKICBwcml2YXRlIHdhaXRlcnMgPSBuZXcgU2V0PFdhaXRlcj4oKTsKCiAgYWRkKG1vZDogdW5rbm93bik6IGJvb2xlYW4gewogICAgaWYgKCFpc1VzYWJsZU1vZHVsZShtb2QpKSByZXR1cm4gZmFsc2U7CiAgICBpZiAodGhpcy5zZWVuLmhhcyhtb2QpKSByZXR1cm4gZmFsc2U7CiAgICBpZiAodGhpcy5saXN0Lmxlbmd0aCA+PSBNQVhfTU9EVUxFUykgcmV0dXJuIGZhbHNlOwogICAgdGhpcy5zZWVuLmFkZChtb2QpOwogICAgdGhpcy5saXN0LnB1c2gobW9kKTsKICAgIGlmICh0aGlzLndhaXRlcnMuc2l6ZSA+IDApIHsKICAgICAgZm9yIChjb25zdCB3YWl0ZXIgb2YgWy4uLnRoaXMud2FpdGVyc10pIHsKICAgICAgICBmb3IgKGNvbnN0IGNhbmRpZGF0ZSBvZiBjYW5kaWRhdGVzKG1vZCkpIHsKICAgICAgICAgIGlmIChtYXRjaGVzKHdhaXRlci5maWx0ZXIsIGNhbmRpZGF0ZSkpIHsKICAgICAgICAgICAgdGhpcy53YWl0ZXJzLmRlbGV0ZSh3YWl0ZXIpOwogICAgICAgICAgICBpZiAod2FpdGVyLnRpbWVyICE9PSB1bmRlZmluZWQpIGNsZWFyVGltZW91dCh3YWl0ZXIudGltZXIpOwogICAgICAgICAgICB3YWl0ZXIucmVzb2x2ZShjYW5kaWRhdGUpOwogICAgICAgICAgICBicmVhazsKICAgICAgICAgIH0KICAgICAgICB9CiAgICAgIH0KICAgIH0KICAgIHJldHVybiB0cnVlOwogIH0KCiAgZ2V0IHNpemUoKTogbnVtYmVyIHsKICAgIHJldHVybiB0aGlzLmxpc3QubGVuZ3RoOwogIH0KCiAgYWxsKCk6IFJlY29yZDxzdHJpbmcsIHVua25vd24+W10gewogICAgcmV0dXJuIFsuLi50aGlzLmxpc3RdOwogIH0KCiAgZmluZChmaWx0ZXI6IE1vZHVsZUZpbHRlcik6IFJlY29yZDxzdHJpbmcsIHVua25vd24+IHwgbnVsbCB7CiAgICBmb3IgKGNvbnN0IG1vZCBvZiB0aGlzLmxpc3QpIHsKICAgICAgZm9yIChjb25zdCBjYW5kaWRhdGUgb2YgY2FuZGlkYXRlcyhtb2QpKSB7CiAgICAgICAgaWYgKG1hdGNoZXMoZmlsdGVyLCBjYW5kaWRhdGUpKSByZXR1cm4gY2FuZGlkYXRlOwogICAgICB9CiAgICB9CiAgICByZXR1cm4gbnVsbDsKICB9CgogIHdhaXQoZmlsdGVyOiBNb2R1bGVGaWx0ZXIsIHRpbWVvdXRNcz86IG51bWJlcik6IFByb21pc2U8UmVjb3JkPHN0cmluZywgdW5rbm93bj4+IHsKICAgIGNvbnN0IGZvdW5kID0gdGhpcy5maW5kKGZpbHRlcik7CiAgICBpZiAoZm91bmQpIHJldHVybiBQcm9taXNlLnJlc29sdmUoZm91bmQpOwogICAgcmV0dXJuIG5ldyBQcm9taXNlKChyZXNvbHZlLCByZWplY3QpID0+IHsKICAgICAgY29uc3Qgd2FpdGVyOiBXYWl0ZXIgPSB7IGZpbHRlciwgcmVzb2x2ZSwgcmVqZWN0IH07CiAgICAgIGlmICh0aW1lb3V0TXMgIT09IHVuZGVmaW5lZCkgewogICAgICAgIHdhaXRlci50aW1lciA9IHNldFRpbWVvdXQoKCkgPT4gewogICAgICAgICAgdGhpcy53YWl0ZXJzLmRlbGV0ZSh3YWl0ZXIpOwogICAgICAgICAgcmVqZWN0KG5ldyBFcnJvcihgbW9kdWxlIHdhaXQgdGltZWQgb3V0IGFmdGVyICR7dGltZW91dE1zfW1zYCkpOwogICAgICAgIH0sIHRpbWVvdXRNcyk7CiAgICAgIH0KICAgICAgdGhpcy53YWl0ZXJzLmFkZCh3YWl0ZXIpOwogICAgfSk7CiAgfQp9Cg==
+export type ModuleFilter = (mod: Record<string, unknown>) => boolean;
+
+const MAX_MODULES = 32768;
+
+function matches(filter: ModuleFilter, mod: Record<string, unknown>): boolean {
+  try {
+    return filter(mod);
+  } catch {
+    return false;
+  }
+}
+
+export function isUsableModule(value: unknown): value is Record<string, unknown> {
+  if (value === null || value === undefined) return false;
+  const kind = typeof value;
+  if (kind !== "object" && kind !== "function") return false;
+  if (value === (globalThis as unknown as Record<string, unknown>)) return false;
+  return true;
+}
+
+function candidates(mod: Record<string, unknown>): Record<string, unknown>[] {
+  const out = [mod];
+  const fallback = mod["default"];
+  if (isUsableModule(fallback) && fallback !== mod) out.push(fallback);
+  return out;
+}
+
+interface Waiter {
+  filter: ModuleFilter;
+  resolve: (mod: Record<string, unknown>) => void;
+  reject: (cause: unknown) => void;
+  timer?: ReturnType<typeof setTimeout>;
+}
+
+export class ModuleRegistry {
+  private list: Record<string, unknown>[] = [];
+  private seen = new Set<Record<string, unknown>>();
+  private waiters = new Set<Waiter>();
+
+  add(mod: unknown): boolean {
+    if (!isUsableModule(mod)) return false;
+    if (this.seen.has(mod)) return false;
+    if (this.list.length >= MAX_MODULES) return false;
+    this.seen.add(mod);
+    this.list.push(mod);
+    if (this.waiters.size > 0) {
+      for (const waiter of [...this.waiters]) {
+        for (const candidate of candidates(mod)) {
+          if (matches(waiter.filter, candidate)) {
+            this.waiters.delete(waiter);
+            if (waiter.timer !== undefined) clearTimeout(waiter.timer);
+            waiter.resolve(candidate);
+            break;
+          }
+        }
+      }
+    }
+    return true;
+  }
+
+  get size(): number {
+    return this.list.length;
+  }
+
+  all(): Record<string, unknown>[] {
+    return [...this.list];
+  }
+
+  find(filter: ModuleFilter): Record<string, unknown> | null {
+    for (const mod of this.list) {
+      for (const candidate of candidates(mod)) {
+        if (matches(filter, candidate)) return candidate;
+      }
+    }
+    return null;
+  }
+
+  wait(filter: ModuleFilter, timeoutMs?: number): Promise<Record<string, unknown>> {
+    const found = this.find(filter);
+    if (found) return Promise.resolve(found);
+    return new Promise((resolve, reject) => {
+      const waiter: Waiter = { filter, resolve, reject };
+      if (timeoutMs !== undefined) {
+        waiter.timer = setTimeout(() => {
+          this.waiters.delete(waiter);
+          reject(new Error(`module wait timed out after ${timeoutMs}ms`));
+        }, timeoutMs);
+      }
+      this.waiters.add(waiter);
+    });
+  }
+}
