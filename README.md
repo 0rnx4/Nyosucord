@@ -1,13 +1,26 @@
+<p align="center">
+  <img width="128px" src="assets/icon.svg">
+</p>
+
 # Nyosucord
 
-非root専用の Discord 改造クライアント。Manager が公式 Discord の APK にパッチを当て、バンドルを読み込ませる。
+Android向けのDiscord改造クライアント。完全非root、Managerが公式Discordにパッチを当ててバンドルを読み込ませる。
 
-## 構成
+## 💪 Features
 
-- `bundle/` — TypeScript バンドル。段階起動（preinit / init / start）、プラグイン基盤（spec 3 互換 + spec 4 の依存・版宣言）、テーマ基盤。ビルドは Rolldown。
-- `manager/` — Kotlin 製 Manager。分割APK収集 → presign（署名と arsc 整列の検証）→ パッチ → 検証 → セッション導入。パッチエンジンは差し替え可能な境界の内側にある。
+- **📵 完全非root**: rootもXposedも使わない。パッチ方式だけで動く
+- **🔌 Plugins**: プラグインで機能を追加（依存・版宣言つきの基盤）
+- **🎨 Themes**: テーマで見た目を変える
+- **🧪 Experiments**: Discordの実験機能を試せる
+- **🔄 全バージョン対応設計**: バージョン上限で弾かず、実行時検出とフォールバックで版の変化に追随する
 
-## ビルド
+## ⬇️ Download
+
+Manager APKの配布は準備中。
+
+## 📚 Everything else
+
+### 🛠️ Building
 
 バンドル:
 
@@ -24,6 +37,8 @@ cd manager
 gradle assembleDebug
 ```
 
-## 状態
+### 📌 状態
 
-フェーズ1の雛形。パッチエンジン本体の同梱と実機検証は未実施。
+- パッチエンジン（LSPatch v1.2）は同梱済み。ダミーAPKでのパッチ生成と署名検証まで確認済み
+- Managerは実機での起動を確認済み
+- 実物のDiscord APKでのパッチ検証は未実施
