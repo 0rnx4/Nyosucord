@@ -1,1 +1,154 @@
-ZXhwb3J0IHR5cGUgQ2xlYW51cCA9ICgpID0+IHZvaWQ7CgppbnRlcmZhY2UgTGF5ZXIgewogIGFjdGl2ZTogYm9vbGVhbjsKICBhcHBseTogKGJlbG93OiB1bmtub3duKSA9PiB1bmtub3duOwp9CgppbnRlcmZhY2UgQ2hhaW4gewogIGJhc2U6IHVua25vd247CiAgbGF5ZXJzOiBMYXllcltdOwogIGN1cnJlbnQ6IHVua25vd247Cn0KCmNvbnN0IGNoYWlucyA9IG5ldyBXZWFrTWFwPG9iamVjdCwgTWFwPHVua25vd24sIENoYWluPj4oKTsKCmV4cG9ydCBpbnRlcmZhY2UgUGF0Y2hTdGF0cyB7CiAgYXBwbGllZDogbnVtYmVyOwogIHdyaXRlRmFpbHVyZXM6IG51bWJlcjsKICBndWFyZGVkQ2FsbHM6IG51bWJlcjsKfQoKY29uc3Qgc3RhdHM6IFBhdGNoU3RhdHMgPSB7IGFwcGxpZWQ6IDAsIHdyaXRlRmFpbHVyZXM6IDAsIGd1YXJkZWRDYWxsczogMCB9OwoKZXhwb3J0IGZ1bmN0aW9uIGdldFBhdGNoU3RhdHMoKTogUGF0Y2hTdGF0cyB7CiAgcmV0dXJuIHsgLi4uc3RhdHMgfTsKfQoKZnVuY3Rpb24gY2hhaW5Gb3IodGFyZ2V0OiBvYmplY3QsIGtleTogdW5rbm93bik6IENoYWluIHsKICBsZXQgYnlLZXkgPSBjaGFpbnMuZ2V0KHRhcmdldCk7CiAgaWYgKCFieUtleSkgewogICAgYnlLZXkgPSBuZXcgTWFwPHVua25vd24sIENoYWluPigpOwogICAgY2hhaW5zLnNldCh0YXJnZXQsIGJ5S2V5KTsKICB9CiAgbGV0IGNoYWluID0gYnlLZXkuZ2V0KGtleSk7CiAgaWYgKCFjaGFpbikgewogICAgY29uc3QgaG9sZGVyID0gdGFyZ2V0IGFzIFJlY29yZDxQcm9wZXJ0eUtleSwgdW5rbm93bj47CiAgICBjaGFpbiA9IHsgYmFzZTogaG9sZGVyW2tleSBhcyBQcm9wZXJ0eUtleV0sIGxheWVyczogW10sIGN1cnJlbnQ6IGhvbGRlcltrZXkgYXMgUHJvcGVydHlLZXldIH07CiAgICBieUtleS5zZXQoa2V5LCBjaGFpbik7CiAgfQogIHJldHVybiBjaGFpbjsKfQoKZnVuY3Rpb24gcmVmcmVzaCh0YXJnZXQ6IG9iamVjdCwga2V5OiB1bmtub3duLCBjaGFpbjogQ2hhaW4pOiB2b2lkIHsKICB0cnkgewogICAgY29uc3QgaG9sZGVyID0gdGFyZ2V0IGFzIFJlY29yZDxQcm9wZXJ0eUtleSwgdW5rbm93bj47CiAgICBjb25zdCBhdHRhY2hlZCA9IGhvbGRlcltrZXkgYXMgUHJvcGVydHlLZXldID09PSBjaGFpbi5jdXJyZW50OwogICAgbGV0IHZhbHVlID0gY2hhaW4uYmFzZTsKICAgIGZvciAoY29uc3QgbGF5ZXIgb2YgY2hhaW4ubGF5ZXJzKSB7CiAgICAgIGlmICghbGF5ZXIuYWN0aXZlKSBjb250aW51ZTsKICAgICAgdHJ5IHsKICAgICAgICB2YWx1ZSA9IGxheWVyLmFwcGx5KHZhbHVlKTsKICAgICAgfSBjYXRjaCB7CiAgICAgIH0KICAgIH0KICAgIGNoYWluLmN1cnJlbnQgPSB2YWx1ZTsKICAgIGlmIChhdHRhY2hlZCkgewogICAgICB0cnkgewogICAgICAgIGhvbGRlcltrZXkgYXMgUHJvcGVydHlLZXldID0gdmFsdWU7CiAgICAgICAgaWYgKGhvbGRlcltrZXkgYXMgUHJvcGVydHlLZXldID09PSB2YWx1ZSkgc3RhdHMuYXBwbGllZCsrOwogICAgICAgIGVsc2Ugc3RhdHMud3JpdGVGYWlsdXJlcysrOwogICAgICB9IGNhdGNoIHsKICAgICAgICBzdGF0cy53cml0ZUZhaWx1cmVzKys7CiAgICAgIH0KICAgIH0KICB9IGNhdGNoIHsKICB9Cn0KCnR5cGUgQW55Q2FsbGFibGUgPSAodGhpczogdW5rbm93biwgLi4uYXJnczogdW5rbm93bltdKSA9PiB1bmtub3duOwoKZXhwb3J0IGNsYXNzIFBhdGNoU2V0IHsKICBwcml2YXRlIGNsZWFudXBzOiBDbGVhbnVwW10gPSBbXTsKCiAgYWRkKGNsZWFudXA6IENsZWFudXApOiB2b2lkIHsKICAgIHRoaXMuY2xlYW51cHMucHVzaChjbGVhbnVwKTsKICB9CgogIHJlcGxhY2U8VCBleHRlbmRzIG9iamVjdCwgSyBleHRlbmRzIGtleW9mIFQ+KHRhcmdldDogVCwga2V5OiBLLCB2YWx1ZTogVFtLXSk6IHZvaWQgewogICAgY29uc3QgY2hhaW4gPSBjaGFpbkZvcih0YXJnZXQsIGtleSk7CiAgICBjb25zdCBsYXllcjogTGF5ZXIgPSB7IGFjdGl2ZTogdHJ1ZSwgYXBwbHk6ICgpID0+IHZhbHVlIH07CiAgICBjaGFpbi5sYXllcnMucHVzaChsYXllcik7CiAgICByZWZyZXNoKHRhcmdldCwga2V5LCBjaGFpbik7CiAgICB0aGlzLmFkZCgoKSA9PiB7CiAgICAgIGlmICghbGF5ZXIuYWN0aXZlKSByZXR1cm47CiAgICAgIGxheWVyLmFjdGl2ZSA9IGZhbHNlOwogICAgICBjb25zdCBpbmRleCA9IGNoYWluLmxheWVycy5pbmRleE9mKGxheWVyKTsKICAgICAgaWYgKGluZGV4ID49IDApIGNoYWluLmxheWVycy5zcGxpY2UoaW5kZXgsIDEpOwogICAgICByZWZyZXNoKHRhcmdldCwga2V5LCBjaGFpbik7CiAgICB9KTsKICB9CgogIHdyYXA8VCBleHRlbmRzIG9iamVjdCwgSyBleHRlbmRzIGtleW9mIFQ+KAogICAgdGFyZ2V0OiBULAogICAga2V5OiBLLAogICAgd3JhcHBlcjogKG9yaWdpbmFsOiBUW0tdKSA9PiBUW0tdCiAgKTogdm9pZCB7CiAgICBjb25zdCBjaGFpbiA9IGNoYWluRm9yKHRhcmdldCwga2V5KTsKICAgIGNvbnN0IGxheWVyOiBMYXllciA9IHsKICAgICAgYWN0aXZlOiB0cnVlLAogICAgICBhcHBseTogKGJlbG93KSA9PiB7CiAgICAgICAgaWYgKHR5cGVvZiBiZWxvdyAhPT0gImZ1bmN0aW9uIikgcmV0dXJuIHdyYXBwZXIoYmVsb3cgYXMgVFtLXSk7CiAgICAgICAgY29uc3QgYmVsb3dGbiA9IGJlbG93IGFzIEFueUNhbGxhYmxlOwogICAgICAgIGNvbnN0IGZyYW1lczogeyBkZWxlZ2F0ZWQ6IGJvb2xlYW4gfVtdID0gW107CiAgICAgICAgY29uc3QgdHJhY2tlZCA9IGZ1bmN0aW9uICh0aGlzOiB1bmtub3duLCAuLi5hcmdzOiB1bmtub3duW10pIHsKICAgICAgICAgIGNvbnN0IGZyYW1lID0gZnJhbWVzW2ZyYW1lcy5sZW5ndGggLSAxXTsKICAgICAgICAgIGlmIChmcmFtZSkgZnJhbWUuZGVsZWdhdGVkID0gdHJ1ZTsKICAgICAgICAgIHJldHVybiBiZWxvd0ZuLmFwcGx5KHRoaXMsIGFyZ3MpOwogICAgICAgIH07CiAgICAgICAgY29uc3QgcHJvZHVjZWQgPSB3cmFwcGVyKHRyYWNrZWQgYXMgVFtLXSk7CiAgICAgICAgaWYgKHR5cGVvZiBwcm9kdWNlZCAhPT0gImZ1bmN0aW9uIikgcmV0dXJuIHByb2R1Y2VkOwogICAgICAgIGNvbnN0IHByb2R1Y2VkRm4gPSBwcm9kdWNlZCBhcyB1bmtub3duIGFzIEFueUNhbGxhYmxlOwogICAgICAgIHJldHVybiBmdW5jdGlvbiAodGhpczogdW5rbm93biwgLi4uYXJnczogdW5rbm93bltdKSB7CiAgICAgICAgICBjb25zdCBmcmFtZSA9IHsgZGVsZWdhdGVkOiBmYWxzZSB9OwogICAgICAgICAgZnJhbWVzLnB1c2goZnJhbWUpOwogICAgICAgICAgdHJ5IHsKICAgICAgICAgICAgcmV0dXJuIHByb2R1Y2VkRm4uYXBwbHkodGhpcywgYXJncyk7CiAgICAgICAgICB9IGNhdGNoIChjYXVzZSkgewogICAgICAgICAgICBpZiAoIWZyYW1lLmRlbGVnYXRlZCkgewogICAgICAgICAgICAgIHN0YXRzLmd1YXJkZWRDYWxscysrOwogICAgICAgICAgICAgIHJldHVybiBiZWxvd0ZuLmFwcGx5KHRoaXMsIGFyZ3MpOwogICAgICAgICAgICB9CiAgICAgICAgICAgIHRocm93IGNhdXNlOwogICAgICAgICAgfSBmaW5hbGx5IHsKICAgICAgICAgICAgY29uc3QgaW5kZXggPSBmcmFtZXMubGFzdEluZGV4T2YoZnJhbWUpOwogICAgICAgICAgICBpZiAoaW5kZXggPj0gMCkgZnJhbWVzLnNwbGljZShpbmRleCwgMSk7CiAgICAgICAgICB9CiAgICAgICAgfTsKICAgICAgfQogICAgfTsKICAgIGNoYWluLmxheWVycy5wdXNoKGxheWVyKTsKICAgIHJlZnJlc2godGFyZ2V0LCBrZXksIGNoYWluKTsKICAgIHRoaXMuYWRkKCgpID0+IHsKICAgICAgaWYgKCFsYXllci5hY3RpdmUpIHJldHVybjsKICAgICAgbGF5ZXIuYWN0aXZlID0gZmFsc2U7CiAgICAgIGNvbnN0IGluZGV4ID0gY2hhaW4ubGF5ZXJzLmluZGV4T2YobGF5ZXIpOwogICAgICBpZiAoaW5kZXggPj0gMCkgY2hhaW4ubGF5ZXJzLnNwbGljZShpbmRleCwgMSk7CiAgICAgIHJlZnJlc2godGFyZ2V0LCBrZXksIGNoYWluKTsKICAgIH0pOwogIH0KCiAgcmV2ZXJ0QWxsKCk6IHZvaWQgewogICAgY29uc3QgcGVuZGluZyA9IHRoaXMuY2xlYW51cHMuc3BsaWNlKDApLnJldmVyc2UoKTsKICAgIGZvciAoY29uc3QgY2xlYW51cCBvZiBwZW5kaW5nKSB7CiAgICAgIHRyeSB7CiAgICAgICAgY2xlYW51cCgpOwogICAgICB9IGNhdGNoIHsKICAgICAgfQogICAgfQogIH0KCiAgZ2V0IHNpemUoKTogbnVtYmVyIHsKICAgIHJldHVybiB0aGlzLmNsZWFudXBzLmxlbmd0aDsKICB9Cn0K
+export type Cleanup = () => void;
+
+interface Layer {
+  active: boolean;
+  apply: (below: unknown) => unknown;
+}
+
+interface Chain {
+  base: unknown;
+  layers: Layer[];
+  current: unknown;
+}
+
+const chains = new WeakMap<object, Map<unknown, Chain>>();
+
+export interface PatchStats {
+  applied: number;
+  writeFailures: number;
+  guardedCalls: number;
+}
+
+const stats: PatchStats = { applied: 0, writeFailures: 0, guardedCalls: 0 };
+
+export function getPatchStats(): PatchStats {
+  return { ...stats };
+}
+
+function chainFor(target: object, key: unknown): Chain {
+  let byKey = chains.get(target);
+  if (!byKey) {
+    byKey = new Map<unknown, Chain>();
+    chains.set(target, byKey);
+  }
+  let chain = byKey.get(key);
+  if (!chain) {
+    const holder = target as Record<PropertyKey, unknown>;
+    chain = { base: holder[key as PropertyKey], layers: [], current: holder[key as PropertyKey] };
+    byKey.set(key, chain);
+  }
+  return chain;
+}
+
+function refresh(target: object, key: unknown, chain: Chain): void {
+  try {
+    const holder = target as Record<PropertyKey, unknown>;
+    const attached = holder[key as PropertyKey] === chain.current;
+    let value = chain.base;
+    for (const layer of chain.layers) {
+      if (!layer.active) continue;
+      try {
+        value = layer.apply(value);
+      } catch {
+      }
+    }
+    chain.current = value;
+    if (attached) {
+      try {
+        holder[key as PropertyKey] = value;
+        if (holder[key as PropertyKey] === value) stats.applied++;
+        else stats.writeFailures++;
+      } catch {
+        stats.writeFailures++;
+      }
+    }
+  } catch {
+  }
+}
+
+type AnyCallable = (this: unknown, ...args: unknown[]) => unknown;
+
+export class PatchSet {
+  private cleanups: Cleanup[] = [];
+
+  add(cleanup: Cleanup): void {
+    this.cleanups.push(cleanup);
+  }
+
+  replace<T extends object, K extends keyof T>(target: T, key: K, value: T[K]): void {
+    const chain = chainFor(target, key);
+    const layer: Layer = { active: true, apply: () => value };
+    chain.layers.push(layer);
+    refresh(target, key, chain);
+    this.add(() => {
+      if (!layer.active) return;
+      layer.active = false;
+      const index = chain.layers.indexOf(layer);
+      if (index >= 0) chain.layers.splice(index, 1);
+      refresh(target, key, chain);
+    });
+  }
+
+  wrap<T extends object, K extends keyof T>(
+    target: T,
+    key: K,
+    wrapper: (original: T[K]) => T[K]
+  ): void {
+    const chain = chainFor(target, key);
+    const layer: Layer = {
+      active: true,
+      apply: (below) => {
+        if (typeof below !== "function") return wrapper(below as T[K]);
+        const belowFn = below as AnyCallable;
+        const frames: { delegated: boolean }[] = [];
+        const tracked = function (this: unknown, ...args: unknown[]) {
+          const frame = frames[frames.length - 1];
+          if (frame) frame.delegated = true;
+          return belowFn.apply(this, args);
+        };
+        const produced = wrapper(tracked as T[K]);
+        if (typeof produced !== "function") return produced;
+        const producedFn = produced as unknown as AnyCallable;
+        return function (this: unknown, ...args: unknown[]) {
+          const frame = { delegated: false };
+          frames.push(frame);
+          try {
+            return producedFn.apply(this, args);
+          } catch (cause) {
+            if (!frame.delegated) {
+              stats.guardedCalls++;
+              return belowFn.apply(this, args);
+            }
+            throw cause;
+          } finally {
+            const index = frames.lastIndexOf(frame);
+            if (index >= 0) frames.splice(index, 1);
+          }
+        };
+      }
+    };
+    chain.layers.push(layer);
+    refresh(target, key, chain);
+    this.add(() => {
+      if (!layer.active) return;
+      layer.active = false;
+      const index = chain.layers.indexOf(layer);
+      if (index >= 0) chain.layers.splice(index, 1);
+      refresh(target, key, chain);
+    });
+  }
+
+  revertAll(): void {
+    const pending = this.cleanups.splice(0).reverse();
+    for (const cleanup of pending) {
+      try {
+        cleanup();
+      } catch {
+      }
+    }
+  }
+
+  get size(): number {
+    return this.cleanups.length;
+  }
+}
