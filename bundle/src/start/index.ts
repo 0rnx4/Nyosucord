@@ -1,1 +1,78 @@
-aW1wb3J0IHsKICBwbHVnaW5TdG9yYWdlUHJlZml4LAogIHJlYWRQbHVnaW5TZXR0aW5nLAogIHdyaXRlUGx1Z2luU2V0dGluZwp9IGZyb20gIi4uL2NvcmUvcGx1Z2luc3RhdGUiOwppbXBvcnQgdHlwZSB7IEluaXRSZXN1bHQgfSBmcm9tICIuLi9pbml0IjsKaW1wb3J0IHsgQVBJX1ZFUlNJT04sIHR5cGUgUGx1Z2luQ29udGV4dCwgdHlwZSBQbHVnaW5NYW5pZmVzdCB9IGZyb20gIi4uL2luaXQvcGx1Z2lucyI7CmltcG9ydCB7IGNyZWF0ZUxvZ2dlciB9IGZyb20gIi4uL2xpYi9sb2dnZXIiOwppbXBvcnQgdHlwZSB7IE1vZHVsZVJlZ2lzdHJ5IH0gZnJvbSAiLi4vbGliL21vZHVsZXMiOwppbXBvcnQgeyBQYXRjaFNldCB9IGZyb20gIi4uL2xpYi9wYXRjaGVyIjsKaW1wb3J0IHR5cGUgeyBLZXlWYWx1ZVN0b3JhZ2UgfSBmcm9tICIuLi9saWIvc3RvcmFnZSI7CgpleHBvcnQgZnVuY3Rpb24gc2NvcGVkU3RvcmFnZShzdG9yYWdlOiBLZXlWYWx1ZVN0b3JhZ2UsIHByZWZpeDogc3RyaW5nKTogS2V5VmFsdWVTdG9yYWdlIHsKICBjb25zdCBzY29wZWQ6IEtleVZhbHVlU3RvcmFnZSA9IHsKICAgIGdldDogKGtleSkgPT4gc3RvcmFnZS5nZXQocHJlZml4ICsga2V5KSwKICAgIHNldDogKGtleSwgdmFsdWUpID0+IHN0b3JhZ2Uuc2V0KHByZWZpeCArIGtleSwgdmFsdWUpLAogICAgcmVtb3ZlOiAoa2V5KSA9PiBzdG9yYWdlLnJlbW92ZShwcmVmaXggKyBrZXkpCiAgfTsKICBpZiAoc3RvcmFnZS5wZXJzaXN0ZW50ICE9PSB1bmRlZmluZWQpIHNjb3BlZC5wZXJzaXN0ZW50ID0gc3RvcmFnZS5wZXJzaXN0ZW50OwogIHJldHVybiBzY29wZWQ7Cn0KCmV4cG9ydCBpbnRlcmZhY2UgU3RhcnRPcHRpb25zIHsKICBzdG9yYWdlOiBLZXlWYWx1ZVN0b3JhZ2U7CiAgZGlzY29yZFZlcnNpb246IHN0cmluZyB8IG51bGw7CiAgc2FmZU1vZGU6IGJvb2xlYW47CiAgaXNFbmFibGVkOiAoaWQ6IHN0cmluZykgPT4gYm9vbGVhbjsKfQoKZXhwb3J0IGludGVyZmFjZSBTdGFydFJlc3VsdCB7CiAgc3RhcnRlZDogc3RyaW5nW107CiAgZmFpbGVkOiBzdHJpbmdbXTsKfQoKZXhwb3J0IGZ1bmN0aW9uIG1ha2VQbHVnaW5Db250ZXh0RmFjdG9yeSgKICBzdG9yYWdlOiBLZXlWYWx1ZVN0b3JhZ2UsCiAgbW9kdWxlczogTW9kdWxlUmVnaXN0cnkKKTogKG1hbmlmZXN0OiBQbHVnaW5NYW5pZmVzdCkgPT4gUGx1Z2luQ29udGV4dCB7CiAgcmV0dXJuIChtYW5pZmVzdCkgPT4gKHsKICAgIGxvZ2dlcjogY3JlYXRlTG9nZ2VyKG1hbmlmZXN0LmlkKSwKICAgIHN0b3JhZ2U6IHNjb3BlZFN0b3JhZ2Uoc3RvcmFnZSwgcGx1Z2luU3RvcmFnZVByZWZpeChtYW5pZmVzdC5pZCkpLAogICAgcGF0Y2hlczogbmV3IFBhdGNoU2V0KCksCiAgICBtb2R1bGVzLAogICAgYXBpOiBBUElfVkVSU0lPTiwKICAgIHNldHRpbmdzOiB7CiAgICAgIGdldDogKGtleSkgPT4gcmVhZFBsdWdpblNldHRpbmcoc3RvcmFnZSwgbWFuaWZlc3QsIGtleSksCiAgICAgIHNldDogKGtleSwgdmFsdWUpID0+IHsKICAgICAgICB3cml0ZVBsdWdpblNldHRpbmcoc3RvcmFnZSwgbWFuaWZlc3QsIGtleSwgdmFsdWUpOwogICAgICB9CiAgICB9CiAgfSk7Cn0KCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBzdGFydChpbml0UmVzdWx0OiBJbml0UmVzdWx0LCBvcHRpb25zOiBTdGFydE9wdGlvbnMpOiBQcm9taXNlPFN0YXJ0UmVzdWx0PiB7CiAgY29uc3QgbG9nZ2VyID0gY3JlYXRlTG9nZ2VyKCJzdGFydCIpOwogIGNvbnN0IHBsYW4gPSBpbml0UmVzdWx0LnBsdWdpbnMucGxhbihvcHRpb25zLmRpc2NvcmRWZXJzaW9uKTsKICBmb3IgKGNvbnN0IHJlamVjdGVkIG9mIHBsYW4ucmVqZWN0ZWQpIHsKICAgIGxvZ2dlci53YXJuKGBwbHVnaW4gcmVqZWN0ZWQ6ICR7cmVqZWN0ZWQuaWR9ICgke3JlamVjdGVkLnJlYXNvbn0pYCk7CiAgfQogIGlmIChvcHRpb25zLnNhZmVNb2RlKSB7CiAgICBsb2dnZXIud2Fybigic2FmZSBtb2RlOiBwbHVnaW4gc3RhcnQgc2tpcHBlZCIpOwogICAgcmV0dXJuIHsgc3RhcnRlZDogW10sIGZhaWxlZDogW10gfTsKICB9CiAgY29uc3QgY29udGV4dEZhY3RvcnkgPSBtYWtlUGx1Z2luQ29udGV4dEZhY3Rvcnkob3B0aW9ucy5zdG9yYWdlLCBpbml0UmVzdWx0Lm1vZHVsZXMpOwogIGNvbnN0IHN0YXJ0ZWQ6IHN0cmluZ1tdID0gW107CiAgY29uc3QgZmFpbGVkOiBzdHJpbmdbXSA9IFtdOwogIGZvciAoY29uc3QgbWFuaWZlc3Qgb2YgcGxhbi5sb2FkZWQpIHsKICAgIGlmICghb3B0aW9ucy5pc0VuYWJsZWQobWFuaWZlc3QuaWQpKSBjb250aW51ZTsKICAgIHRyeSB7CiAgICAgIGNvbnN0IG9rID0gYXdhaXQgaW5pdFJlc3VsdC5wbHVnaW5zLnN0YXJ0T25lKG1hbmlmZXN0LmlkLCBjb250ZXh0RmFjdG9yeSk7CiAgICAgIGlmIChvaykgc3RhcnRlZC5wdXNoKG1hbmlmZXN0LmlkKTsKICAgIH0gY2F0Y2ggKGNhdXNlKSB7CiAgICAgIGZhaWxlZC5wdXNoKG1hbmlmZXN0LmlkKTsKICAgICAgbG9nZ2VyLmVycm9yKGBwbHVnaW4gZmFpbGVkIHRvIHN0YXJ0OiAke21hbmlmZXN0LmlkfWAsIGNhdXNlKTsKICAgIH0KICB9CiAgcmV0dXJuIHsgc3RhcnRlZCwgZmFpbGVkIH07Cn0K
+import {
+  pluginStoragePrefix,
+  readPluginSetting,
+  writePluginSetting
+} from "../core/pluginstate";
+import type { InitResult } from "../init";
+import { API_VERSION, type PluginContext, type PluginManifest } from "../init/plugins";
+import { createLogger } from "../lib/logger";
+import type { ModuleRegistry } from "../lib/modules";
+import { PatchSet } from "../lib/patcher";
+import type { KeyValueStorage } from "../lib/storage";
+
+export function scopedStorage(storage: KeyValueStorage, prefix: string): KeyValueStorage {
+  const scoped: KeyValueStorage = {
+    get: (key) => storage.get(prefix + key),
+    set: (key, value) => storage.set(prefix + key, value),
+    remove: (key) => storage.remove(prefix + key)
+  };
+  if (storage.persistent !== undefined) scoped.persistent = storage.persistent;
+  return scoped;
+}
+
+export interface StartOptions {
+  storage: KeyValueStorage;
+  discordVersion: string | null;
+  safeMode: boolean;
+  isEnabled: (id: string) => boolean;
+}
+
+export interface StartResult {
+  started: string[];
+  failed: string[];
+}
+
+export function makePluginContextFactory(
+  storage: KeyValueStorage,
+  modules: ModuleRegistry
+): (manifest: PluginManifest) => PluginContext {
+  return (manifest) => ({
+    logger: createLogger(manifest.id),
+    storage: scopedStorage(storage, pluginStoragePrefix(manifest.id)),
+    patches: new PatchSet(),
+    modules,
+    api: API_VERSION,
+    settings: {
+      get: (key) => readPluginSetting(storage, manifest, key),
+      set: (key, value) => {
+        writePluginSetting(storage, manifest, key, value);
+      }
+    }
+  });
+}
+
+export async function start(initResult: InitResult, options: StartOptions): Promise<StartResult> {
+  const logger = createLogger("start");
+  const plan = initResult.plugins.plan(options.discordVersion);
+  for (const rejected of plan.rejected) {
+    logger.warn(`plugin rejected: ${rejected.id} (${rejected.reason})`);
+  }
+  if (options.safeMode) {
+    logger.warn("safe mode: plugin start skipped");
+    return { started: [], failed: [] };
+  }
+  const contextFactory = makePluginContextFactory(options.storage, initResult.modules);
+  const started: string[] = [];
+  const failed: string[] = [];
+  for (const manifest of plan.loaded) {
+    if (!options.isEnabled(manifest.id)) continue;
+    try {
+      const ok = await initResult.plugins.startOne(manifest.id, contextFactory);
+      if (ok) started.push(manifest.id);
+    } catch (cause) {
+      failed.push(manifest.id);
+      logger.error(`plugin failed to start: ${manifest.id}`, cause);
+    }
+  }
+  return { started, failed };
+}
