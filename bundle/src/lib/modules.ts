@@ -37,7 +37,12 @@ export class ModuleRegistry {
     this.seen.add(mod);
     this.list.push(mod);
     if (this.waiters.size > 0) {
-      const fallback = mod["default"];
+      let fallback: unknown;
+      try {
+        fallback = mod["default"];
+      } catch {
+        fallback = undefined;
+      }
       const hasFallback = isUsableModule(fallback) && fallback !== mod;
       for (const waiter of [...this.waiters]) {
         const matched = matches(waiter.filter, mod)

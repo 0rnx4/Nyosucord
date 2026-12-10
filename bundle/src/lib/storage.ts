@@ -27,12 +27,12 @@ function backendFrom(candidate: unknown): StorageBackend | null {
     const del = candidate["delete"];
     return {
       get: (key) => {
-        const value = (getString as AnyFn)(key);
+        const value = (getString as AnyFn).call(candidate, key);
         return typeof value === "string" ? value : null;
       },
-      set: (key, value) => (set as AnyFn)(key, value),
+      set: (key, value) => (set as AnyFn).call(candidate, key, value),
       remove: (key) => {
-        if (typeof del === "function") (del as AnyFn)(key);
+        if (typeof del === "function") (del as AnyFn).call(candidate, key);
       }
     };
   }
@@ -41,10 +41,10 @@ function backendFrom(candidate: unknown): StorageBackend | null {
   if (typeof getItem === "function" && typeof setItem === "function") {
     const removeItem = candidate["removeItem"];
     return {
-      get: (key) => (getItem as AnyFn)(key) as BackendResult,
-      set: (key, value) => (setItem as AnyFn)(key, value),
+      get: (key) => (getItem as AnyFn).call(candidate, key) as BackendResult,
+      set: (key, value) => (setItem as AnyFn).call(candidate, key, value),
       remove: (key) => {
-        if (typeof removeItem === "function") (removeItem as AnyFn)(key);
+        if (typeof removeItem === "function") (removeItem as AnyFn).call(candidate, key);
       }
     };
   }
@@ -98,12 +98,15 @@ export class BlobStorage implements KeyValueStorage {
       const pending = backend.get(BLOB_KEY);
       if (isThenable(pending)) {
         const timedOut = Symbol("timedOut");
+        let timer: ReturnType<typeof setTimeout> | undefined;
         const raced = await Promise.race([
           pending.catch(() => null),
-          new Promise<null | typeof timedOut>((resolve) =>
-            setTimeout(() => resolve(timedOut), timeoutMs)
-          )
-        ]);
+          new Promise<null | typeof timedOut>((resolve) => {
+            timer = setTimeout(() => resolve(timedOut), timeoutMs);
+          })
+        ]).finally(() => {
+          if (timer !== undefined) clearTimeout(timer);
+        });
         this.backend = backend;
         this.persistent = true;
         if (raced === timedOut) {

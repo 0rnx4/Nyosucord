@@ -111,13 +111,25 @@ async function boot(): Promise<void> {
         plugins: ready.plugins,
         discordVersion
       });
+      const failedSet = new Set(failed);
       for (const manifest of remote.registered) {
         if (!pluginState.isEnabled(manifest.id, true)) continue;
+        const failedDep = Object.keys(manifest.dependencies ?? {}).find((depId) =>
+          failedSet.has(depId)
+        );
+        if (failedDep) {
+          failed.push(manifest.id);
+          failedSet.add(manifest.id);
+          pluginState.setEnabled(manifest.id, false);
+          logger.warn(`remote plugin skipped due to failed dependency ${failedDep}: ${manifest.id}`);
+          continue;
+        }
         try {
           const ok = await ready.plugins.startOne(manifest.id, contextFactory);
           if (ok) result.started.push(manifest.id);
         } catch (cause) {
           failed.push(manifest.id);
+          failedSet.add(manifest.id);
           pluginState.setEnabled(manifest.id, false);
           logger.error(`remote plugin failed to start, disabled: ${manifest.id}`, cause);
         }

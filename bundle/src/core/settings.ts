@@ -331,7 +331,7 @@ export async function installSettings(
             );
             children.push(
               e(TextInput, {
-                key: `${baseKey}-${String(setting.value ?? "")}`,
+                key: baseKey,
                 defaultValue: setting.value === undefined ? "" : String(setting.value),
                 style: styles["label"],
                 onSubmitEditing: (event: { nativeEvent?: { text?: string } }) => {

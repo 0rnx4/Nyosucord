@@ -66,7 +66,8 @@ export function installBridge(registry: ModuleRegistry): MetroBridge {
         ("exports" in (args[4] as object) || "publicModule" in (args[4] as object))
           ? args[4]
           : args[2];
-      captureModule(moduleArg);
+      if (isUsableModule(moduleArg)) captureModule(moduleArg);
+      else if (isUsableModule(args[5])) registry.add(args[5]);
       return result;
     } as AnyFn & { __nyosuWrapped?: boolean };
     wrapped.__nyosuWrapped = true;
@@ -78,6 +79,14 @@ export function installBridge(registry: ModuleRegistry): MetroBridge {
     const original = define as AnyFn & { __nyosuWrapped?: boolean };
     if (original.__nyosuWrapped) return define;
     const wrapped = function (this: unknown, ...args: never[]): unknown {
+      if (args.length <= 3) {
+        return (original as (f: unknown, id: unknown, deps: unknown) => unknown).call(
+          this,
+          wrapFactory(args[0]),
+          args[1],
+          args[2]
+        );
+      }
       const next = [...args] as never[];
       next[0] = wrapFactory(args[0]) as never;
       return original.apply(this, next);
@@ -97,6 +106,10 @@ export function installBridge(registry: ModuleRegistry): MetroBridge {
       }
     });
   } catch {
+    try {
+      if (typeof g.__d === "function") g.__d = wrapDefine(g.__d);
+    } catch {
+    }
   }
 
   try {

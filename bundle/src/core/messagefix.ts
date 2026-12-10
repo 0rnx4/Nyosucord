@@ -29,7 +29,7 @@ function nextNonce(): string {
   const time = BigInt(elapsed > 0 ? elapsed : 0);
   if (nonceCounter === null) nonceCounter = Math.floor(Math.random() * 4194304);
   nonceCounter = (nonceCounter + 1) % 4194304;
-  return ((time << 22n) | BigInt(nonceCounter)).toString();
+  return ((time << BigInt(22)) | BigInt(nonceCounter)).toString();
 }
 
 export function createMessageFix(modules: ModuleRegistry, waitTimeoutMs = 30000): PluginFactory {

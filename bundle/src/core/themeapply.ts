@@ -68,6 +68,16 @@ export function applyOpacity(hex: string, opacity: number | undefined): string {
   return `#${body}${alpha}`;
 }
 
+function findResolverInHolder(holder: Record<string, unknown>): Record<string, unknown> | null {
+  const nested = [holder["meta"], holder["internal"], holder];
+  for (const candidate of nested) {
+    if (isUsableModule(candidate) && typeof candidate["resolveSemanticColor"] === "function") {
+      return candidate;
+    }
+  }
+  return null;
+}
+
 function normalizeToken(mod: Record<string, unknown>): TokenBinding | null {
   const holders: Record<string, unknown>[] = [mod];
   const fallback = mod["default"];
@@ -83,23 +93,19 @@ function normalizeToken(mod: Record<string, unknown>): TokenBinding | null {
       semanticColor = holder["SemanticColor"] as TokenBinding["semanticColor"];
     }
     if (!resolver) {
-      const nested = [holder["meta"], holder["internal"], holder];
-      for (const candidate of nested) {
-        if (isUsableModule(candidate) && typeof candidate["resolveSemanticColor"] === "function") {
-          resolver = candidate;
-          break;
-        }
-      }
+      resolver = findResolverInHolder(holder);
     }
   }
-  if (!rawColor && !resolver) return null;
+  if (!rawColor && !semanticColor && !resolver) return null;
   return { rawColor, semanticColor, resolver };
 }
 
 export class DiscordThemeApplier {
   private current: ValidatedTheme | null = null;
-  private binding: TokenBinding | null = null;
-  private bindingPromise: Promise<boolean> | null = null;
+  private binding: TokenBinding = { rawColor: null, semanticColor: null, resolver: null };
+  private resolverPatched = false;
+  private semanticWaitPromise: Promise<void> | null = null;
+  private rawWaitPromise: Promise<void> | null = null;
   private savedRaw = new Map<string, string>();
   private patches = new PatchSet();
 
@@ -111,69 +117,113 @@ export class DiscordThemeApplier {
     void this.ensureBound();
   }
 
-  private ensureBound(): Promise<boolean> {
-    if (this.binding) return Promise.resolve(true);
-    if (!this.bindingPromise) {
-      this.bindingPromise = this.bind().then(
-        (ok) => {
-          if (!ok) this.bindingPromise = null;
-          return ok;
-        },
-        () => {
-          this.bindingPromise = null;
-          return false;
-        }
-      );
+  private mergeBinding(part: TokenBinding | null): void {
+    if (!part) return;
+    if (!this.binding.rawColor && part.rawColor) {
+      this.binding.rawColor = part.rawColor;
+      this.pushRaw();
     }
-    return this.bindingPromise;
+    if (!this.binding.semanticColor && part.semanticColor) {
+      this.binding.semanticColor = part.semanticColor;
+    }
+    if (!this.binding.resolver && part.resolver) {
+      this.binding.resolver = part.resolver;
+      this.patchResolver(part.resolver);
+    }
   }
 
-  private async bind(): Promise<boolean> {
-    const mod = await this.registry
-      .wait((m) => isUsableModule(m["SemanticColor"]) || isUsableModule(m["RawColor"]), 20000)
-      .catch(() => null);
-    if (!mod) return false;
-    let binding: TokenBinding | null;
+  private patchResolver(resolver: Record<string, unknown>): void {
+    if (this.resolverPatched) return;
+    this.resolverPatched = true;
+    const self = this;
     try {
-      binding = normalizeToken(mod);
-    } catch {
-      return false;
-    }
-    if (!binding) return false;
-    this.binding = binding;
-    if (binding.resolver) {
-      const self = this;
-      try {
-        this.patches.wrap(binding.resolver, "resolveSemanticColor", (original) => {
-          const fn = original as AnyFn;
-          return function (this: unknown, ...args: never[]) {
-            const theme = self.current;
-            if (theme) {
-              try {
-                const name = extractSemanticName(args[1]);
-                if (name) {
-                  const override = lookupSemantic(theme, name);
-                  if (override) {
-                    const def = self.semanticDef(name, args[0]);
-                    return applyOpacity(override, def?.opacity);
-                  }
+      this.patches.wrap(resolver, "resolveSemanticColor", (original) => {
+        const fn = original as AnyFn;
+        return function (this: unknown, ...args: never[]) {
+          const theme = self.current;
+          if (theme) {
+            try {
+              const name = extractSemanticName(args[1]);
+              if (name) {
+                const override = lookupSemantic(theme, name);
+                if (override) {
+                  const def = self.semanticDef(name, args[0]);
+                  return applyOpacity(override, def?.opacity);
                 }
-              } catch {
               }
+            } catch {
             }
-            return fn.apply(this, args);
-          } as typeof original;
+          }
+          return fn.apply(this, args);
+        } as typeof original;
+      });
+    } catch {
+      this.resolverPatched = false;
+      logger.warn("resolveSemanticColor patch failed");
+    }
+  }
+
+  private ensureBound(): Promise<void> {
+    const tasks: Promise<void>[] = [];
+
+    if (!this.binding.resolver && !this.semanticWaitPromise) {
+      this.semanticWaitPromise = this.registry
+        .wait(
+          (m) =>
+            findResolverInHolder(m) !== null ||
+            (isUsableModule(m["SemanticColor"]) && typeof m["resolveSemanticColor"] === "function"),
+          20000
+        )
+        .then(
+          (mod) => {
+            this.mergeBinding(normalizeToken(mod));
+            if (!this.binding.rawColor) void this.ensureRawBound();
+          },
+          () => {}
+        )
+        .finally(() => {
+          if (!this.binding.resolver) this.semanticWaitPromise = null;
         });
-      } catch {
-        logger.warn("resolveSemanticColor patch failed");
+    }
+    if (this.semanticWaitPromise) tasks.push(this.semanticWaitPromise);
+
+    if (!this.binding.semanticColor && this.binding.resolver) {
+      const existingSemantic = this.registry.find((m) => isUsableModule(m["SemanticColor"]));
+      if (existingSemantic) this.mergeBinding(normalizeToken(existingSemantic));
+    }
+
+    if (!this.binding.rawColor) {
+      const existingRaw = this.registry.find((m) => isUsableModule(m["RawColor"]));
+      if (existingRaw) {
+        this.mergeBinding(normalizeToken(existingRaw));
+      } else if (this.binding.resolver) {
+        tasks.push(this.ensureRawBound());
       }
     }
-    this.pushRaw();
-    return true;
+
+    return Promise.all(tasks).then(() => undefined);
+  }
+
+  private ensureRawBound(): Promise<void> {
+    if (this.binding.rawColor) return Promise.resolve();
+    if (!this.rawWaitPromise) {
+      this.rawWaitPromise = this.registry
+        .wait((m) => isUsableModule(m["RawColor"]), 20000)
+        .then(
+          (mod) => {
+            this.mergeBinding(normalizeToken(mod));
+          },
+          () => {}
+        )
+        .finally(() => {
+          if (!this.binding.rawColor) this.rawWaitPromise = null;
+        });
+    }
+    return this.rawWaitPromise;
   }
 
   private semanticDef(name: string, themeKey: unknown): SemanticDef | null {
-    const semantic = this.binding?.semanticColor;
+    const semantic = this.binding.semanticColor;
     if (!semantic) return null;
     const entry = semantic[name];
     if (!entry || typeof entry !== "object") return null;
@@ -188,7 +238,7 @@ export class DiscordThemeApplier {
   }
 
   private pushRaw(): void {
-    const raw = this.binding?.rawColor;
+    const raw = this.binding.rawColor;
     if (!raw) return;
     for (const [key, value] of this.savedRaw) {
       try {
