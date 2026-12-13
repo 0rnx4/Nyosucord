@@ -6,7 +6,7 @@
 
 Android向けのDiscord改造クライアント。完全非root、Managerが公式Discordにパッチを当ててバンドルを読み込ませる。
 
-このリポジトリにあるのはバンドル（`bundle/`）、プラグイン索引（`plugins/index.json`）、アセットだけ。Manager APKとパッチエンジン（LSPatch）はこのリポジトリには含まれていない。
+このリポジトリにはバンドル（`bundle/`）、Manager APKのソース（`manager/`）、プラグイン索引（`plugins/index.json`）がある。
 
 ## 💪 Features
 
@@ -19,15 +19,15 @@ Experiments（Discordの実験機能）は未実装。
 
 ## ⬇️ Download
 
-Manager APKの配布は準備中。
+Manager APKは `manager/build.sh` でビルドできる。使い方は `manager/README.md` を参照。
 
 ## 📚 Everything else
 
 ### 📌 状態
 
-- パッチエンジン（LSPatch v1.2）はManager側に同梱済み。ダミーAPKでのパッチ生成と署名検証まで確認済み
-- Managerは実機での起動を確認済み
-- 実物のDiscord APKでのパッチ検証は未実施。モジュール形状やHermes版の実機確認も未実施
+- Manager APKを新規作成済み（APK選択→パッチ→署名→インストール）
+- ダミーAPKでのパッチ生成・署名検証・manifest書き換え確認まで実施済み
+- 実物のDiscord APK・実機での動作は未検証。モジュール形状やHermes版の実機確認も未実施
 
 ### 🔐 リモートプラグインの信頼モデル
 
