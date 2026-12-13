@@ -48,7 +48,8 @@ globalThis.__mockRequire = function (id) {
   return rec.publicModule.exports;
 };
 globalThis.__mockClearCalls = 0;
-globalThis.__c = function () { globalThis.__mockClearCalls++; return new Map(); };
+// Discord's Metro __c() returns the module table (Revenge relies on it).
+globalThis.__c = function () { globalThis.__mockClearCalls++; return __records; };
 globalThis.XMLHttpRequest = class {
   constructor() { this.__events = []; this.__sentNormal = false; }
   open(method, url) { this.__url = url; }
@@ -345,7 +346,7 @@ async function scenarioNormal() {
 
   check("normal: __r passes through untouched", run(context, "globalThis.__r === globalThis.__mockRequire"));
   check("normal: registry populated from executed modules", nyosu.registrySize() >= 7);
-  check("normal: metro cache clear is never called", run(context, "globalThis.__mockClearCalls") === 0);
+  check("normal: metro module table harvested via __c", run(context, "globalThis.__mockClearCalls") > 0);
 
   const mock = sandbox.__mock;
   const messages = run(context, "__mockRequire(2)");

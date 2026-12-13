@@ -228,6 +228,17 @@ async function boot(): Promise<void> {
   } catch (cause) {
     recovery.recordFailure();
     logger.error("boot failed, leaving host untouched", cause);
+    // Surface boot failure instead of hanging silently (Revenge alerts
+    // with diagnostics; a silent splash is undebuggable on device).
+    try {
+      const show = (globalThis as unknown as { alert?: unknown }).alert;
+      if (typeof show === "function") {
+        (show as (message: string) => void)(
+          `Nyosucord failed to start: ${cause instanceof Error ? cause.message : String(cause)}`
+        );
+      }
+    } catch {
+    }
   }
 }
 

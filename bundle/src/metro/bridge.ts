@@ -5,6 +5,7 @@ type AnyFn = (this: unknown, ...args: never[]) => unknown;
 interface MetroGlobals {
   __r?: unknown;
   __d?: unknown;
+  __c?: unknown;
   window?: unknown;
   __nyosucordBridge?: MetroBridge;
 }
@@ -181,14 +182,19 @@ export function installBridge(registry: ModuleRegistry): MetroBridge {
   };
 
   const harvest = (): number => {
-    // Metro exposes no standard module enumeration. Probe the shapes some
-    // runtimes attach to require, and honestly return 0 when none exist
-    // instead of pretending already-executed modules were recovered.
-    if (!rawRequire) return 0;
+    // Metro's __c() returns the full module table (id -> record with
+    // factory/exports), which is how Revenge enumerates modules that
+    // were defined before injection. Probe it first, then the shapes
+    // some runtimes attach to require.
     const before = registry.size;
     try {
-      const holder = rawRequire as unknown as Record<string, unknown>;
       const candidates: unknown[] = [];
+      try {
+        if (typeof g.__c === "function") candidates.push((g.__c as AnyFn).call(g));
+      } catch {
+      }
+      if (!rawRequire && candidates.length === 0) return 0;
+      const holder = (rawRequire ?? {}) as unknown as Record<string, unknown>;
       for (const key of ["getModules", "modules", "registry", "_modules"]) {
         try {
           const value = holder[key];
@@ -206,8 +212,18 @@ export function installBridge(registry: ModuleRegistry): MetroBridge {
                 ? Object.values(candidate as Record<string, unknown>)
                 : [];
         for (const record of records) {
-          if (hasModuleShape(record)) captureModule(record);
-          else if (isUsableModule(record)) registry.add(record);
+          if (hasModuleShape(record)) {
+            captureModule(record);
+            // Wrap not-yet-executed factories in the module table so
+            // their exports are captured when Discord runs them.
+            try {
+              const rec = record as Record<string, unknown>;
+              if (typeof rec["factory"] === "function" && !rec["isInitialized"]) {
+                rec["factory"] = wrapFactory(rec["factory"]);
+              }
+            } catch {
+            }
+          } else if (isUsableModule(record)) registry.add(record);
         }
       }
     } catch {
