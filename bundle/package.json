@@ -12,9 +12,11 @@
   "scripts": {
     "build": "rolldown -c rolldown.config.mjs",
     "check:hermes": "node tests/check-hermes.mjs",
-    "test": "rolldown -c rolldown.config.mjs && tsc --noEmit && bun tests/regression.ts && node tests/smoke.mjs && node tests/check-hermes.mjs",
+    "test": "rolldown -c rolldown.config.mjs && tsc --noEmit && bun tests/regression.ts && node tests/smoke.mjs && node tests/check-hermes.mjs && node tests/check-bisect.mjs",
     "typecheck": "tsc --noEmit",
-    "test:regression": "bun tests/regression.ts"
+    "test:regression": "bun tests/regression.ts",
+    "build:bisect": "rolldown -c rolldown.bv1.config.mjs && rolldown -c rolldown.bv2.config.mjs && rolldown -c rolldown.bv3.config.mjs",
+    "check:bisect": "node tests/check-bisect.mjs"
   },
   "type": "module",
   "version": "0.1.0"

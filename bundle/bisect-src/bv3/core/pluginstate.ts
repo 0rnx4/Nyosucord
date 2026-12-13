@@ -8,26 +8,48 @@ import type { KeyValueStorage } from "../lib/storage";
 const KEY = "nyosu.plugins.state";
 const FAILURES_KEY = "nyosu.plugins.failures";
 
+/**
+ * Encode an id/key segment so dots inside it cannot collide with the
+ * dot-separated storage namespace of another plugin or setting.
+ */
+export function encodeStorageSegment(segment: string): string {
+  return encodeURIComponent(segment).replace(/\./g, "%2E");
+}
+
 export function pluginStoragePrefix(id: string): string {
+  return `plugin.${encodeStorageSegment(id)}.`;
+}
+
+export function legacyPluginStoragePrefix(id: string): string {
   return `plugin.${id}.`;
 }
 
 export function pluginSettingStorageKey(id: string, key: string): string {
-  return `${pluginStoragePrefix(id)}settings.${key}`;
+  return `${pluginStoragePrefix(id)}settings.${encodeStorageSegment(key)}`;
+}
+
+function legacyPluginSettingStorageKey(id: string, key: string): string {
+  return `${legacyPluginStoragePrefix(id)}settings.${key}`;
 }
 
 export function findSettingDeclaration(
   manifest: PluginManifest,
   key: string
 ): PluginSettingDeclaration | null {
-  if (!Array.isArray(manifest.settings)) return null;
-  return manifest.settings.find((declaration) => declaration.key === key) ?? null;
+  if (!manifest || !Array.isArray(manifest.settings)) return null;
+  return (
+    manifest.settings.find(
+      (declaration) =>
+        !!declaration && typeof declaration === "object" && declaration.key === key
+    ) ?? null
+  );
 }
 
 export function coerceSettingValue(
   declaration: PluginSettingDeclaration,
   value: unknown
 ): PluginSettingValue | undefined {
+  if (!declaration || typeof declaration !== "object") return undefined;
   if (declaration.type === "boolean") {
     return typeof value === "boolean" ? value : undefined;
   }
@@ -39,7 +61,10 @@ export function coerceSettingValue(
   }
   if (declaration.type === "select") {
     if (typeof value !== "string") return undefined;
-    return declaration.options?.some((option) => option.value === value) ? value : undefined;
+    return Array.isArray(declaration.options) &&
+      declaration.options.some((option) => !!option && option.value === value)
+      ? value
+      : undefined;
   }
   return undefined;
 }
@@ -51,15 +76,20 @@ export function readPluginSetting(
 ): PluginSettingValue | undefined {
   const declaration = findSettingDeclaration(manifest, key);
   if (!declaration) return undefined;
-  try {
-    const raw = storage.get(pluginSettingStorageKey(manifest.id, key));
-    if (raw !== null) {
-      const coerced = coerceSettingValue(declaration, JSON.parse(raw));
-      if (coerced !== undefined) return coerced;
+  for (const storageKey of [
+    pluginSettingStorageKey(manifest.id, key),
+    legacyPluginSettingStorageKey(manifest.id, key)
+  ]) {
+    try {
+      const raw = storage.get(storageKey);
+      if (raw !== null) {
+        const coerced = coerceSettingValue(declaration, JSON.parse(raw) as unknown);
+        if (coerced !== undefined) return coerced;
+      }
+    } catch {
     }
-  } catch {
   }
-  return declaration.default;
+  return coerceSettingValue(declaration, declaration.default);
 }
 
 export function writePluginSetting(
@@ -80,36 +110,43 @@ export function writePluginSetting(
   }
 }
 
+type MapValue = boolean | number;
+
 export class PluginStateStore {
   private cachedRaw: string | null = null;
-  private cachedMap: Record<string, boolean> | null = null;
+  private cachedMap: Map<string, boolean> | null = null;
 
   constructor(private storage: KeyValueStorage) {}
 
   isEnabled(id: string, fallback = true): boolean {
-    const map = this.read();
-    const value = map[id];
+    const map = this.readState();
+    if (!map) return fallback;
+    const value = map.get(id);
     return typeof value === "boolean" ? value : fallback;
   }
 
-  setEnabled(id: string, enabled: boolean): void {
-    const map = this.read();
-    map[id] = enabled;
+  setEnabled(id: string, enabled: boolean): boolean {
+    const map = this.readState();
+    if (!map) return false;
+    map.set(id, enabled);
     try {
-      const raw = JSON.stringify(map);
+      const raw = JSON.stringify(Object.fromEntries(map));
       this.storage.set(KEY, raw);
       this.cachedRaw = raw;
       this.cachedMap = map;
+      return true;
     } catch {
+      return false;
     }
   }
 
   recordStartFailure(id: string): number {
     const map = this.readFailures();
-    const next = (map[id] ?? 0) + 1;
-    map[id] = next;
+    if (!map) return 1;
+    const next = (map.get(id) ?? 0) + 1;
+    map.set(id, next);
     try {
-      this.storage.set(FAILURES_KEY, JSON.stringify(map));
+      this.storage.set(FAILURES_KEY, JSON.stringify(Object.fromEntries(map)));
     } catch {
     }
     return next;
@@ -117,52 +154,85 @@ export class PluginStateStore {
 
   clearStartFailures(id: string): void {
     const map = this.readFailures();
-    if (!(id in map)) return;
-    delete map[id];
+    if (!map || !map.has(id)) return;
+    map.delete(id);
     try {
-      this.storage.set(FAILURES_KEY, JSON.stringify(map));
+      this.storage.set(FAILURES_KEY, JSON.stringify(Object.fromEntries(map)));
     } catch {
     }
   }
 
-  private readFailures(): Record<string, number> {
+  /**
+   * Load a JSON object map. Returns null when the stored value is corrupt
+   * and could not be quarantined, so callers never overwrite other
+   * plugins' state with an empty map.
+   */
+  private loadMap(
+    storageKey: string,
+    accept: (value: unknown) => MapValue | undefined
+  ): Map<string, MapValue> | null {
+    let raw: string | null;
     try {
-      const raw = this.storage.get(FAILURES_KEY);
-      if (!raw) return {};
-      const parsed = JSON.parse(raw) as Record<string, unknown>;
-      if (!parsed || typeof parsed !== "object") return {};
-      const out: Record<string, number> = {};
-      for (const [key, value] of Object.entries(parsed)) {
-        if (typeof value === "number" && Number.isFinite(value) && value > 0) {
-          out[key] = Math.floor(value);
-        }
-      }
-      return out;
+      raw = this.storage.get(storageKey);
     } catch {
-      return {};
+      return null;
+    }
+    if (!raw) return new Map();
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(raw) as unknown;
+    } catch {
+      return this.quarantine(storageKey, raw);
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return this.quarantine(storageKey, raw);
+    }
+    const out = new Map<string, MapValue>();
+    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
+      const accepted = accept(value);
+      if (accepted !== undefined) out.set(key, accepted);
+    }
+    return out;
+  }
+
+  private quarantine(storageKey: string, raw: string): Map<string, MapValue> | null {
+    try {
+      this.storage.set(`${storageKey}.corrupt`, raw);
+      return new Map();
+    } catch {
+      return null;
     }
   }
 
-  private read(): Record<string, boolean> {
+  private readFailures(): Map<string, number> | null {
+    const map = this.loadMap(FAILURES_KEY, (value) =>
+      typeof value === "number" && Number.isFinite(value) && value > 0
+        ? Math.floor(value)
+        : undefined
+    );
+    return map as Map<string, number> | null;
+  }
+
+  private readState(): Map<string, boolean> | null {
+    let raw: string | null;
     try {
-      const raw = this.storage.get(KEY);
-      if (!raw) {
-        this.cachedRaw = null;
-        this.cachedMap = null;
-        return {};
-      }
-      if (this.cachedMap && this.cachedRaw === raw) return this.cachedMap;
-      const parsed = JSON.parse(raw) as Record<string, unknown>;
-      if (!parsed || typeof parsed !== "object") return {};
-      const out: Record<string, boolean> = {};
-      for (const [key, value] of Object.entries(parsed)) {
-        if (typeof value === "boolean") out[key] = value;
-      }
+      raw = this.storage.get(KEY);
+    } catch {
+      return null;
+    }
+    if (raw && this.cachedMap && this.cachedRaw === raw) {
+      return new Map(this.cachedMap);
+    }
+    const map = this.loadMap(KEY, (value) =>
+      typeof value === "boolean" ? value : undefined
+    ) as Map<string, boolean> | null;
+    if (map && raw) {
       this.cachedRaw = raw;
-      this.cachedMap = out;
-      return out;
-    } catch {
-      return {};
+      this.cachedMap = new Map(map);
+    } else {
+      this.cachedRaw = null;
+      this.cachedMap = null;
     }
+    return map;
   }
 }

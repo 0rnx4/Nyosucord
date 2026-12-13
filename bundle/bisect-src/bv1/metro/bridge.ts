@@ -5,26 +5,31 @@ type AnyFn = (this: unknown, ...args: never[]) => unknown;
 interface MetroGlobals {
   __r?: unknown;
   __d?: unknown;
-  __c?: unknown;
   window?: unknown;
+  __nyosucordBridge?: MetroBridge;
 }
 
-interface ModuleRecord {
+interface ModuleLike {
   publicModule?: { exports?: unknown };
   exports?: unknown;
-  isInitialized?: boolean;
-  hasError?: boolean;
 }
 
 export interface MetroBridge {
   registry: ModuleRegistry;
   harvest: () => number;
   requireModule: (id: string | number) => unknown;
+  restoreFreeze: () => void;
 }
 
-function neutralizeFreeze(): void {
+interface FreezeOriginals {
+  freeze: unknown;
+  seal: unknown;
+}
+
+function neutralizeFreeze(): FreezeOriginals {
+  const obj = Object as unknown as Record<string, unknown>;
+  const originals: FreezeOriginals = { freeze: obj["freeze"], seal: obj["seal"] };
   try {
-    const obj = Object as unknown as Record<string, unknown>;
     if (typeof obj["freeze"] === "function") {
       obj["freeze"] = (value: unknown) => value;
     }
@@ -33,12 +38,31 @@ function neutralizeFreeze(): void {
     }
   } catch {
   }
+  return originals;
+}
+
+function hasModuleShape(value: unknown): boolean {
+  return (
+    isUsableModule(value) &&
+    ("exports" in (value as object) || "publicModule" in (value as object))
+  );
 }
 
 export function installBridge(registry: ModuleRegistry): MetroBridge {
   const g = globalThis as unknown as MetroGlobals & Record<string, unknown>;
+  // Re-evaluating the bundle must not split capture across two registries:
+  // the already-wrapped __d keeps feeding the first one.
+  if (g.__nyosucordBridge) return g.__nyosucordBridge;
 
-  neutralizeFreeze();
+  const freezeOriginals = neutralizeFreeze();
+  const restoreFreeze = (): void => {
+    try {
+      const obj = Object as unknown as Record<string, unknown>;
+      if (typeof freezeOriginals.freeze === "function") obj["freeze"] = freezeOriginals.freeze;
+      if (typeof freezeOriginals.seal === "function") obj["seal"] = freezeOriginals.seal;
+    } catch {
+    }
+  };
 
   try {
     if (typeof g.window === "undefined") g.window = globalThis;
@@ -47,68 +71,99 @@ export function installBridge(registry: ModuleRegistry): MetroBridge {
 
   let rawRequire: AnyFn | null = null;
 
-  const captureRecord = (record: unknown): boolean => {
-    if (!isUsableModule(record)) return false;
-    const rec = record as ModuleRecord;
-    if (rec.hasError) return false;
-    if (rec.isInitialized === false) return false;
-    const fromPublic = isUsableModule(rec.publicModule) ? rec.publicModule.exports : undefined;
-    const direct = rec.exports;
-    const exportsValue = fromPublic !== undefined ? fromPublic : direct;
-    return registry.add(exportsValue);
-  };
-
-  const harvest = (): number => {
-    let added = 0;
+  const captureModule = (moduleObject: unknown): void => {
     try {
-      const clear = g.__c;
-      if (typeof clear !== "function") return 0;
-      const map = (clear as AnyFn)();
-      if (!isUsableModule(map)) return 0;
-      if (map instanceof Map) {
-        map.forEach((record: unknown) => {
-          try {
-            if (captureRecord(record)) added++;
-          } catch {
-          }
-        });
-      } else {
-        for (const key of Object.keys(map)) {
-          try {
-            if (captureRecord(map[key])) added++;
-          } catch {
-          }
-        }
+      if (!isUsableModule(moduleObject)) return;
+      const mod = moduleObject as ModuleLike;
+      const fromPublic = isUsableModule(mod.publicModule) ? mod.publicModule.exports : undefined;
+      if (isUsableModule(fromPublic)) {
+        registry.add(fromPublic);
+        return;
       }
+      if (isUsableModule(mod.exports)) registry.add(mod.exports);
     } catch {
     }
-    return added;
+  };
+
+  const wrapFactory = (factory: unknown): unknown => {
+    if (typeof factory !== "function") return factory;
+    const original = factory as AnyFn & { __nyosuWrapped?: boolean };
+    if (original.__nyosuWrapped) return factory;
+    const wrapped = function (this: unknown, ...args: never[]): unknown {
+      try {
+        return original.apply(this, args);
+      } finally {
+        // Capture even when the factory throws: partially built exports
+        // may still be the module the host goes on to use.
+        try {
+          const moduleArg = hasModuleShape(args[4])
+            ? args[4]
+            : hasModuleShape(args[2])
+              ? args[2]
+              : null;
+          if (moduleArg) captureModule(moduleArg);
+          else if (isUsableModule(args[3])) registry.add(args[3]);
+          else if (isUsableModule(args[5])) registry.add(args[5]);
+        } catch {
+        }
+      }
+    } as AnyFn & { __nyosuWrapped?: boolean };
+    wrapped.__nyosuWrapped = true;
+    return wrapped;
+  };
+
+  const wrapDefine = (define: unknown): unknown => {
+    if (typeof define !== "function") return define;
+    const original = define as AnyFn & { __nyosuWrapped?: boolean };
+    if (original.__nyosuWrapped) return define;
+    const wrapped = function (this: unknown, ...args: never[]): unknown {
+      if (args.length <= 3) {
+        return (original as (f: unknown, id: unknown, deps: unknown) => unknown).call(
+          this,
+          wrapFactory(args[0]),
+          args[1],
+          args[2]
+        );
+      }
+      const next = [...args] as never[];
+      next[0] = wrapFactory(args[0]) as never;
+      return original.apply(this, next);
+    } as AnyFn & { __nyosuWrapped?: boolean };
+    wrapped.__nyosuWrapped = true;
+    return wrapped;
+  };
+
+  const installAccessor = (
+    key: "__d" | "__r",
+    initial: unknown,
+    onSet: (value: unknown) => unknown
+  ): void => {
+    let current = initial;
+    const previous = Object.getOwnPropertyDescriptor(g, key);
+    Object.defineProperty(g, key, {
+      configurable: true,
+      enumerable: previous?.enumerable ?? true,
+      get: () => current,
+      set: (value: unknown) => {
+        current = onSet(value);
+      }
+    });
   };
 
   try {
-    let currentDefine: unknown = g.__d;
-    Object.defineProperty(g, "__d", {
-      configurable: true,
-      enumerable: false,
-      get: () => currentDefine,
-      set: (value: unknown) => {
-        currentDefine = value;
-      }
-    });
+    installAccessor("__d", wrapDefine(g.__d), (value) => wrapDefine(value));
   } catch {
+    try {
+      if (typeof g.__d === "function") g.__d = wrapDefine(g.__d);
+    } catch {
+    }
   }
 
   try {
-    let currentRequire: unknown = g.__r;
-    if (typeof currentRequire === "function") rawRequire = currentRequire as AnyFn;
-    Object.defineProperty(g, "__r", {
-      configurable: true,
-      enumerable: false,
-      get: () => currentRequire,
-      set: (value: unknown) => {
-        currentRequire = value;
-        if (typeof value === "function") rawRequire = value as AnyFn;
-      }
+    if (typeof g.__r === "function") rawRequire = g.__r as AnyFn;
+    installAccessor("__r", g.__r, (value) => {
+      if (typeof value === "function") rawRequire = value as AnyFn;
+      return value;
     });
   } catch {
     if (typeof g.__r === "function") rawRequire = g.__r as AnyFn;
@@ -125,20 +180,45 @@ export function installBridge(registry: ModuleRegistry): MetroBridge {
     }
   };
 
-  let zeroStreak = 0;
-  const delays = [400, 1200, 3000, 7000, 15000, 30000, 60000];
-  for (const delay of delays) {
+  const harvest = (): number => {
+    // Metro exposes no standard module enumeration. Probe the shapes some
+    // runtimes attach to require, and honestly return 0 when none exist
+    // instead of pretending already-executed modules were recovered.
+    if (!rawRequire) return 0;
+    const before = registry.size;
     try {
-      setTimeout(() => {
-        if (delay >= 15000 && zeroStreak >= 2) return;
-        const added = harvest();
-        zeroStreak = added === 0 ? zeroStreak + 1 : 0;
-      }, delay);
+      const holder = rawRequire as unknown as Record<string, unknown>;
+      const candidates: unknown[] = [];
+      for (const key of ["getModules", "modules", "registry", "_modules"]) {
+        try {
+          const value = holder[key];
+          candidates.push(typeof value === "function" ? (value as AnyFn).call(holder) : value);
+        } catch {
+        }
+      }
+      for (const candidate of candidates) {
+        const records: unknown[] =
+          candidate instanceof Map
+            ? [...candidate.values()]
+            : Array.isArray(candidate)
+              ? candidate
+              : isUsableModule(candidate)
+                ? Object.values(candidate as Record<string, unknown>)
+                : [];
+        for (const record of records) {
+          if (hasModuleShape(record)) captureModule(record);
+          else if (isUsableModule(record)) registry.add(record);
+        }
+      }
     } catch {
     }
+    return registry.size - before;
+  };
+
+  const bridge: MetroBridge = { registry, harvest, requireModule, restoreFreeze };
+  try {
+    g.__nyosucordBridge = bridge;
+  } catch {
   }
-
-  harvest();
-
-  return { registry, harvest, requireModule };
+  return bridge;
 }

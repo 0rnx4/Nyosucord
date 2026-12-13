@@ -137,6 +137,31 @@ export class DiscordThemeApplier {
     this.current = theme;
     this.pushRaw();
     this.ensureBound();
+    this.notifyHostThemeStores();
+  }
+
+  /**
+   * Best-effort redraw nudge: already-rendered screens keep resolved
+   * colors until something invalidates them. Flux-style theme stores
+   * expose emitChange(); only modules that also look like a theme store
+   * (getTheme/theme) are notified, each guarded, so an unrelated store
+   * is not disturbed. If the host has no such store this is a no-op and
+   * new renders still pick up the patched resolver/raw colors.
+   */
+  private notifyHostThemeStores(): void {
+    const notified = new Set<object>();
+    for (const mod of this.registry.all()) {
+      if (notified.size >= 8) break;
+      try {
+        if (typeof mod["emitChange"] !== "function") continue;
+        const looksLikeThemeStore =
+          typeof mod["getTheme"] === "function" || typeof mod["theme"] === "string";
+        if (!looksLikeThemeStore || notified.has(mod)) continue;
+        notified.add(mod);
+        (mod["emitChange"] as () => void).call(mod);
+      } catch {
+      }
+    }
   }
 
   private get fullyBound(): boolean {

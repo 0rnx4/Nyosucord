@@ -3,7 +3,8 @@ import { createMessageFix, messageFixManifest } from "../src/core/messagefix";
 import { PluginStateStore, pluginStoragePrefix } from "../src/core/pluginstate";
 import { evaluatePlugin, fetchRemoteIndex, loadRemotePlugins } from "../src/core/remotes";
 import { createSettingsController } from "../src/core/settings";
-import { applyOpacity } from "../src/core/themeapply";
+import { applyOpacity, DiscordThemeApplier } from "../src/core/themeapply";
+import { sha256Hex } from "../src/lib/sha256";
 import {
   PluginRegistry,
   satisfies,
@@ -546,6 +547,80 @@ check("settings: theme persistence failure leaves theme unchanged", () => {
   });
   controller.setTheme("a");
   assert.equal(controller.activeThemeId(), null);
+});
+
+// --- sha256 pinning ---
+check("sha256: known vectors", () => {
+  assert.equal(
+    sha256Hex(""),
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  );
+  assert.equal(
+    sha256Hex("abc"),
+    "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+  );
+  assert.equal(
+    sha256Hex("日本語テスト"),
+    sha256Hex("日本語テスト")
+  );
+});
+
+await checkAsync("remotes: sha256 pin mismatch blocks plugin code", async () => {
+  const holder = globalThis as unknown as { fetch?: unknown };
+  const originalFetch = holder.fetch;
+  const code = "module.exports = function () { return { start: function () {}, stop: function () {} }; };";
+  const index = {
+    plugins: [
+      { manifest: manifest("pinned.good"), url: "https://example.com/g.js", sha256: sha256Hex(code) },
+      { manifest: manifest("pinned.bad"), url: "https://example.com/b.js", sha256: "0".repeat(64) },
+      { manifest: manifest("pinned.invalid"), url: "https://example.com/i.js", sha256: "xyz" }
+    ]
+  };
+  holder.fetch = async (url: string) => ({
+    ok: true,
+    status: 200,
+    url,
+    text: async () => (url.endsWith("index.json") ? JSON.stringify(index) : code)
+  });
+  try {
+    const registry = new PluginRegistry();
+    const result = await loadRemotePlugins({
+      plugins: registry,
+      discordVersion: null,
+      url: "https://example.com/index.json",
+      timeoutMs: 1000
+    });
+    assert.deepEqual(
+      result.registered.map((entry) => entry.id),
+      ["pinned.good", "pinned.bad"]
+    );
+    assert.equal(await registry.startOne("pinned.good", () => fakeContext()), true);
+    await assert.rejects(registry.startOne("pinned.bad", () => fakeContext()));
+    assert.equal(registry.isRunning("pinned.bad"), false);
+  } finally {
+    holder.fetch = originalFetch;
+  }
+});
+
+check("themes: apply notifies host theme stores only", () => {
+  const registry = new ModuleRegistry();
+  let themeNotified = 0;
+  let otherNotified = 0;
+  registry.add({
+    getTheme: () => "dark",
+    emitChange: () => {
+      themeNotified++;
+    }
+  });
+  registry.add({
+    emitChange: () => {
+      otherNotified++;
+    }
+  });
+  const applier = new DiscordThemeApplier(registry);
+  applier.apply(null);
+  assert.equal(themeNotified, 1);
+  assert.equal(otherNotified, 0);
 });
 
 // --- bridge ---

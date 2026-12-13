@@ -6,9 +6,17 @@ export interface Logger {
 
 export function createLogger(scope: string): Logger {
   const prefix = `[nyosu:${scope}]`;
+  const emit = (method: "log" | "warn" | "error", args: unknown[]): void => {
+    try {
+      const fn = console?.[method];
+      if (typeof fn === "function") fn.call(console, prefix, ...args);
+    } catch {
+      // A broken/replaced console must never break boot or error handling.
+    }
+  };
   return {
-    info: (message) => console.log(prefix, message),
-    warn: (message) => console.warn(prefix, message),
-    error: (message, cause) => console.error(prefix, message, cause ?? "")
+    info: (message) => emit("log", [message]),
+    warn: (message) => emit("warn", [message]),
+    error: (message, cause) => emit("error", [message, cause ?? ""])
   };
 }

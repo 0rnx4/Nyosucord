@@ -2,10 +2,11 @@ import { ModuleRegistry } from "./lib/modules";
 import { VERSION } from "./lib/version";
 import { installBridge } from "./metro/bridge";
 
-const registry = new ModuleRegistry();
-
+// Bisect stage 1: bridge only. Everything else is the fixed main code,
+// but none of it runs in this stage.
+let registry = new ModuleRegistry();
 try {
-  installBridge(registry);
+  registry = installBridge(registry).registry;
 } catch {
 }
 

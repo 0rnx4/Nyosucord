@@ -8,6 +8,7 @@ import {
   type PluginRegistry
 } from "../init/plugins";
 import { createLogger } from "../lib/logger";
+import { sha256Hex } from "../lib/sha256";
 import { decodeUtf8, parseUrlParts, utf8ByteLength } from "../lib/url";
 
 const logger = createLogger("remotes");
@@ -21,6 +22,8 @@ const MAX_REMOTE_BYTES = 2 * 1024 * 1024;
 interface RemoteEntry {
   manifest: PluginManifest;
   url: string;
+  /** Optional SHA-256 (hex) of the plugin source; verified before eval. */
+  sha256?: string;
 }
 
 interface FetchResponse {
@@ -134,6 +137,11 @@ function parseEntry(item: unknown): RemoteEntry | null {
   const manifest = (record["manifest"] ?? record) as PluginManifest;
   if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) return null;
   if (typeof manifest.id !== "string" || typeof manifest.version !== "string") return null;
+  const sha256 = record["sha256"];
+  if (sha256 !== undefined) {
+    if (typeof sha256 !== "string" || !/^[0-9a-fA-F]{64}$/.test(sha256)) return null;
+    return { manifest, url, sha256: sha256.toLowerCase() };
+  }
   return { manifest, url };
 }
 
@@ -344,8 +352,13 @@ export async function loadRemotePlugins(options: {
         continue;
       }
       const url = entry.url;
+      const pinned = entry.sha256;
       const accepted = options.plugins.registerLazy(entry.manifest, async () => {
         const code = await fetchText(url, timeoutMs);
+        if (pinned && sha256Hex(code) !== pinned) {
+          logger.warn(`remote plugin rejected: ${entry.manifest.id} (sha256 mismatch)`);
+          return null;
+        }
         return evaluatePlugin(code);
       });
       if (accepted) registered.push(entry.manifest);

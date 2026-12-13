@@ -126,9 +126,21 @@ async function boot(): Promise<void> {
       }
     }
 
-    try {
-      bridge?.harvest();
-    } catch {
+    // Modules executed before the bridge was installed can only be
+    // recovered if the runtime exposes a module collection, which may
+    // appear after boot. Retry a few times, then stop.
+    const harvestOnce = (): void => {
+      try {
+        bridge?.harvest();
+      } catch {
+      }
+    };
+    harvestOnce();
+    for (const delay of [1000, 3000, 7000, 15000]) {
+      try {
+        setTimeout(harvestOnce, delay);
+      } catch {
+      }
     }
 
     const controller = createSettingsController({
