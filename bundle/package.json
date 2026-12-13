@@ -4,11 +4,17 @@
     "rolldown": "^1.0.0",
     "typescript": "^5.9.0"
   },
+  "engines": {
+    "node": ">=18"
+  },
   "name": "nyosucord",
   "private": true,
   "scripts": {
     "build": "rolldown -c rolldown.config.mjs",
-    "typecheck": "tsc --noEmit"
+    "check:hermes": "node tests/check-hermes.mjs",
+    "test": "rolldown -c rolldown.config.mjs && tsc --noEmit && bun tests/regression.ts && node tests/smoke.mjs && node tests/check-hermes.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:regression": "bun tests/regression.ts"
   },
   "type": "module",
   "version": "0.1.0"

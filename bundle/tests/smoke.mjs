@@ -65,7 +65,7 @@ __d(function (g, r, module, exports) {
 }, 1);
 __d(function (g, r, module, exports) {
   exports.sendMessage = function (channelId, message, options) {
-    __mock.sent.push({ channelId: channelId, message: message, options: options });
+    __mock.sent.push({ channelId: channelId, message: message, options: options, rest: Array.prototype.slice.call(arguments, 3) });
     return "ok";
   };
 }, 2);
@@ -90,7 +90,7 @@ __d(function (g, r, module, exports) {
   exports.SETTING_RENDERER_CONFIG = { ACCOUNT: { type: "section" } };
 }, 5);
 __d(function (g, r, module, exports) {
-  exports.createList = function (config) { return { config: config }; };
+  exports.createList = function (config) { return { sections: (config.sections || []).map(function (section) { return { label: section.label, settings: section.settings.slice() }; }) }; };
 }, 6);
 __d(function (g, r, module, exports) {
   exports.RawColor = { BRAND: "#123456" };
@@ -382,6 +382,16 @@ async function scenarioNormal() {
   );
   const xhr2 = run(context, "const y = new XMLHttpRequest(); y.open('GET', 'https://discord.com/api/v10/users/@me'); y.send(); y");
   check("normal: normal xhr passes through", xhr2.__sentNormal === true);
+  const xhrReuse = run(context, "const z = new XMLHttpRequest(); z.open('POST', 'https://discord.com/api/v10/science'); z.send(); const blockedState = z.readyState; z.open('GET', 'https://discord.com/api/v10/users/@me'); z.send(); ({ blockedState: blockedState, sentNormal: z.__sentNormal, readyState: z.readyState, status: z.status });");
+  check(
+    "normal: blocked xhr can be reused without stuck state",
+    xhrReuse.blockedState === 4 && xhrReuse.sentNormal === true && xhrReuse.readyState === undefined && xhrReuse.status === undefined
+  );
+  messages.sendMessage("100", "extra", {}, "keep-this-arg");
+  check(
+    "normal: messagefix forwards extra arguments",
+    mock.sent[mock.sent.length - 1]?.rest?.[0] === "keep-this-arg"
+  );
 
   const installed = await waitFor(() =>
     run(context, "Object.prototype.hasOwnProperty.call(__mockRequire(5).SETTING_RENDERER_CONFIG, 'NYOSUCORD_MAIN')")
@@ -391,14 +401,21 @@ async function scenarioNormal() {
     "normal: settings config identity is stable",
     run(context, "__mockRequire(5).SETTING_RENDERER_CONFIG === __mockRequire(5).SETTING_RENDERER_CONFIG")
   );
-  const sectionsCount = run(context, `
+  const sectionsResult = run(context, `
     const createList = __mockRequire(6).createList;
     const config = { sections: [{ label: "アカウント", settings: ["ACCOUNT"] }] };
-    createList(config);
-    createList(config);
-    config.sections.filter((s) => s.label === "Nyosucord").length;
+    const first = createList(config);
+    const second = createList(config);
+    ({
+      first: first.sections.filter((s) => s.label === "Nyosucord").length,
+      second: second.sections.filter((s) => s.label === "Nyosucord").length,
+      config: config.sections.filter((s) => s.label === "Nyosucord").length
+    });
   `);
-  check("normal: settings section added exactly once", sectionsCount === 1);
+  check(
+    "normal: settings section in first createList result exactly once",
+    sectionsResult.first === 1 && sectionsResult.second === 1 && sectionsResult.config === 1
+  );
 
   const colorObject = run(context, "const o = {}; o[Symbol('semantic')] = 'BACKGROUND_PRIMARY'; o");
   const tokens = run(context, "__mockRequire(7)");
@@ -463,7 +480,7 @@ async function scenarioNormal() {
   );
   check("normal: plugin storage is scoped", mock.scopedLeak === null);
   const blobAfterOwn = mock.mmkv.get("nyosucord.store.v1") ?? "";
-  check("normal: plugin storage written under its prefix", blobAfterOwn.includes("plugin.remote.good.own"));
+  check("normal: plugin storage written under its prefix", blobAfterOwn.includes("plugin.remote%2Egood.own"));
   controller.setPluginSetting("remote.good", "greeting", "hi");
   check(
     "normal: plugin setting updated via controller",

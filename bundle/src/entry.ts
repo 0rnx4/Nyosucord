@@ -7,7 +7,7 @@ import { init } from "./init";
 import { createLogger } from "./lib/logger";
 import { ModuleRegistry } from "./lib/modules";
 import { getPatchStats, PatchSet } from "./lib/patcher";
-import { resolveStorage } from "./lib/storage";
+import { resolveStorage, type KeyValueStorage } from "./lib/storage";
 import { VERSION } from "./lib/version";
 import { installBridge, type MetroBridge } from "./metro/bridge";
 import { preinit } from "./preinit";
@@ -16,35 +16,71 @@ import { Recovery } from "./preinit/recovery";
 import { makePluginContextFactory, start } from "./start";
 
 interface LoaderInfo {
-  discordVersion?: string;
+  discordVersion?: unknown;
+  storage?: unknown;
 }
 
 const logger = createLogger("entry");
 
-const registry = new ModuleRegistry();
-
+let registry = new ModuleRegistry();
 let bridge: MetroBridge | null = null;
 try {
   bridge = installBridge(registry);
+  // On bundle re-evaluation the bridge (and its registry) is reused.
+  registry = bridge.registry;
 } catch {
   bridge = null;
 }
 
+// Block tracking synchronously, before the async storage resolution during
+// which the host could otherwise send science/sentry requests. Safe mode
+// reverts this once storage is known.
+const bootHolder = globalThis as unknown as { __nyosucordBoot?: Promise<void> };
+const pre = bootHolder.__nyosucordBoot ? { patches: new PatchSet() } : preinit();
+
 function loaderInfo(): LoaderInfo {
-  const g = globalThis as unknown as { nyosu?: LoaderInfo };
-  return g.nyosu ?? {};
+  try {
+    const g = globalThis as unknown as { nyosu?: LoaderInfo };
+    return g.nyosu && typeof g.nyosu === "object" ? g.nyosu : {};
+  } catch {
+    return {};
+  }
+}
+
+function memoryStorage(): KeyValueStorage {
+  const data = new Map<string, string>();
+  return {
+    persistent: false,
+    get: (key) => data.get(key) ?? null,
+    set: (key, value) => {
+      data.set(key, value);
+    },
+    remove: (key) => {
+      data.delete(key);
+    }
+  };
 }
 
 async function boot(): Promise<void> {
-  const storage = await resolveStorage(registry);
-  const recovery = new Recovery(storage);
+  let storage: KeyValueStorage;
   try {
-    const pre = preinit(recovery);
+    storage = await resolveStorage(registry);
+  } catch {
+    storage = memoryStorage();
+  }
+  const recovery = new Recovery(storage);
+  const settingsPatches = new PatchSet();
+  try {
+    recovery.beginBoot();
     if (!recovery.persistent) {
       logger.warn("storage is not persistent: crash-loop protection only lasts within this session");
     }
-    if (recovery.safeMode) pre.patches.revertAll();
-    else installTrackNeutralizer(registry, pre.patches);
+    if (recovery.safeMode) {
+      pre.patches.revertAll();
+      bridge?.restoreFreeze();
+    } else {
+      installTrackNeutralizer(registry, pre.patches);
+    }
 
     const applier = new DiscordThemeApplier(registry);
     const ready = init(registry, (theme) => applier.apply(theme));
@@ -54,12 +90,18 @@ async function boot(): Promise<void> {
     if (!recovery.safeMode) {
       try {
         const savedTheme = storage.get(THEME_KEY);
-        if (savedTheme) ready.themes.apply(savedTheme);
+        if (savedTheme && !ready.themes.apply(savedTheme)) {
+          storage.remove(THEME_KEY);
+        }
       } catch {
       }
     }
 
-    const discordVersion = loaderInfo().discordVersion ?? null;
+    const rawDiscordVersion = loaderInfo().discordVersion;
+    const discordVersion =
+      typeof rawDiscordVersion === "string" && rawDiscordVersion.length > 0
+        ? rawDiscordVersion
+        : null;
     const contextFactory = makePluginContextFactory(storage, registry);
     const result = await start(ready, {
       storage,
@@ -67,15 +109,20 @@ async function boot(): Promise<void> {
       safeMode: recovery.safeMode,
       isEnabled: (id) => pluginState.isEnabled(id, true)
     });
+    const started = [...result.started];
     const failed = [...result.failed];
-    for (const id of result.started) pluginState.clearStartFailures(id);
-    const systemicFailure = result.failed.length > 0 && result.started.length === 0;
-    for (const id of result.failed) {
-      const count = pluginState.recordStartFailure(id);
-      if (count >= 3) {
-        pluginState.setEnabled(id, false);
-        pluginState.clearStartFailures(id);
-        logger.warn(`plugin disabled after repeated failures: ${id}`);
+    for (const id of started) pluginState.clearStartFailures(id);
+    const systemicFailure = failed.length > 0 && started.length === 0;
+    if (!systemicFailure) {
+      // A systemic failure (empty registry etc.) is not each plugin's
+      // fault; counting it would disable every plugin after three boots.
+      for (const id of failed) {
+        const count = pluginState.recordStartFailure(id);
+        if (count >= 3) {
+          pluginState.setEnabled(id, false);
+          pluginState.clearStartFailures(id);
+          logger.warn(`plugin disabled after repeated failures: ${id}`);
+        }
       }
     }
 
@@ -93,61 +140,85 @@ async function boot(): Promise<void> {
       safeMode: recovery.safeMode,
       version: VERSION
     });
-    void installSettings(registry, new PatchSet(), controller).catch(() => false);
+    void installSettings(registry, settingsPatches, controller).then(
+      (installed) => {
+        if (!installed) logger.warn("settings page is not available in this session");
+      },
+      () => logger.warn("settings page is not available in this session")
+    );
 
     const g = globalThis as unknown as { nyosu: Record<string, unknown> };
+    const previousNyosu =
+      g.nyosu && typeof g.nyosu === "object" ? g.nyosu : {};
     g.nyosu = {
-      ...(g.nyosu ?? {}),
+      ...previousNyosu,
       version: VERSION,
       controller,
       safeMode: recovery.safeMode,
-      started: result.started,
+      started,
       failed,
       registrySize: () => registry.size
     };
 
+    // Core boot succeeded or failed systemically at this point; record it
+    // before the remote phase so a slow/hanging index fetch cannot keep
+    // the boot marker pending (or count as a crash).
+    if (systemicFailure) recovery.recordFailure();
+    else recovery.recordSuccess();
+
+    // Register remote manifests even in safe mode (code is not fetched
+    // until start) so the user can see and disable a bad remote plugin.
+    const remote = await loadRemotePlugins({
+      plugins: ready.plugins,
+      discordVersion
+    });
     if (!recovery.safeMode) {
-      const remote = await loadRemotePlugins({
-        plugins: ready.plugins,
-        discordVersion
-      });
-      const failedSet = new Set(failed);
       for (const manifest of remote.registered) {
         if (!pluginState.isEnabled(manifest.id, true)) continue;
-        const failedDep = Object.keys(manifest.dependencies ?? {}).find((depId) =>
-          failedSet.has(depId)
-        );
-        if (failedDep) {
+        const missingDeps = ready.plugins.missingRunningDependencies(manifest.id);
+        if (missingDeps.length > 0) {
           failed.push(manifest.id);
-          failedSet.add(manifest.id);
-          pluginState.setEnabled(manifest.id, false);
-          logger.warn(`remote plugin skipped due to failed dependency ${failedDep}: ${manifest.id}`);
+          logger.warn(
+            `remote plugin skipped, dependency not running (${missingDeps.join(", ")}): ${manifest.id}`
+          );
           continue;
         }
         try {
           const ok = await ready.plugins.startOne(manifest.id, contextFactory);
-          if (ok) result.started.push(manifest.id);
+          if (ok && ready.plugins.isRunning(manifest.id)) {
+            started.push(manifest.id);
+            pluginState.clearStartFailures(manifest.id);
+          } else {
+            failed.push(manifest.id);
+            logger.error(
+              `remote plugin failed to start: ${manifest.id}`,
+              new Error("not startable")
+            );
+          }
         } catch (cause) {
           failed.push(manifest.id);
-          failedSet.add(manifest.id);
-          pluginState.setEnabled(manifest.id, false);
-          logger.error(`remote plugin failed to start, disabled: ${manifest.id}`, cause);
+          const count = pluginState.recordStartFailure(manifest.id);
+          if (count >= 3) {
+            pluginState.setEnabled(manifest.id, false);
+            pluginState.clearStartFailures(manifest.id);
+            logger.warn(`plugin disabled after repeated failures: ${manifest.id}`);
+          }
+          logger.error(`remote plugin failed to start: ${manifest.id}`, cause);
         }
       }
     }
-
-    if (systemicFailure) recovery.recordFailure();
-    else recovery.recordSuccess();
 
     const patchStats = getPatchStats();
     logger.info(
       `patches: applied=${patchStats.applied} writeFailures=${patchStats.writeFailures} guardedCalls=${patchStats.guardedCalls}`
     );
-    logger.info(`started: ${result.started.length > 0 ? result.started.join(", ") : "none"}`);
+    logger.info(`started: ${started.length > 0 ? started.join(", ") : "none"}`);
   } catch (cause) {
     recovery.recordFailure();
     logger.error("boot failed, leaving host untouched", cause);
   }
 }
 
-void boot().catch(() => {});
+if (!bootHolder.__nyosucordBoot) {
+  bootHolder.__nyosucordBoot = boot().catch(() => {});
+}

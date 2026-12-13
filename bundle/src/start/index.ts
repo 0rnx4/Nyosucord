@@ -1,4 +1,5 @@
 import {
+  legacyPluginStoragePrefix,
   pluginStoragePrefix,
   readPluginSetting,
   writePluginSetting
@@ -10,11 +11,25 @@ import type { ModuleRegistry } from "../lib/modules";
 import { PatchSet } from "../lib/patcher";
 import type { KeyValueStorage } from "../lib/storage";
 
-export function scopedStorage(storage: KeyValueStorage, prefix: string): KeyValueStorage {
+export function scopedStorage(
+  storage: KeyValueStorage,
+  prefix: string,
+  legacyPrefix?: string
+): KeyValueStorage {
   const scoped: KeyValueStorage = {
-    get: (key) => storage.get(prefix + key),
+    get: (key) => {
+      const value = storage.get(prefix + key);
+      if (value !== null) return value;
+      // Pre-encoding keys remain readable; writes go to the new namespace.
+      return legacyPrefix && legacyPrefix !== prefix
+        ? storage.get(legacyPrefix + key)
+        : null;
+    },
     set: (key, value) => storage.set(prefix + key, value),
-    remove: (key) => storage.remove(prefix + key)
+    remove: (key) => {
+      storage.remove(prefix + key);
+      if (legacyPrefix && legacyPrefix !== prefix) storage.remove(legacyPrefix + key);
+    }
   };
   if (storage.persistent !== undefined) scoped.persistent = storage.persistent;
   return scoped;
@@ -30,6 +45,7 @@ export interface StartOptions {
 export interface StartResult {
   started: string[];
   failed: string[];
+  skipped: string[];
 }
 
 export function makePluginContextFactory(
@@ -38,7 +54,11 @@ export function makePluginContextFactory(
 ): (manifest: PluginManifest) => PluginContext {
   return (manifest) => ({
     logger: createLogger(manifest.id),
-    storage: scopedStorage(storage, pluginStoragePrefix(manifest.id)),
+    storage: scopedStorage(
+      storage,
+      pluginStoragePrefix(manifest.id),
+      legacyPluginStoragePrefix(manifest.id)
+    ),
     patches: new PatchSet(),
     modules,
     api: API_VERSION,
@@ -59,20 +79,44 @@ export async function start(initResult: InitResult, options: StartOptions): Prom
   }
   if (options.safeMode) {
     logger.warn("safe mode: plugin start skipped");
-    return { started: [], failed: [] };
+    return { started: [], failed: [], skipped: plan.loaded.map((m) => m.id) };
   }
   const contextFactory = makePluginContextFactory(options.storage, initResult.modules);
   const started: string[] = [];
   const failed: string[] = [];
+  const skipped: string[] = [];
   for (const manifest of plan.loaded) {
-    if (!options.isEnabled(manifest.id)) continue;
+    let enabled: boolean;
+    try {
+      enabled = options.isEnabled(manifest.id);
+    } catch {
+      enabled = false;
+    }
+    if (!enabled) {
+      skipped.push(manifest.id);
+      continue;
+    }
+    const missingDeps = initResult.plugins.missingRunningDependencies(manifest.id);
+    if (missingDeps.length > 0) {
+      // A disabled/failed dependency skips the dependent for this boot;
+      // it is not a failure of the dependent itself.
+      skipped.push(manifest.id);
+      logger.warn(
+        `plugin skipped, dependency not running (${missingDeps.join(", ")}): ${manifest.id}`
+      );
+      continue;
+    }
     try {
       const ok = await initResult.plugins.startOne(manifest.id, contextFactory);
       if (ok) started.push(manifest.id);
+      else {
+        failed.push(manifest.id);
+        logger.error(`plugin failed to start: ${manifest.id}`, new Error("not startable"));
+      }
     } catch (cause) {
       failed.push(manifest.id);
       logger.error(`plugin failed to start: ${manifest.id}`, cause);
     }
   }
-  return { started, failed };
+  return { started, failed, skipped };
 }
