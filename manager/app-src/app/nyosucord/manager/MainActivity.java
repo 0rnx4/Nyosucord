@@ -11,6 +11,7 @@ import android.provider.OpenableColumns;
 import android.provider.Settings;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -28,6 +29,7 @@ public class MainActivity extends Activity {
     private static final int REQUEST_PICK_APK = 1;
     private TextView logView;
     private Button patchButton;
+    private CheckBox coexistBox;
     private Button installButton;
     private final List<File> pickedApks = new ArrayList<>();
     private List<File> patchedApks = new ArrayList<>();
@@ -46,10 +48,13 @@ public class MainActivity extends Activity {
         root.addView(title);
 
         TextView description = new TextView(this);
-        description.setText("DiscordのAPKを選んでパッチします。split APKがある場合は全部まとめて選んでください。"
-                + "パッチ後は署名が変わるため、元のDiscordとは別にインストールされ、"
-                + "元のDiscordを先にアンインストールする必要がある場合があります。");
+        description.setText("DiscordのAPKを選んでパッチします。split APKがある場合は全部まとめて選んでください。");
         root.addView(description);
+
+        coexistBox = new CheckBox(this);
+        coexistBox.setText("元のDiscordと共存する（消さなくていい）");
+        coexistBox.setChecked(true);
+        root.addView(coexistBox);
 
         Button pickButton = new Button(this);
         pickButton.setText("Discord APKを選ぶ");
@@ -156,7 +161,7 @@ public class MainActivity extends Activity {
                 File outDir = new File(getExternalFilesDir(null), "patched");
                 deleteRecursively(outDir);
                 Patcher patcher = new Patcher(this, this::log);
-                patchedApks = patcher.patchAll(new ArrayList<>(pickedApks), outDir);
+                patchedApks = patcher.patchAll(new ArrayList<>(pickedApks), outDir, coexistBox.isChecked());
                 log("パッチ完了。保存先: " + outDir.getAbsolutePath());
                 runOnUiThread(() -> installButton.setEnabled(true));
             } catch (Exception e) {

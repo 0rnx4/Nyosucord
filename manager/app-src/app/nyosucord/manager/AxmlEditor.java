@@ -225,6 +225,67 @@ public final class AxmlEditor {
         throw new IOException("manifest has no application element");
     }
 
+    /**
+     * Rename the package so the patched app installs alongside the
+     * original instead of replacing it. Rewrites the manifest package
+     * attribute and every string that is the old package name or starts
+     * with it (provider authorities, custom permissions, intent
+     * actions), which would otherwise collide with the original app.
+     */
+    public int renamePackage(String oldPackage, String newPackage) {
+        // Class names (application/activity/service/...) also start with
+        // the package name but must NOT be renamed: the classes keep
+        // their original names inside the dex.
+        java.util.Set<Integer> protectedIndices = new java.util.HashSet<>();
+        String[] classElements = {
+            "application", "activity", "activity-alias", "service",
+            "receiver", "provider", "instrumentation"
+        };
+        for (String element : classElements) {
+            collectAttributeValueIndices(element, "name", protectedIndices);
+            collectAttributeValueIndices(element, "targetActivity", protectedIndices);
+        }
+        int changed = 0;
+        for (int i = 0; i < strings.size(); i++) {
+            if (protectedIndices.contains(i)) continue;
+            String value = strings.get(i);
+            if (value.equals(oldPackage)) {
+                strings.set(i, newPackage);
+                changed++;
+            } else if (value.startsWith(oldPackage + ".")
+                    || value.startsWith(oldPackage + ":")) {
+                strings.set(i, newPackage + value.substring(oldPackage.length()));
+                changed++;
+            }
+        }
+        return changed;
+    }
+
+    private void collectAttributeValueIndices(
+            String elementName, String attrName, java.util.Set<Integer> out) {
+        for (byte[] chunk : chunks) {
+            ByteBuffer buf = ByteBuffer.wrap(chunk).order(ByteOrder.LITTLE_ENDIAN);
+            if ((buf.getShort(0) & 0xffff) != CHUNK_START_ELEMENT) continue;
+            int nameIndex = buf.getInt(20);
+            if (nameIndex < 0 || nameIndex >= strings.size()) continue;
+            if (!elementName.equals(strings.get(nameIndex))) continue;
+            int attrStart = buf.getShort(24) & 0xffff;
+            int attrSize = buf.getShort(26) & 0xffff;
+            int attrCount = buf.getShort(28) & 0xffff;
+            for (int i = 0; i < attrCount; i++) {
+                int at = 16 + attrStart + i * attrSize;
+                int name = buf.getInt(at + 4);
+                if (name < 0 || name >= strings.size()) continue;
+                if (!attrName.equals(strings.get(name))) continue;
+                int raw = buf.getInt(at + 8);
+                if (raw >= 0) out.add(raw);
+                int dataType = chunk[at + 15] & 0xff;
+                int data = buf.getInt(at + 16);
+                if (dataType == 0x03 && data >= 0) out.add(data);
+            }
+        }
+    }
+
     public byte[] toBytes() throws IOException {
         byte[] pool = buildStringPool();
         chunks.set(stringPoolIndex, pool);

@@ -72,8 +72,12 @@ public final class Patcher {
         }
     }
 
-    /** Patch + sign all APKs into {@code outDir}; returns the output files. */
-    public List<File> patchAll(List<File> apks, File outDir) throws Exception {
+    /**
+     * Patch + sign all APKs into {@code outDir}; returns the output files.
+     * When {@code coexist} is true the package is renamed so the patched
+     * app installs alongside the original Discord (no uninstall needed).
+     */
+    public List<File> patchAll(List<File> apks, File outDir, boolean coexist) throws Exception {
         if (apks.isEmpty()) throw new IOException("APKが選択されていません");
         List<ApkInfo> infos = new ArrayList<>();
         ApkInfo base = null;
@@ -110,10 +114,15 @@ public final class Patcher {
         for (ApkInfo info : infos) {
             File unsigned = new File(outDir, info.file.getName() + ".unsigned");
             File signed = new File(outDir, "nyosucord-" + info.file.getName());
+            String renamedPackage = coexist ? base.packageName + ".nyosucord" : null;
             if (info.isBase) {
-                rewriteBase(info.file, unsigned, loaderDex, bundleJs);
+                rewriteBase(info.file, unsigned, loaderDex, bundleJs,
+                        base.packageName, renamedPackage);
             } else {
-                rewriteSplit(info.file, unsigned);
+                rewriteSplit(info.file, unsigned, base.packageName, renamedPackage);
+            }
+            if (renamedPackage != null && info.isBase) {
+                log.line("共存モード: " + base.packageName + " -> " + renamedPackage);
             }
             sign(unsigned, signed);
             //noinspection ResultOfMethodCallIgnored
@@ -124,7 +133,8 @@ public final class Patcher {
         return outputs;
     }
 
-    private void rewriteBase(File input, File output, byte[] loaderDex, byte[] bundleJs)
+    private void rewriteBase(File input, File output, byte[] loaderDex, byte[] bundleJs,
+                             String oldPackage, String renamedPackage)
             throws IOException {
         try (ZipFile zip = new ZipFile(input);
              OutputStream fileOut = new FileOutputStream(output);
@@ -154,12 +164,16 @@ public final class Patcher {
                         throw new IOException("このAPKは既にパッチ済みです");
                     }
                     editor.setAppComponentFactory(LOADER_FACTORY);
+                    if (renamedPackage != null) {
+                        int changed = editor.renamePackage(oldPackage, renamedPackage);
+                        log.line("package rename: " + changed + " strings");
+                    }
                     writer.addDeflated(name, editor.toBytes());
                     log.line("manifest: appComponentFactory -> " + LOADER_FACTORY
                             + (originalFactory.isEmpty() ? "" : " (元: " + originalFactory + ")"));
                     continue;
                 }
-                copyEntry(zip, entry, writer);
+                copyEntry(zip, entry, writer, oldPackage, renamedPackage);
             }
             writer.addDeflated(loaderDexName, loaderDex);
             writer.addDeflated("assets/nyosucord/bundle.js", bundleJs);
@@ -169,22 +183,37 @@ public final class Patcher {
         }
     }
 
-    private void rewriteSplit(File input, File output) throws IOException {
+    private void rewriteSplit(File input, File output,
+                              String oldPackage, String renamedPackage) throws IOException {
         try (ZipFile zip = new ZipFile(input);
              OutputStream fileOut = new FileOutputStream(output);
              ZipWriter writer = new ZipWriter(fileOut)) {
             Enumeration<? extends ZipEntry> entries = zip.entries();
             while (entries.hasMoreElements()) {
                 ZipEntry entry = entries.nextElement();
-                if (isSignatureEntry(entry.getName())) continue;
-                copyEntry(zip, entry, writer);
+                String name = entry.getName();
+                if (isSignatureEntry(name)) continue;
+                if (renamedPackage != null && name.equals("AndroidManifest.xml")) {
+                    AxmlEditor editor = AxmlEditor.parse(readAll(zip.getInputStream(entry)));
+                    editor.renamePackage(oldPackage, renamedPackage);
+                    writer.addDeflated(name, editor.toBytes());
+                    continue;
+                }
+                copyEntry(zip, entry, writer, oldPackage, renamedPackage);
             }
         }
     }
 
-    private void copyEntry(ZipFile zip, ZipEntry entry, ZipWriter writer) throws IOException {
+    private void copyEntry(ZipFile zip, ZipEntry entry, ZipWriter writer,
+                           String oldPackage, String renamedPackage) throws IOException {
         String name = entry.getName();
         if (entry.isDirectory()) return;
+        if (renamedPackage != null && name.equals("resources.arsc")) {
+            byte[] arsc = readAll(zip.getInputStream(entry));
+            byte[] renamed = renameArscPackage(arsc, oldPackage, renamedPackage);
+            writer.addStored(name, renamed, 4);
+            return;
+        }
         if (entry.getMethod() == ZipEntry.STORED) {
             byte[] data = readAll(zip.getInputStream(entry));
             int alignment = name.endsWith(".so") ? 4096 : 4;
@@ -194,6 +223,37 @@ public final class Patcher {
                 writer.addDeflated(name, in);
             }
         }
+    }
+
+    /**
+     * resources.arsc stores the package name in each ResTable_package
+     * chunk (UTF-16, 128 chars). Rename it to match the manifest, or
+     * resource lookup by package name breaks in coexist mode.
+     */
+    static byte[] renameArscPackage(byte[] arsc, String oldPackage, String newPackage) {
+        if (newPackage.length() > 127) return arsc;
+        java.nio.ByteBuffer buf = java.nio.ByteBuffer.wrap(arsc)
+                .order(java.nio.ByteOrder.LITTLE_ENDIAN);
+        if (arsc.length < 12 || (buf.getShort(0) & 0xffff) != 0x0002) return arsc;
+        int offset = buf.getShort(2) & 0xffff;
+        while (offset + 8 <= arsc.length) {
+            int type = buf.getShort(offset) & 0xffff;
+            int size = buf.getInt(offset + 4);
+            if (size < 8 || offset + size > arsc.length) break;
+            if (type == 0x0200 && size >= 12 + 256) {
+                int nameAt = offset + 12;
+                String current = new String(arsc, nameAt, 256,
+                        java.nio.charset.StandardCharsets.UTF_16LE).split("\0")[0];
+                if (current.equals(oldPackage)) {
+                    for (int i = 0; i < 256; i++) arsc[nameAt + i] = 0;
+                    byte[] encoded = newPackage.getBytes(
+                            java.nio.charset.StandardCharsets.UTF_16LE);
+                    System.arraycopy(encoded, 0, arsc, nameAt, encoded.length);
+                }
+            }
+            offset += size;
+        }
+        return arsc;
     }
 
     private static Integer dexNumber(String name) {

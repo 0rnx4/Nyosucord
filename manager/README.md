@@ -9,7 +9,7 @@ Discord APKにNyosucordバンドルを注入するManager APK。
 3. 「パッチする」を押す
 4. 「パッチ済みをインストール」を押す
 
-パッチ後は署名が変わる。元のDiscordとは共存できず、先にアンインストールが必要な場合がある。
+「元のDiscordと共存する」がON（既定）の場合、パッケージ名を `com.discord.nyosucord` に変えるため、元のDiscordを消さずに並べてインストールできる。OFFの場合は署名が変わるため、元のDiscordを先にアンインストールする必要がある。
 パッチ済みAPKは `Android/data/app.nyosucord.manager/files/patched/` に保存される。
 
 ## 仕組み
